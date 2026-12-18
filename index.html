@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>星塵紀元：精靈對決 | 速度・狀態・命中率</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; font-family: 'Noto Sans TC', system-ui, -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+    html, body { height: 100%; margin: 0; overflow: hidden; }
+    body { background: #0a0e1a; color: #f8fafc; }
+
+    .console-shell { background: linear-gradient(160deg, #2a2f3a 0%, #1a1e26 45%, #232833 100%); border-radius: 28px; box-shadow: 0 0 0 3px #0a0e1a, 0 0 0 6px #3a4150, 0 0 0 8px #0a0e1a, 0 20px 60px rgba(0,0,0,0.8), inset 0 2px 0 rgba(255,255,255,0.08), inset 0 -4px 16px rgba(0,0,0,0.6); padding: 12px; display: flex; flex-direction: column; height: 100dvh; }
+    .console-screen { background: radial-gradient(circle at 20% 20%, #1e1b4b 0%, #0f172a 45%, #020617 100%); border-radius: 16px; border: 3px solid #0a0e1a; box-shadow: inset 0 0 0 2px #3a4150, inset 0 0 40px rgba(99,102,241,0.18), 0 0 24px rgba(99,102,241,0.25); overflow: hidden; position: relative; flex: 1; display: flex; flex-direction: column; min-height: 0; }
+    .console-screen::after { content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 60; background: repeating-linear-gradient(0deg, rgba(255,255,255,0.025) 0 1px, transparent 1px 3px); opacity: 0.5; }
+    .power-led { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 10px #22c55e, 0 0 20px rgba(34,197,94,0.6); animation: ledPulse 2s ease-in-out infinite; }
+    @keyframes ledPulse { 0%,100% { opacity: 1; } 50% { opacity: 0.5; } }
+    .cart-slot { height: 8px; border-radius: 4px; background: linear-gradient(180deg, #0a0e1a, #1a1e26); box-shadow: inset 0 2px 4px rgba(0,0,0,0.8); }
+    .hw-btn { background: linear-gradient(180deg, #3a4150, #232833); border: 1px solid #0a0e1a; box-shadow: 0 3px 0 #0a0e1a, 0 4px 8px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.1); transition: transform 0.08s, box-shadow 0.08s; }
+    .hw-btn:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 #0a0e1a, 0 2px 4px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.05); }
+    .btn-a { background: linear-gradient(180deg, #ef4444, #b91c1c); color: #fff; }
+    .btn-b { background: linear-gradient(180deg, #3b82f6, #1d4ed8); color: #fff; }
+    .dpad { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); width: 38px; height: 38px; gap: 1px; }
+    .dpad > div { background: #2a2f3a; border-radius: 3px; }
+    .dpad .up { grid-column: 2; grid-row: 1; } .dpad .left { grid-column: 1; grid-row: 2; } .dpad .center { grid-column: 2; grid-row: 2; background: #1a1e26; } .dpad .right { grid-column: 3; grid-row: 2; } .dpad .down { grid-column: 2; grid-row: 3; }
+
+    .stars-bg { position: fixed; inset: 0; pointer-events: none; z-index: 0; background-image: radial-gradient(1.5px 1.5px at 10% 20%, rgba(255,255,255,0.8), transparent), radial-gradient(1px 1px at 30% 60%, rgba(199,210,254,0.7), transparent), radial-gradient(2px 2px at 70% 15%, rgba(253,224,71,0.8), transparent), radial-gradient(1.5px 1.5px at 85% 45%, rgba(165,180,252,0.8), transparent), radial-gradient(1px 1px at 50% 80%, rgba(255,255,255,0.6), transparent), radial-gradient(1.5px 1.5px at 20% 85%, rgba(147,197,253,0.7), transparent), radial-gradient(2px 2px at 90% 80%, rgba(244,114,182,0.6), transparent); background-size: 320px 320px; animation: twinkle 12s linear infinite; }
+    @keyframes twinkle { 0%, 100% { opacity: 0.7; } 50% { opacity: 1; } }
+
+    .glass { background: rgba(15, 23, 42, 0.65); backdrop-filter: blur(14px); border: 1px solid rgba(148, 163, 184, 0.2); box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45); }
+    .glass-card { background: linear-gradient(145deg, rgba(30, 41, 59, 0.75), rgba(15, 23, 42, 0.85)); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.12); }
+
+    @keyframes floatSlow { 0%, 100% { transform: translateY(0px) scale(1); } 50% { transform: translateY(-10px) scale(1.03); } }
+    .monster-float { animation: floatSlow 3.2s ease-in-out infinite; }
+    .monster-float-enemy { animation: floatSlow 3.5s ease-in-out infinite reverse; }
+    @keyframes lungeRight { 0% { transform: translateX(0) scale(1); } 40% { transform: translateX(55px) scale(1.12); } 100% { transform: translateX(0) scale(1); } }
+    @keyframes lungeLeft { 0% { transform: translateX(0) scale(1); } 40% { transform: translateX(-55px) scale(1.12); } 100% { transform: translateX(0) scale(1); } }
+    .anim-lunge-player { animation: lungeRight 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+    .anim-lunge-enemy { animation: lungeLeft 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+    @keyframes hitShake { 0%, 100% { transform: translateX(0); filter: brightness(1); } 20% { transform: translateX(-10px); filter: brightness(2.5) drop-shadow(0 0 18px #fff); } 40% { transform: translateX(10px); filter: brightness(1.8); } 60% { transform: translateX(-6px); filter: brightness(2.2); } 80% { transform: translateX(6px); filter: brightness(1); } }
+    .anim-hit { animation: hitShake 0.42s ease-out; }
+    @keyframes screenShake { 0%, 100% { transform: translate(0, 0); } 20% { transform: translate(-6px, 4px); } 40% { transform: translate(6px, -4px); } 60% { transform: translate(-4px, -3px); } 80% { transform: translate(4px, 3px); } }
+    .anim-screen-shake { animation: screenShake 0.35s ease-out; }
+    @keyframes floatDamage { 0% { opacity: 1; transform: translate(-50%, 0) scale(0.7); } 20% { transform: translate(-50%, -25px) scale(1.25); } 100% { opacity: 0; transform: translate(-50%, -75px) scale(0.95); } }
+    .dmg-popup { position: absolute; left: 50%; top: 20%; pointer-events: none; font-weight: 900; text-shadow: 0 3px 10px rgba(0,0,0,0.85); animation: floatDamage 1.05s cubic-bezier(0.16, 1, 0.3, 1) forwards; z-index: 40; white-space: nowrap; }
+    .rarity-SSR { border: 2px solid #fbbf24; box-shadow: 0 0 22px rgba(251, 191, 36, 0.55), inset 0 0 18px rgba(251, 191, 36, 0.25); background: linear-gradient(145deg, rgba(120, 53, 15, 0.55), rgba(30, 27, 75, 0.9)); }
+    .rarity-SR { border: 2px solid #c084fc; box-shadow: 0 0 18px rgba(192, 132, 252, 0.45), inset 0 0 14px rgba(192, 132, 252, 0.2); background: linear-gradient(145deg, rgba(88, 28, 135, 0.5), rgba(15, 23, 42, 0.9)); }
+    .rarity-R { border: 1.5px solid #38bdf8; box-shadow: 0 0 10px rgba(56, 189, 248, 0.3); background: linear-gradient(145deg, rgba(12, 74, 110, 0.45), rgba(15, 23, 42, 0.9)); }
+    @keyframes meteorShoot { 0% { transform: translate(-120vw, -60vh) rotate(28deg) scaleX(0.5); opacity: 0; } 20% { opacity: 1; } 65% { transform: translate(0, 0) rotate(28deg) scaleX(1.6); opacity: 1; } 100% { transform: translate(60vw, 35vh) rotate(28deg) scaleX(0.2); opacity: 0; } }
+    .meteor-line { position: absolute; width: 280px; height: 6px; border-radius: 999px; background: linear-gradient(90deg, transparent, #fff, #fde047); box-shadow: 0 0 28px 6px rgba(253, 224, 71, 0.85); animation: meteorShoot 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; }
+    @keyframes cardReveal { 0% { opacity: 0; transform: rotateY(90deg) scale(0.75); } 100% { opacity: 1; transform: rotateY(0deg) scale(1); } }
+    .card-reveal { animation: cardReveal 0.45s cubic-bezier(0.2, 0.9, 0.25, 1) both; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .btn-primary { background: linear-gradient(135deg, #6366f1, #8b5cf6); box-shadow: 0 4px 18px rgba(99, 102, 241, 0.45); transition: transform 0.15s, filter 0.15s; }
+    .btn-primary:hover:not(:disabled) { filter: brightness(1.1); }
+    .btn-primary:active:not(:disabled) { transform: translateY(1px) scale(0.97); }
+    .btn-gold { background: linear-gradient(135deg, #f59e0b, #fbbf24, #d97706); color: #0f172a; box-shadow: 0 4px 20px rgba(245, 158, 11, 0.45); transition: transform 0.15s, filter 0.15s; }
+    .btn-gold:hover:not(:disabled) { filter: brightness(1.08); }
+    .btn-gold:active:not(:disabled) { transform: translateY(1px) scale(0.97); }
+    .monster-img { filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.7)); object-fit: contain; }
+
+    @keyframes fxDmgBurst { 0% { opacity:0; transform:scale(0.3); } 40% { opacity:1; transform:scale(1.4); } 100% { opacity:0; transform:scale(2.0); } }
+    @keyframes fxHealRise { 0% { opacity:0; transform:translateY(20px) scale(0.6); } 40% { opacity:1; transform:translateY(-10px) scale(1.1); } 100% { opacity:0; transform:translateY(-50px) scale(0.9); } }
+    @keyframes fxBuffRing { 0% { opacity:0; transform:scale(0.4) rotate(0deg); } 40% { opacity:1; transform:scale(1.2) rotate(180deg); } 100% { opacity:0; transform:scale(1.8) rotate(360deg); } }
+    @keyframes fxDebuffFog { 0% { opacity:0; transform:scale(1.4); filter:blur(8px); } 40% { opacity:0.9; transform:scale(1.0); filter:blur(2px); } 100% { opacity:0; transform:scale(0.6); filter:blur(8px); } }
+    @keyframes fxNormal { 0% { opacity:0; transform:scale(0.5); } 40% { opacity:1; transform:scale(1.3); } 100% { opacity:0; transform:scale(1.7); } }
+    .fx-layer { position:absolute; inset:0; pointer-events:none; z-index:35; display:flex; align-items:center; justify-content:center; overflow:hidden; }
+    .fx-emoji { font-size: 5rem; position:absolute; filter: drop-shadow(0 0 20px currentColor); }
+    .fx-particle { position: absolute; width: 10px; height: 10px; border-radius: 50%; pointer-events: none; }
+    .fx-dmg .fx-emoji { animation: fxDmgBurst 0.75s ease-out forwards; color:#fb923c; }
+    .fx-heal .fx-emoji { animation: fxHealRise 0.9s ease-out forwards; color:#34d399; }
+    .fx-buff .fx-emoji { animation: fxBuffRing 0.85s ease-out forwards; color:#fbbf24; }
+    .fx-debuff .fx-emoji { animation: fxDebuffFog 0.85s ease-out forwards; color:#a855f7; }
+    .fx-normal .fx-emoji { animation: fxNormal 0.7s ease-out forwards; color:#e2e8f0; }
+    .fx-fire .fx-emoji { color:#fb923c; } .fx-water .fx-emoji { color:#38bdf8; } .fx-elec .fx-emoji { color:#facc15; } .fx-grass .fx-emoji { color:#34d399; } .fx-light .fx-emoji { color:#fde047; } .fx-dark .fx-emoji { color:#a855f7; } .fx-dragon .fx-emoji { color:#fb7185; }
+    .fx-beam { position:absolute; height:12px; border-radius:999px; box-shadow:0 0 24px 6px currentColor; }
+    .fx-beam.fire { background:linear-gradient(90deg, transparent, #f97316, #fde047, #f97316, transparent); color:#f97316; }
+    .fx-beam.water { background:linear-gradient(90deg, transparent, #38bdf8, #e0f2fe, #38bdf8, transparent); color:#38bdf8; }
+    .fx-beam.elec { background:linear-gradient(90deg, transparent, #facc15, #fff, #facc15, transparent); color:#facc15; }
+    .fx-beam.grass { background:linear-gradient(90deg, transparent, #34d399, #d1fae5, #34d399, transparent); color:#34d399; }
+    .fx-beam.light { background:linear-gradient(90deg, transparent, #fde047, #fff, #fde047, transparent); color:#fde047; }
+    .fx-beam.dark { background:linear-gradient(90deg, transparent, #a855f7, #3b0764, #a855f7, transparent); color:#a855f7; }
+    .fx-beam.dragon { background:linear-gradient(90deg, transparent, #fb7185, #fff, #fb7185, transparent); color:#fb7185; }
+
+    .stage-bg { position: absolute; inset: 0; z-index: 0; overflow: hidden; border-radius: 0.5rem; }
+    .stage-bg .layer { position: absolute; inset: 0; }
+    .bg-ch1 { background: linear-gradient(180deg, #0a1f0a 0%, #143d14 35%, #1e5a1e 60%, #0d2b0d 100%); }
+    .bg-ch1 .layer-1 { background: radial-gradient(ellipse at 50% 0%, rgba(134,239,172,0.18), transparent 70%); }
+    .bg-ch1 .layer-2 { background-image: radial-gradient(2px 2px at 15% 30%, rgba(167,243,208,0.5), transparent), radial-gradient(3px 3px at 45% 20%, rgba(167,243,208,0.4), transparent), radial-gradient(2px 2px at 75% 40%, rgba(167,243,208,0.5), transparent), radial-gradient(4px 4px at 85% 70%, rgba(167,243,208,0.3), transparent); animation: twinkle 6s linear infinite; }
+    .bg-ch1 .layer-3 { background: radial-gradient(ellipse 120px 220px at 10% 90%, rgba(20,61,20,0.9), transparent), radial-gradient(ellipse 100px 180px at 90% 88%, rgba(20,61,20,0.9), transparent), radial-gradient(ellipse 80px 150px at 30% 95%, rgba(13,43,13,0.95), transparent), radial-gradient(ellipse 90px 170px at 70% 92%, rgba(13,43,13,0.95), transparent); }
+    .bg-ch1 .fog { background: linear-gradient(180deg, transparent 40%, rgba(167,243,208,0.12) 70%, rgba(167,243,208,0.22) 100%); animation: fogMove 8s ease-in-out infinite alternate; }
+    @keyframes fogMove { 0% { transform: translateX(-8px); } 100% { transform: translateX(8px); } }
+    .bg-ch2 { background: linear-gradient(180deg, #1a0505 0%, #3b0a0a 30%, #7c2d12 60%, #f97316 100%); }
+    .bg-ch2 .layer-1 { background: radial-gradient(ellipse at 50% 100%, rgba(253,224,71,0.35), transparent 65%); }
+    .bg-ch2 .layer-2 { background: radial-gradient(3px 3px at 20% 35%, rgba(253,224,71,0.7), transparent), radial-gradient(2px 2px at 65% 25%, rgba(251,146,60,0.7), transparent), radial-gradient(4px 4px at 80% 55%, rgba(253,224,71,0.5), transparent); animation: emberFloat 5s ease-in-out infinite alternate; }
+    @keyframes emberFloat { 0% { transform: translateY(0); } 100% { transform: translateY(-12px); } }
+    .bg-ch2 .layer-3 { background: linear-gradient(160deg, transparent 40%, rgba(0,0,0,0.5) 60%), linear-gradient(20deg, transparent 45%, rgba(0,0,0,0.45) 65%); }
+    .bg-ch2 .lava { background: linear-gradient(0deg, #f97316 0%, #fbbf24 8%, transparent 25%); animation: lavaGlow 2.5s ease-in-out infinite alternate; }
+    @keyframes lavaGlow { 0% { opacity: 0.75; } 100% { opacity: 1; } }
+    .bg-ch3 { background: linear-gradient(180deg, #042f4a 0%, #0369a1 40%, #0c4a6e 75%, #082f49 100%); }
+    .bg-ch3 .layer-1 { background: radial-gradient(ellipse at 50% 0%, rgba(125,211,252,0.25), transparent 70%); }
+    .bg-ch3 .layer-2 { background-image: radial-gradient(4px 4px at 20% 60%, rgba(186,230,253,0.4), transparent), radial-gradient(3px 3px at 55% 45%, rgba(186,230,253,0.35), transparent), radial-gradient(5px 5px at 80% 70%, rgba(186,230,253,0.3), transparent); animation: bubbleRise 6s linear infinite; }
+    @keyframes bubbleRise { 0% { transform: translateY(20px); } 100% { transform: translateY(-30px); } }
+    .bg-ch3 .layer-3 { background: radial-gradient(ellipse 150px 300px at 50% 100%, rgba(8,47,73,0.95), transparent), linear-gradient(180deg, transparent 60%, rgba(8,47,73,0.8) 100%); }
+    .bg-ch3 .waves { background: repeating-linear-gradient(180deg, transparent 0 40px, rgba(125,211,252,0.06) 40px 42px); animation: waveShift 4s linear infinite; }
+    @keyframes waveShift { 0% { transform: translateY(0); } 100% { transform: translateY(42px); } }
+    .bg-ch4 { background: linear-gradient(180deg, #0f0524 0%, #1e1b4b 35%, #312e81 65%, #4c1d95 100%); }
+    .bg-ch4 .layer-1 { background: radial-gradient(ellipse at 50% 20%, rgba(253,224,71,0.25), transparent 65%); }
+    .bg-ch4 .layer-2 { background-image: radial-gradient(2px 2px at 10% 15%, rgba(255,255,255,0.9), transparent), radial-gradient(2px 2px at 35% 30%, rgba(253,224,71,0.8), transparent), radial-gradient(3px 3px at 60% 10%, rgba(199,210,254,0.9), transparent), radial-gradient(2px 2px at 80% 40%, rgba(244,114,182,0.7), transparent), radial-gradient(1.5px 1.5px at 90% 20%, rgba(255,255,255,0.8), transparent); animation: twinkle 4s linear infinite; }
+    .bg-ch4 .layer-3 { background: linear-gradient(180deg, transparent 50%, rgba(15,5,36,0.9) 100%), radial-gradient(ellipse 100px 400px at 50% 50%, rgba(139,92,246,0.15), transparent 70%); }
+    .bg-ch4 .pillar { background: linear-gradient(180deg, transparent, rgba(168,85,247,0.25), transparent); animation: pillarPulse 3s ease-in-out infinite alternate; }
+    @keyframes pillarPulse { 0% { opacity: 0.4; } 100% { opacity: 0.9; } }
+    .bg-arena { background: linear-gradient(180deg, #1e1b4b 0%, #312e81 35%, #581c87 65%, #831843 100%); }
+    .bg-arena .layer-1 { background: radial-gradient(ellipse at 50% 100%, rgba(251,113,133,0.3), transparent 65%); }
+    .bg-arena .layer-2 { background-image: repeating-linear-gradient(90deg, transparent 0 60px, rgba(255,255,255,0.04) 60px 62px), repeating-linear-gradient(0deg, transparent 0 60px, rgba(255,255,255,0.04) 60px 62px); }
+    .bg-arena .layer-3 { background: radial-gradient(ellipse at 50% 0%, rgba(251,191,36,0.2), transparent 60%); }
+
+    .skill-btn-locked { opacity: 0.35; pointer-events: none; filter: grayscale(0.6); }
+    .busy-indicator { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); z-index:45; pointer-events:none; }
+    .ripple { position: absolute; border-radius: 50%; background: rgba(255,255,255,0.5); transform: scale(0); animation: rippleAnim 0.55s ease-out forwards; pointer-events: none; z-index: 50; }
+    @keyframes rippleAnim { to { transform: scale(3.5); opacity: 0; } }
+    .hitstop { animation: hitstopAnim 0.06s linear !important; }
+    @keyframes hitstopAnim { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.02); } }
+    @keyframes lowHpPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
+    .low-hp { animation: lowHpPulse 0.8s ease-in-out infinite; }
+    .screen-flash { position: fixed; inset: 0; pointer-events: none; z-index: 55; opacity: 0; }
+    .screen-flash.flash-super { animation: flashSuper 0.45s ease-out; }
+    .screen-flash.flash-hit { animation: flashHit 0.3s ease-out; }
+    .screen-flash.flash-win { animation: flashWin 0.8s ease-out; }
+    @keyframes flashSuper { 0% { opacity: 0; box-shadow: inset 0 0 0 0 rgba(253,224,71,0); } 30% { opacity: 1; box-shadow: inset 0 0 120px 30px rgba(253,224,71,0.6); } 100% { opacity: 0; box-shadow: inset 0 0 0 0 rgba(253,224,71,0); } }
+    @keyframes flashHit { 0% { opacity: 0; box-shadow: inset 0 0 0 0 rgba(244,63,94,0); } 30% { opacity: 1; box-shadow: inset 0 0 90px 20px rgba(244,63,94,0.5); } 100% { opacity: 0; box-shadow: inset 0 0 0 0 rgba(244,63,94,0); } }
+    @keyframes flashWin { 0% { opacity: 0; box-shadow: inset 0 0 0 0 rgba(251,191,36,0); } 30% { opacity: 1; box-shadow: inset 0 0 150px 40px rgba(251,191,36,0.6); } 100% { opacity: 0; box-shadow: inset 0 0 0 0 rgba(251,191,36,0); } }
+    .confetti { position: fixed; width: 10px; height: 14px; top: -20px; z-index: 56; pointer-events: none; border-radius: 2px; animation: confettiFall linear forwards; }
+    @keyframes confettiFall { 0% { transform: translateY(0) rotate(0deg); opacity: 1; } 100% { transform: translateY(110vh) rotate(720deg); opacity: 0.8; } }
+    @keyframes floatDamageSuper { 0% { opacity: 1; transform: translate(-50%, 0) scale(0.7); } 15% { transform: translate(-50%, -30px) scale(1.6); } 30% { transform: translate(-50%, -20px) scale(1.2); } 100% { opacity: 0; transform: translate(-50%, -80px) scale(1.0); } }
+    .dmg-popup-super { animation: floatDamageSuper 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards !important; }
+    .hp-bar-transition { transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1) !important; }
+    input[type=range].vol-slider { -webkit-appearance: none; appearance: none; height: 4px; border-radius: 999px; background: #334155; outline: none; }
+    input[type=range].vol-slider::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 14px; height: 14px; border-radius: 50%; background: #fbbf24; cursor: pointer; box-shadow: 0 0 8px rgba(251,191,36,0.7); }
+    input[type=range].vol-slider::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: #fbbf24; cursor: pointer; border: none; }
+
+    .arcade-frame { position: relative; padding: 16px 18px 26px; background: linear-gradient(145deg, #2d3748 0%, #1a202c 40%, #2d3748 70%, #1a202c 100%); border-radius: 20px; box-shadow: 0 0 0 3px #0f172a, 0 0 0 6px #4a5568, 0 0 0 8px #1a202c, 0 12px 40px rgba(0, 0, 0, 0.75), inset 0 2px 0 rgba(255, 255, 255, 0.08), inset 0 -4px 12px rgba(0, 0, 0, 0.5); flex: 1; display: flex; flex-direction: column; min-height: 0; }
+    .arcade-frame::before, .arcade-frame::after { content: ''; position: absolute; width: 10px; height: 10px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #a0aec0, #4a5568 60%, #1a202c); box-shadow: 0 0 0 2px #0f172a, inset 0 1px 2px rgba(255,255,255,0.4); top: 8px; }
+    .arcade-frame::before { left: 8px; } .arcade-frame::after { right: 8px; }
+    .arcade-rivet-bl, .arcade-rivet-br { position: absolute; width: 10px; height: 10px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #a0aec0, #4a5568 60%, #1a202c); box-shadow: 0 0 0 2px #0f172a, inset 0 1px 2px rgba(255,255,255,0.4); bottom: 8px; }
+    .arcade-rivet-bl { left: 8px; } .arcade-rivet-br { right: 8px; }
+    .arcade-top-logo { position: absolute; top: -14px; left: 50%; transform: translateX(-50%); width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(180deg, #ef4444 0%, #ef4444 46%, #1a202c 46%, #1a202c 54%, #f8fafc 54%, #f8fafc 100%); border: 3px solid #0f172a; box-shadow: 0 0 0 2px #4a5568, 0 4px 12px rgba(0,0,0,0.6), inset 0 0 12px rgba(0,0,0,0.3); z-index: 25; }
+    .arcade-top-logo::after { content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 12px; height: 12px; border-radius: 50%; background: #f8fafc; border: 2px solid #0f172a; box-shadow: inset 0 0 4px rgba(0,0,0,0.4); }
+    .arcade-side-btn { position: absolute; width: 10px; height: 10px; border-radius: 50%; top: 50%; transform: translateY(-50%); box-shadow: 0 0 0 2px #0f172a, inset 0 1px 2px rgba(255,255,255,0.5); }
+    .arcade-side-btn.left { left: -5px; background: radial-gradient(circle at 35% 35%, #fbbf24, #d97706 60%, #78350f); }
+    .arcade-side-btn.right { right: -5px; background: radial-gradient(circle at 35% 35%, #38bdf8, #0284c7 60%, #0c4a6e); }
+    .arcade-screen { position: relative; border-radius: 10px; border: 3px solid #0f172a; box-shadow: inset 0 0 0 2px #4a5568, inset 0 0 24px rgba(99, 102, 241, 0.25), 0 0 18px rgba(99, 102, 241, 0.35); overflow: hidden; flex: 1; min-height: 0; display: flex; flex-direction: column; }
+    .arcade-control-bar { position: absolute; bottom: 0; left: 0; right: 0; height: 10px; background: linear-gradient(180deg, #2d3748, #1a202c); border-top: 2px solid #4a5568; display: flex; align-items: center; justify-content: center; gap: 4px; }
+    .arcade-control-bar .dot { width: 5px; height: 5px; border-radius: 50%; background: #fbbf24; box-shadow: 0 0 6px rgba(251,191,36,0.8); animation: dotBlink 1.2s ease-in-out infinite; }
+    .arcade-control-bar .dot:nth-child(2) { animation-delay: 0.2s; background: #38bdf8; box-shadow: 0 0 6px rgba(56,189,248,0.8); }
+    .arcade-control-bar .dot:nth-child(3) { animation-delay: 0.4s; background: #ef4444; box-shadow: 0 0 6px rgba(239,68,68,0.8); }
+    @keyframes dotBlink { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+
+    .star-badge { color: #fbbf24; text-shadow: 0 0 6px rgba(251,191,36,0.8); }
+    .evolve-btn { background: linear-gradient(135deg, #10b981, #34d399); color: #022c22; box-shadow: 0 3px 12px rgba(16,185,129,0.45); }
+    .evolve-btn:hover:not(:disabled) { filter: brightness(1.1); }
+    .evolve-btn:active:not(:disabled) { transform: scale(0.96); }
+    .passive-tag { font-size: 9px; padding: 1px 6px; border-radius: 999px; background: rgba(251,191,36,0.15); border: 1px solid rgba(251,191,36,0.35); color: #fde047; }
+
+    .exp-bar { height: 4px; border-radius: 999px; background: #1e293b; overflow: hidden; }
+    .exp-fill { height: 100%; background: linear-gradient(90deg, #38bdf8, #818cf8); border-radius: 999px; transition: width 0.4s ease-out; }
+    .exp-fill-max { background: linear-gradient(90deg, #fbbf24, #f59e0b); }
+
+    .scroll-area { overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; }
+    .scroll-area::-webkit-scrollbar { width: 6px; }
+    .scroll-area::-webkit-scrollbar-thumb { background: rgba(148,163,184,0.3); border-radius: 999px; }
+
+    .status-tag { font-size: 8px; padding: 1px 5px; border-radius: 999px; font-weight: 800; }
+    .status-poison { background: rgba(168,85,247,0.25); color: #d8b4fe; border: 1px solid rgba(168,85,247,0.5); }
+    .status-burn { background: rgba(249,115,22,0.25); color: #fdba74; border: 1px solid rgba(249,115,22,0.5); }
+    .status-paralysis { background: rgba(250,204,21,0.25); color: #fde047; border: 1px solid rgba(250,204,21,0.5); }
+    .status-sleep { background: rgba(100,116,139,0.25); color: #cbd5e1; border: 1px solid rgba(100,116,139,0.5); }
+
+    .help-tab { transition: all 0.2s; }
+    .help-tab.active { background: linear-gradient(135deg, #6366f1, #8b5cf6); color: #fff; box-shadow: 0 2px 10px rgba(99,102,241,0.5); }
+    .help-tab:not(.active) { background: rgba(30,41,59,0.8); color: #94a3b8; }
+  </style>
+</head>
+<body>
+  <div class="stars-bg"></div>
+  <div id="screen-flash" class="screen-flash"></div>
+  <div id="confetti-layer" class="fixed inset-0 pointer-events-none z-[56]"></div>
+
+  <div class="console-shell max-w-6xl mx-auto">
+    <div class="flex items-center justify-between px-2 pb-2 shrink-0">
+      <div class="flex items-center gap-2"><div class="power-led"></div><span class="text-[9px] font-black tracking-widest text-slate-400">POWER</span></div>
+      <div class="flex-1 mx-4"><div class="cart-slot"></div></div>
+      <span class="text-[9px] font-black tracking-widest text-slate-500">STARDUST-30</span>
+    </div>
+
+    <div class="console-screen">
+      <header class="glass border-b border-slate-700/60 px-3 py-2 shrink-0">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <div class="w-7 h-7 rounded-lg bg-gradient-to-br from-indigo-500 via-purple-500 to-amber-400 flex items-center justify-center shadow-lg">
+              <svg viewBox="0 0 24 24" class="w-4 h-4 text-white" fill="currentColor"><path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/></svg>
+            </div>
+            <h1 class="text-xs sm:text-sm font-black tracking-wide bg-gradient-to-r from-indigo-200 via-white to-amber-200 bg-clip-text text-transparent">星塵紀元：精靈對決</h1>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button onclick="openHelp()" class="hw-btn p-1.5 rounded-lg text-amber-300 text-[10px] font-bold" title="玩法說明">📖</button>
+            <div class="flex items-center gap-1 px-2 py-0.5 rounded-full bg-slate-900/80 border border-amber-400/40 text-amber-300 font-bold text-[11px]">
+              <svg viewBox="0 0 24 24" class="w-3 h-3 text-amber-400" fill="currentColor"><path d="M12 2L4 9l8 13 8-13-8-7zm0 3.2L16.8 9 12 16.9 7.2 9 12 5.2z"/></svg>
+              <span id="ui-diamonds">0</span>
+            </div>
+            <button onclick="openTypeChart()" class="hw-btn p-1.5 rounded-lg text-sky-300 text-[10px] font-bold" title="屬性表">屬性表</button>
+            <button id="btn-mute" onclick="toggleMute()" class="hw-btn p-1.5 rounded-lg text-slate-200" title="音效">
+              <svg id="icon-sound-on" viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+              <svg id="icon-sound-off" viewBox="0 0 24 24" class="w-3.5 h-3.5 hidden text-rose-400" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5L6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main class="relative z-10 flex-1 min-h-0 flex flex-col">
+
+        <section id="view-story" class="flex-1 min-h-0 flex flex-col p-3 gap-3">
+          <div class="glass rounded-xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 border border-indigo-400/30 shrink-0">
+            <div>
+              <h2 class="text-sm sm:text-base font-black text-white">翠羽地區冒險地圖</h2>
+              <p class="text-[11px] text-slate-400">速度順序・狀態結算・命中率！</p>
+            </div>
+            <div class="flex gap-1.5">
+              <button id="btn-checkin" onclick="dailyCheckIn()" class="btn-gold px-3 py-1.5 rounded-lg text-[11px] font-black">🎁 簽到 +300</button>
+              <button onclick="playPrologue()" class="hw-btn px-2.5 py-1.5 rounded-lg text-[11px] font-bold text-indigo-200">序章</button>
+            </div>
+          </div>
+          <div id="chapter-list" class="scroll-area flex-1 min-h-0 grid grid-cols-1 md:grid-cols-2 gap-2 pr-1"></div>
+          <div class="glass rounded-xl p-2 flex flex-wrap items-center justify-between gap-2 shrink-0">
+            <span class="text-[10px] text-slate-400">本機存檔</span>
+            <div class="flex gap-1.5">
+              <button onclick="exportSave()" class="hw-btn px-2 py-1 rounded-md text-[10px] font-bold text-sky-300">匯出</button>
+              <label class="hw-btn px-2 py-1 rounded-md text-[10px] font-bold text-emerald-300 cursor-pointer">匯入<input type="file" accept=".json" class="hidden" onchange="importSave(event)" /></label>
+              <button onclick="openResetConfirm()" class="hw-btn px-2 py-1 rounded-md text-[10px] font-bold text-rose-300">重置</button>
+            </div>
+          </div>
+        </section>
+
+        <section id="view-gacha" class="hidden flex-1 min-h-0 flex-col p-3 gap-3">
+          <div class="glass rounded-xl p-4 text-center relative overflow-hidden border border-amber-400/30 shrink-0">
+            <h2 class="text-lg font-black bg-gradient-to-r from-amber-200 via-yellow-100 to-purple-200 bg-clip-text text-transparent">召喚你的星輝夥伴</h2>
+            <p class="text-[10px] text-slate-400 mt-1">SSR 5% ・ SR 25% ・ R 70% ・ 十連保底 SR ・ 只抽一階寶可夢</p>
+            <div class="mt-3 flex items-center justify-center gap-2">
+              <button onclick="doGacha(1)" class="btn-primary px-4 py-2 rounded-xl text-xs font-black">單抽 💎100</button>
+              <button onclick="doGacha(10)" class="btn-gold px-4 py-2 rounded-xl text-xs font-black">十連 💎900</button>
+            </div>
+          </div>
+          <div id="gacha-results-wrap" class="hidden glass rounded-xl p-3 flex-1 min-h-0 flex flex-col">
+            <h3 class="text-[11px] font-bold text-amber-300 mb-2 shrink-0">🌠 本次祈願結果</h3>
+            <div id="gacha-results" class="scroll-area flex-1 min-h-0 grid grid-cols-3 sm:grid-cols-5 gap-2 pr-1"></div>
+          </div>
+        </section>
+
+        <section id="view-team" class="hidden flex-1 min-h-0 flex-col p-3 gap-3">
+          <div class="glass rounded-xl p-3 border border-indigo-400/25 shrink-0">
+            <div class="flex items-center justify-between mb-2">
+              <h2 class="text-xs sm:text-sm font-black text-white">出戰隊伍（最多 3 隻）</h2>
+              <span id="team-count-badge" class="px-2 py-0.5 rounded-full bg-indigo-500/25 border border-indigo-400/40 text-[10px] font-bold text-indigo-200">0 / 3</span>
+            </div>
+            <div id="team-slots" class="grid grid-cols-1 sm:grid-cols-3 gap-2"></div>
+          </div>
+          <div class="glass rounded-xl p-3 flex-1 min-h-0 flex flex-col">
+            <h3 class="text-xs font-black text-white mb-2 shrink-0">精靈圖鑑（<span id="owned-count">0</span> / <span id="total-count">0</span>）</h3>
+            <div id="monster-dex" class="scroll-area flex-1 min-h-0 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2 pr-1"></div>
+          </div>
+        </section>
+
+        <section id="view-arena" class="hidden flex-1 min-h-0 flex-col p-3 gap-3">
+          <div class="glass rounded-xl p-3 border border-rose-400/30 text-center shrink-0">
+            <h2 class="text-lg font-black text-white">⚔️ 星塵競技場</h2>
+            <p class="text-[11px] text-slate-400">挑戰強敵，賺取鑽石與 EXP！</p>
+          </div>
+          <div id="arena-list" class="scroll-area flex-1 min-h-0 grid grid-cols-1 md:grid-cols-3 gap-2 pr-1"></div>
+        </section>
+
+        <section id="view-battle" class="hidden flex-1 min-h-0 flex-col p-2 gap-2">
+          <div id="battle-stage" class="arcade-frame">
+            <div class="arcade-top-logo"></div>
+            <div class="arcade-side-btn left"></div>
+            <div class="arcade-side-btn right"></div>
+            <div class="arcade-rivet-bl"></div>
+            <div class="arcade-rivet-br"></div>
+
+            <div class="flex items-center justify-between gap-2 mb-2 relative z-20 shrink-0">
+              <div class="text-[11px] font-black text-indigo-200 truncate" id="battle-title">戰鬥中</div>
+              <div class="flex items-center gap-1">
+                <button id="btn-auto" onclick="toggleAutoBattle()" class="hw-btn px-2 py-0.5 rounded-md text-[10px] font-bold text-slate-300">自動：關</button>
+                <button id="btn-speed" onclick="toggleSpeed()" class="hw-btn px-2 py-0.5 rounded-md text-[10px] font-bold text-slate-300">速度：1x</button>
+                <button onclick="exitBattle()" class="hw-btn px-2 py-0.5 rounded-md text-[10px] font-bold text-rose-300">撤退</button>
+              </div>
+            </div>
+
+            <div id="battle-field" class="arcade-screen relative p-2 sm:p-4 flex-col justify-between overflow-hidden">
+              <div id="stage-bg" class="stage-bg"></div>
+              <div id="battle-fx-layer" class="pointer-events-none absolute inset-0 z-30"></div>
+              <div id="busy-indicator" class="busy-indicator hidden">
+                <div class="px-3 py-1 rounded-full bg-slate-900/90 border border-indigo-400/50 text-[10px] font-black text-indigo-200 animate-pulse">⏳ 行動中…</div>
+              </div>
+
+              <div class="flex items-start justify-between gap-2 relative z-10">
+                <div class="glass-card rounded-lg p-2 w-[52%] sm:w-[200px]">
+                  <div class="flex items-center justify-between gap-1">
+                    <span id="enemy-name" class="text-[11px] font-black text-white truncate">敵方精靈</span>
+                    <span id="enemy-type" class="text-[9px] px-1 py-0.5 rounded font-bold">火</span>
+                  </div>
+                  <div class="mt-1 w-full h-2 bg-slate-800 rounded-full overflow-hidden border border-slate-700"><div id="enemy-hp-bar" class="h-full bg-gradient-to-r from-rose-500 to-orange-400 hp-bar-transition" style="width: 100%"></div></div>
+                  <div class="flex justify-between text-[9px] text-slate-300 mt-0.5"><span id="enemy-team-left">剩餘: 1</span><span id="enemy-hp-text">100 / 100</span></div>
+                </div>
+                <div class="relative flex-1 flex justify-end items-center pr-2">
+                  <div id="enemy-sprite" class="w-24 h-24 sm:w-32 sm:h-32 monster-float-enemy relative flex items-center justify-center"></div>
+                  <div id="enemy-dmg-anchor" class="absolute inset-0 pointer-events-none"></div>
+                </div>
+              </div>
+
+              <div class="flex items-end justify-between gap-2 relative z-10 mt-2">
+                <div class="relative flex-1 flex justify-start items-center pl-2">
+                  <div id="player-sprite" class="w-24 h-24 sm:w-32 sm:h-32 monster-float relative flex items-center justify-center"></div>
+                  <div id="player-dmg-anchor" class="absolute inset-0 pointer-events-none"></div>
+                </div>
+                <div class="glass-card rounded-lg p-2 w-[52%] sm:w-[210px]">
+                  <div class="flex items-center justify-between gap-1">
+                    <span id="player-name" class="text-[11px] font-black text-white truncate">我方精靈</span>
+                    <span id="player-type" class="text-[9px] px-1 py-0.5 rounded font-bold">火</span>
+                  </div>
+                  <div class="mt-1 w-full h-2 bg-slate-800 rounded-full overflow-hidden border border-slate-700"><div id="player-hp-bar" class="h-full bg-gradient-to-r from-emerald-500 to-teal-300 hp-bar-transition" style="width: 100%"></div></div>
+                  <div class="flex justify-between text-[9px] text-slate-300 mt-0.5"><span id="player-energy">能量: 0</span><span id="player-hp-text">100 / 100</span></div>
+                  <div class="exp-bar mt-1"><div id="player-exp-bar" class="exp-fill" style="width: 0%"></div></div>
+                  <div class="text-[8px] text-slate-400 mt-0.5" id="player-exp-text">EXP 0 / 50</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="arcade-control-bar"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+
+            <div id="battle-log" class="mt-2 px-2.5 py-1.5 rounded-lg bg-slate-900/90 border border-indigo-400/25 text-[11px] text-indigo-100 font-medium min-h-[34px] flex items-center shrink-0">戰鬥開始！請選擇你的指令。</div>
+
+            <div class="mt-2 grid grid-cols-1 md:grid-cols-4 gap-1.5 shrink-0">
+              <div id="battle-skills" class="md:col-span-3 grid grid-cols-1 sm:grid-cols-3 gap-1.5"></div>
+              <div class="grid grid-cols-2 md:grid-cols-1 gap-1.5">
+                <button id="btn-potion" onclick="usePotion()" class="hw-btn px-2 py-2 rounded-lg text-[10px] font-bold text-emerald-200">💊 傷藥 (<span id="potion-count">3</span>)</button>
+                <button onclick="openSwitchModal()" class="hw-btn px-2 py-2 rounded-lg text-[10px] font-bold text-sky-200">🔄 更換</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <div class="shrink-0 border-t border-slate-700/60 bg-slate-950/60">
+        <div class="max-w-lg mx-auto grid grid-cols-4 gap-1 px-2 py-1.5">
+          <button onclick="switchTab('story')" data-tab="story" class="nav-btn hw-btn py-1.5 rounded-lg flex flex-col items-center gap-0.5 text-[10px] font-bold transition text-indigo-300"><span class="text-sm">🗺️</span><span>冒險</span></button>
+          <button onclick="switchTab('gacha')" data-tab="gacha" class="nav-btn hw-btn py-1.5 rounded-lg flex flex-col items-center gap-0.5 text-[10px] font-bold transition text-slate-400"><span class="text-sm">🌠</span><span>抽卡</span></button>
+          <button onclick="switchTab('team')" data-tab="team" class="nav-btn hw-btn py-1.5 rounded-lg flex flex-col items-center gap-0.5 text-[10px] font-bold transition text-slate-400"><span class="text-sm">📖</span><span>編隊</span></button>
+          <button onclick="switchTab('arena')" data-tab="arena" class="nav-btn hw-btn py-1.5 rounded-lg flex flex-col items-center gap-0.5 text-[10px] font-bold transition text-slate-400"><span class="text-sm">⚔️</span><span>競技</span></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex items-center justify-between px-2 pt-2 shrink-0">
+      <div class="dpad"><div class="up"></div><div class="left"></div><div class="center"></div><div class="right"></div><div class="down"></div></div>
+      <div class="flex items-center gap-2">
+        <div class="w-9 h-9 rounded-full btn-b hw-btn flex items-center justify-center text-[10px] font-black">B</div>
+        <div class="w-9 h-9 rounded-full btn-a hw-btn flex items-center justify-center text-[10px] font-black">A</div>
+      </div>
+      <div class="flex gap-1">
+        <div class="w-1 h-6 rounded-full bg-slate-800"></div>
+        <div class="w-1 h-6 rounded-full bg-slate-800"></div>
+        <div class="w-1 h-6 rounded-full bg-slate-800"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="gacha-overlay" class="hidden fixed inset-0 z-50 bg-slate-950/95 flex items-center justify-center overflow-hidden">
+    <div class="meteor-line"></div>
+    <div class="text-center z-10 animate-pulse"><div class="text-5xl mb-3">✨</div><div class="text-xl font-black text-amber-200 tracking-widest">星辰祈願召喚中...</div></div>
+  </div>
+  <div id="story-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-3">
+    <div class="glass w-full max-w-2xl rounded-2xl p-4 sm:p-6 border border-indigo-400/50 shadow-2xl">
+      <div class="flex items-start gap-3 sm:gap-4">
+        <div id="story-avatar" class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-slate-800 border border-indigo-400/40 flex items-center justify-center text-3xl sm:text-4xl shrink-0"></div>
+        <div class="flex-1 min-w-0"><div id="story-speaker" class="text-xs sm:text-sm font-black text-amber-300 mb-1">角色</div><p id="story-text" class="text-sm sm:text-base text-slate-100 leading-relaxed min-h-[68px]"></p></div>
+      </div>
+      <div class="flex justify-end gap-2 mt-4"><button onclick="skipStory()" class="hw-btn px-3.5 py-2 rounded-xl text-xs font-bold text-slate-300">跳過</button><button onclick="nextStoryLine()" class="btn-primary px-5 py-2 rounded-xl text-xs sm:text-sm font-black text-white">繼續 ▸</button></div>
+    </div>
+  </div>
+  <div id="type-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeModal('type-modal')">
+    <div class="glass w-full max-w-md rounded-2xl p-5 border border-sky-400/40 max-h-[85vh] overflow-y-auto scroll-area" onclick="event.stopPropagation()">
+      <h3 class="text-lg font-black text-sky-200 mb-3">屬性相剋速查表</h3>
+      <div class="space-y-2 text-sm">
+        <div class="p-2 rounded-xl bg-slate-900/80 border border-slate-700">🔥 <strong>火</strong> → 🌿<strong>草</strong>、🧊<strong>冰</strong>、🐛<strong>蟲</strong></div>
+        <div class="p-2 rounded-xl bg-slate-900/80 border border-slate-700">💧 <strong>水</strong> → 🔥<strong>火</strong>、🪨<strong>岩石</strong>、⛰️<strong>地面</strong></div>
+        <div class="p-2 rounded-xl bg-slate-900/80 border border-slate-700">🌿 <strong>草</strong> → 💧<strong>水</strong>、⛰️<strong>地面</strong>、🪨<strong>岩石</strong></div>
+        <div class="p-2 rounded-xl bg-slate-900/80 border border-slate-700">⚡ <strong>電</strong> → 💧<strong>水</strong>、🕊️<strong>飛行</strong></div>
+        <div class="p-2 rounded-xl bg-slate-900/80 border border-slate-700">🥊 <strong>格鬥</strong> → ⬜<strong>一般</strong>、🪨<strong>岩石</strong>、🧊<strong>冰</strong>、🌑<strong>惡</strong></div>
+        <div class="p-2 rounded-xl bg-slate-900/80 border border-slate-700">🔮 <strong>超能力</strong> → 🥊<strong>格鬥</strong>、☠️<strong>毒</strong></div>
+        <div class="p-2 rounded-xl bg-slate-900/80 border border-slate-700">🐉 <strong>龍</strong> → 🐉<strong>龍</strong></div>
+        <div class="p-2 rounded-xl bg-slate-900/80 border border-slate-700">🌑 <strong>惡</strong> → 👻<strong>幽靈</strong>、🔮<strong>超能力</strong></div>
+        <div class="p-2 rounded-xl bg-slate-900/80 border border-slate-700">🧚 <strong>妖精</strong> → 🥊<strong>格鬥</strong>、🐉<strong>龍</strong>、🌑<strong>惡</strong></div>
+      </div>
+      <p class="text-xs text-slate-400 mt-3">雙屬性防禦時，兩個屬性的倍率相乘。被剋制時傷害降為 0.5x。</p>
+      <button onclick="closeModal('type-modal')" class="mt-4 w-full py-2.5 rounded-xl btn-primary font-bold text-sm">關閉</button>
+    </div>
+  </div>
+  <div id="switch-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeModal('switch-modal')">
+    <div class="glass w-full max-w-md rounded-2xl p-5 border border-sky-400/40" onclick="event.stopPropagation()">
+      <h3 class="text-lg font-black text-white mb-3">選擇要上場的精靈</h3>
+      <div id="switch-list" class="space-y-2"></div>
+      <button onclick="closeModal('switch-modal')" class="mt-4 w-full py-2 rounded-xl hw-btn font-bold text-sm text-slate-300">取消</button>
+    </div>
+  </div>
+  <div id="toast-modal" class="hidden fixed inset-0 z-[60] bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass w-full max-w-sm rounded-2xl p-5 border border-indigo-400/40 text-center">
+      <div id="toast-icon" class="text-4xl mb-2">✨</div>
+      <h3 id="toast-title" class="text-lg font-black text-white mb-1.5">提示</h3>
+      <p id="toast-msg" class="text-sm text-slate-300 mb-4 whitespace-pre-line"></p>
+      <div id="toast-actions" class="flex gap-2 justify-center"><button onclick="closeModal('toast-modal')" class="btn-primary px-6 py-2 rounded-xl text-sm font-bold">確定</button></div>
+    </div>
+  </div>
+
+  <div id="help-modal" class="hidden fixed inset-0 z-[65] bg-black/85 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4" onclick="closeModal('help-modal')">
+    <div class="glass w-full max-w-2xl rounded-2xl border border-amber-400/50 shadow-2xl max-h-[92vh] flex flex-col" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between px-4 pt-3 pb-2 shrink-0">
+        <h3 class="text-base sm:text-lg font-black text-amber-300">📖 遊戲玩法說明</h3>
+        <button onclick="closeModal('help-modal')" class="hw-btn px-2.5 py-1 rounded-lg text-[11px] font-bold text-slate-300">關閉 ✕</button>
+      </div>
+      <div class="flex gap-1 px-3 pb-2 shrink-0 overflow-x-auto no-scrollbar">
+        <button onclick="switchHelpTab('basic')" data-helptab="basic" class="help-tab active px-3 py-1.5 rounded-lg text-[11px] font-bold whitespace-nowrap">🎮 基本玩法</button>
+        <button onclick="switchHelpTab('type')" data-helptab="type" class="help-tab px-3 py-1.5 rounded-lg text-[11px] font-bold whitespace-nowrap">🔥 屬性相剋</button>
+        <button onclick="switchHelpTab('evo')" data-helptab="evo" class="help-tab px-3 py-1.5 rounded-lg text-[11px] font-bold whitespace-nowrap">🧬 進化系統</button>
+        <button onclick="switchHelpTab('battle')" data-helptab="battle" class="help-tab px-3 py-1.5 rounded-lg text-[11px] font-bold whitespace-nowrap">⚔️ 戰鬥指令</button>
+        <button onclick="switchHelpTab('grow')" data-helptab="grow" class="help-tab px-3 py-1.5 rounded-lg text-[11px] font-bold whitespace-nowrap">📈 養成系統</button>
+      </div>
+      <div class="scroll-area flex-1 min-h-0 px-4 pb-4 space-y-3 text-xs sm:text-sm text-slate-200" id="help-content"></div>
+    </div>
+  </div>
+
+  <script>
+    // ========== 工具 ==========
+    let masterVolume = 0.7;
+    function setVolume(v) { masterVolume = v / 100; }
+    function vibrate(pattern) { try { if (navigator.vibrate) navigator.vibrate(pattern); } catch (e) {} }
+    const VIB = { light: () => vibrate(15), medium: () => vibrate(30), heavy: () => vibrate([40, 30, 60]), super: () => vibrate([60, 40, 100]), win: () => vibrate([40, 30, 40, 30, 120]), lose: () => vibrate([120, 60, 120]) };
+    function hitStop(el, ms = 60) { if (!el) return; el.classList.add('hitstop'); setTimeout(() => el.classList.remove('hitstop'), ms); }
+    function screenFlash(type) { const el = document.getElementById('screen-flash'); el.classList.remove('flash-super','flash-hit','flash-win'); void el.offsetWidth; el.classList.add('flash-' + type); }
+    function spawnConfetti(count = 40) { const layer = document.getElementById('confetti-layer'); const colors = ['#fbbf24','#f97316','#a855f7','#38bdf8','#34d399','#fb7185','#fde047']; for (let i = 0; i < count; i++) { const c = document.createElement('div'); c.className = 'confetti'; c.style.left = Math.random() * 100 + 'vw'; c.style.background = colors[Math.floor(Math.random() * colors.length)]; c.style.animationDuration = (1.8 + Math.random() * 1.5) + 's'; c.style.animationDelay = (Math.random() * 0.4) + 's'; c.style.width = (6 + Math.random() * 8) + 'px'; c.style.height = (10 + Math.random() * 10) + 'px'; layer.appendChild(c); setTimeout(() => c.remove(), 3800); } }
+    document.addEventListener('pointerdown', (e) => { const btn = e.target.closest('button, .ripple-target'); if (!btn) return; const rect = btn.getBoundingClientRect(); const ripple = document.createElement('span'); ripple.className = 'ripple'; const size = Math.max(rect.width, rect.height) * 0.6; ripple.style.width = ripple.style.height = size + 'px'; ripple.style.left = (e.clientX - rect.left - size/2) + 'px'; ripple.style.top = (e.clientY - rect.top - size/2) + 'px'; if (getComputedStyle(btn).position === 'static') btn.style.position = 'relative'; btn.style.overflow = 'hidden'; btn.appendChild(ripple); setTimeout(() => ripple.remove(), 600); });
+
+    // ========== 音效 + BGM ==========
+    let audioCtx = null, isMuted = false;
+    function getAudioCtx() { if (!audioCtx) { const AC = window.AudioContext || window.webkitAudioContext; if (AC) audioCtx = new AC(); } if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume(); return audioCtx; }
+    function playTone(freq, duration = 0.12, type = 'sine', vol = 0.12, delay = 0) { if (isMuted) return; const ctx = getAudioCtx(); if (!ctx) return; const osc = ctx.createOscillator(), gain = ctx.createGain(); osc.type = type; osc.frequency.setValueAtTime(freq, ctx.currentTime + delay); gain.gain.setValueAtTime(0.001, ctx.currentTime + delay); gain.gain.exponentialRampToValueAtTime(vol * masterVolume, ctx.currentTime + delay + 0.015); gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + duration); osc.connect(gain); gain.connect(ctx.destination); osc.start(ctx.currentTime + delay); osc.stop(ctx.currentTime + delay + duration + 0.02); }
+    function playElementSfx(fxKey, power = 1) { const base = power > 1 ? 1.25 : 1; if (fxKey === 'fire') { playTone(180 * base, 0.08, 'sawtooth', 0.16); playTone(90 * base, 0.14, 'sawtooth', 0.12, 0.03); playTone(260 * base, 0.1, 'triangle', 0.1, 0.06); } else if (fxKey === 'water') { playTone(320 * base, 0.1, 'sine', 0.12); playTone(240 * base, 0.12, 'sine', 0.1, 0.04); playTone(180 * base, 0.16, 'sine', 0.1, 0.08); } else if (fxKey === 'elec') { playTone(880 * base, 0.05, 'square', 0.12); playTone(660 * base, 0.07, 'square', 0.1, 0.03); playTone(1200 * base, 0.06, 'sawtooth', 0.12, 0.06); } else if (fxKey === 'grass') { playTone(440 * base, 0.08, 'triangle', 0.11); playTone(520 * base, 0.08, 'triangle', 0.1, 0.05); playTone(620 * base, 0.12, 'triangle', 0.1, 0.1); } else if (fxKey === 'light') { playTone(660 * base, 0.1, 'sine', 0.1); playTone(880 * base, 0.1, 'sine', 0.1, 0.05); playTone(1100 * base, 0.14, 'sine', 0.12, 0.1); } else if (fxKey === 'dark') { playTone(140 * base, 0.12, 'sawtooth', 0.14); playTone(100 * base, 0.16, 'sawtooth', 0.12, 0.04); playTone(180 * base, 0.1, 'sine', 0.1, 0.08); } else if (fxKey === 'dragon') { playTone(300 * base, 0.08, 'sawtooth', 0.13); playTone(450 * base, 0.1, 'triangle', 0.12, 0.05); playTone(600 * base, 0.14, 'sine', 0.12, 0.1); } else { playTone(240 * base, 0.1, 'triangle', 0.12); } }
+    const SFX = { click: () => playTone(520, 0.06, 'triangle', 0.08), hit: () => { playTone(160, 0.12, 'sawtooth', 0.15); playTone(95, 0.16, 'square', 0.1, 0.04); }, superHit: () => { playTone(220, 0.1, 'sawtooth', 0.14); playTone(440, 0.12, 'triangle', 0.12, 0.05); playTone(660, 0.18, 'sine', 0.14, 0.1); }, heal: () => { playTone(523, 0.14, 'sine', 0.1); playTone(659, 0.14, 'sine', 0.1, 0.08); playTone(784, 0.22, 'sine', 0.12, 0.16); }, gachaGold: () => { [523, 659, 784, 1046, 1318].forEach((f, i) => playTone(f, 0.28, 'triangle', 0.12, i * 0.07)); }, win: () => { [523, 659, 784, 1046].forEach((f, i) => playTone(f, 0.25, 'triangle', 0.14, i * 0.12)); }, lose: () => { [330, 294, 262, 196].forEach((f, i) => playTone(f, 0.25, 'sawtooth', 0.09, i * 0.14)); }, evolve: () => { [392, 523, 659, 784, 1046].forEach((f, i) => playTone(f, 0.3, 'triangle', 0.13, i * 0.09)); }, levelUp: () => { [523, 659, 784, 1046, 1318].forEach((f, i) => playTone(f, 0.22, 'triangle', 0.13, i * 0.08)); } };
+    function toggleMute() { isMuted = !isMuted; document.getElementById('icon-sound-on').classList.toggle('hidden', isMuted); document.getElementById('icon-sound-off').classList.toggle('hidden', !isMuted); if (isMuted) stopBGM(); else startBGM(currentBgmType || 'title'); }
+    let bgmTimer = null, currentBgmType = null;
+    const BGM_PATTERNS = { title: { notes:[523,659,784,659,523,440,523,659], duration:0.28, type:'sine', vol:0.06, bass:[131,131,165,165,147,147,131,131], bassVol:0.05 }, battle: { notes:[440,523,659,523,440,392,440,523,659,784,659,523,440,392,349,392], duration:0.13, type:'square', vol:0.055, bass:[110,110,146,146,131,131,98,98,110,110,146,146,131,131,98,98], bassVol:0.06 }, win: { notes:[523,659,784,1046,784,1046,1318], duration:0.16, type:'triangle', vol:0.08, bass:[131,165,196,262,196,262,330], bassVol:0.05 }, lose: { notes:[392,349,330,294,262,233], duration:0.22, type:'sawtooth', vol:0.06, bass:[98,87,82,73,65,58], bassVol:0.04 } };
+    function startBGM(type) { stopBGM(); currentBgmType = type; if (isMuted) return; const pat = BGM_PATTERNS[type]; if (!pat) return; let idx = 0; const playStep = () => { if (isMuted || currentBgmType !== type) return; const ctx = getAudioCtx(); if (!ctx) return; playTone(pat.notes[idx % pat.notes.length], pat.duration, pat.type, pat.vol); playTone(pat.bass[idx % pat.bass.length], pat.duration * 1.2, 'triangle', pat.bassVol); idx++; bgmTimer = setTimeout(playStep, pat.duration * 1000 * 1.05); }; bgmTimer = setTimeout(playStep, 100); }
+    function stopBGM() { if (bgmTimer) { clearTimeout(bgmTimer); bgmTimer = null; } }
+
+    // ========== 屬性與招式 ==========
+    const TYPE_META = { normal: { label:'一般', emoji:'⬜', color:'bg-slate-500/25 text-slate-300 border-slate-400/50', hex:'#94a3b8' }, fire: { label:'火', emoji:'🔥', color:'bg-orange-500/25 text-orange-300 border-orange-400/50', hex:'#f97316' }, water: { label:'水', emoji:'💧', color:'bg-sky-500/25 text-sky-300 border-sky-400/50', hex:'#38bdf8' }, grass: { label:'草', emoji:'🌿', color:'bg-emerald-500/25 text-emerald-300 border-emerald-400/50', hex:'#34d399' }, elec: { label:'電', emoji:'⚡', color:'bg-yellow-500/25 text-yellow-300 border-yellow-400/50', hex:'#facc15' }, ice: { label:'冰', emoji:'🧊', color:'bg-cyan-500/25 text-cyan-300 border-cyan-400/50', hex:'#22d3ee' }, fighting:{ label:'格鬥', emoji:'🥊', color:'bg-red-500/25 text-red-300 border-red-400/50', hex:'#ef4444' }, poison: { label:'毒', emoji:'☠️', color:'bg-purple-500/25 text-purple-300 border-purple-400/50', hex:'#a855f7' }, ground: { label:'地面', emoji:'⛰️', color:'bg-amber-600/25 text-amber-300 border-amber-500/50', hex:'#d97706' }, flying: { label:'飛行', emoji:'🕊️', color:'bg-indigo-400/25 text-indigo-200 border-indigo-300/50', hex:'#818cf8' }, psychic: { label:'超能力', emoji:'🔮', color:'bg-pink-500/25 text-pink-300 border-pink-400/50', hex:'#ec4899' }, bug: { label:'蟲', emoji:'🐛', color:'bg-lime-500/25 text-lime-300 border-lime-400/50', hex:'#84cc16' }, rock: { label:'岩石', emoji:'🪨', color:'bg-stone-500/25 text-stone-300 border-stone-400/50', hex:'#a8a29e' }, ghost: { label:'幽靈', emoji:'👻', color:'bg-violet-500/25 text-violet-300 border-violet-400/50', hex:'#8b5cf6' }, dragon: { label:'龍', emoji:'🐉', color:'bg-rose-500/25 text-rose-300 border-rose-400/50', hex:'#fb7185' }, dark: { label:'惡', emoji:'🌑', color:'bg-slate-700/40 text-slate-300 border-slate-500/50', hex:'#475569' }, steel: { label:'鋼', emoji:'⚙️', color:'bg-zinc-400/25 text-zinc-200 border-zinc-300/50', hex:'#a1a1aa' }, fairy: { label:'妖精', emoji:'🧚', color:'bg-fuchsia-400/25 text-fuchsia-200 border-fuchsia-300/50', hex:'#e879f9' } };
+    const TYPE_CHART = { normal: { rock:0.5, ghost:0, steel:0.5 }, fire: { fire:0.5, water:0.5, grass:2, ice:2, bug:2, rock:0.5, dragon:0.5, steel:2 }, water: { fire:2, water:0.5, grass:0.5, ground:2, rock:2, dragon:0.5 }, grass: { fire:0.5, water:2, grass:0.5, poison:0.5, ground:2, flying:0.5, bug:0.5, rock:2, dragon:0.5, steel:0.5 }, elec: { water:2, grass:0.5, elec:0.5, ground:0, flying:2, dragon:0.5 }, ice: { fire:0.5, water:0.5, grass:2, ice:0.5, ground:2, flying:2, dragon:2, steel:0.5 }, fighting: { normal:2, ice:2, poison:0.5, flying:0.5, psychic:0.5, bug:0.5, rock:2, ghost:0, dark:2, steel:2, fairy:0.5 }, poison: { grass:2, poison:0.5, ground:0.5, rock:0.5, ghost:0.5, steel:0, fairy:2 }, ground: { fire:2, grass:0.5, elec:2, poison:2, flying:0, bug:0.5, rock:2, steel:2 }, flying: { grass:2, elec:0.5, fighting:2, bug:2, rock:0.5, steel:0.5 }, psychic: { fighting:2, poison:2, psychic:0.5, dark:0, steel:0.5 }, bug: { fire:0.5, grass:2, fighting:0.5, poison:0.5, flying:0.5, psychic:2, ghost:0.5, dark:2, steel:0.5, fairy:0.5 }, rock: { fire:2, ice:2, fighting:0.5, ground:0.5, flying:2, bug:2, steel:0.5 }, ghost: { normal:0, psychic:2, ghost:2, dark:0.5 }, dragon: { dragon:2, steel:0.5, fairy:0 }, dark: { fighting:0.5, psychic:2, ghost:2, dark:0.5, fairy:0.5 }, steel: { fire:0.5, water:0.5, elec:0.5, ice:2, rock:2, steel:0.5, fairy:2 }, fairy: { fire:0.5, fighting:2, poison:0.5, dragon:2, dark:2, steel:0.5 } };
+    function typeMultiplier(atkType, defTypes) { const chart = TYPE_CHART[atkType] || {}; let mult = 1; defTypes.forEach(dt => { mult *= (chart[dt] !== undefined ? chart[dt] : 1); }); return mult; }
+    const PASSIVES = { 3:{name:'堅韌',desc:'受到傷害 -8%'}, 5:{name:'銳利',desc:'造成傷害 +12%'} };
+
+    const EVO_CHAINS = {
+      charmander: { next:'charmeleon', lv: 16 }, charmeleon: { next:'charizard', lv: 36 },
+      squirtle:   { next:'wartortle', lv: 16 }, wartortle:  { next:'blastoise', lv: 36 },
+      bulbasaur:  { next:'ivysaur', lv: 16 }, ivysaur:    { next:'venusaur', lv: 32 },
+      pikachu:    { next:'raichu', lv: 30 },
+      dratini:    { next:'dragonair', lv: 30 }, dragonair:  { next:'dragonite', lv: 55 },
+      abra:       { next:'kadabra', lv: 16 }, kadabra:    { next:'alakazam', lv: 36 },
+      weedle:     { next:'kakuna', lv: 7 }, kakuna:     { next:'beedrill', lv: 10 },
+      pidgey:     { next:'pidgeotto', lv: 18 }, pidgeotto:  { next:'pidgeot', lv: 36 },
+      rattata:    { next:'raticate', lv: 20 }, spearow:    { next:'fearow', lv: 20 },
+      ekans:      { next:'arbok', lv: 22 }, clefairy:   { next:'clefable', lv: 25 },
+      vulpix:     { next:'ninetales', lv: 30 }, jigglypuff: { next:'wigglytuff', lv: 25 },
+      zubat:      { next:'golbat', lv: 22 }, golbat:     { next:'crobat', lv: 40 },
+      meowth:     { next:'persian', lv: 28 },
+      caterpie:   { next:'metapod', lv: 7 }, metapod:    { next:'butterfree', lv: 10 },
+      oddish:     { next:'gloom', lv: 21 }, gloom:      { next:'vileplume', lv: 35 },
+      tentacool:  { next:'tentacruel', lv: 30 },
+      geodude:    { next:'graveler', lv: 25 }, graveler:   { next:'golem', lv: 40 },
+      psyduck:    { next:'golduck', lv: 33 },
+      poliwag:    { next:'poliwhirl', lv: 25 }, poliwhirl:  { next:'poliwrath', lv: 40 },
+      bellsprout: { next:'weepinbell', lv: 21 }, weepinbell: { next:'victreebel', lv: 35 },
+      magnemite:  { next:'magneton', lv: 30 }, doduo:      { next:'dodrio', lv: 31 },
+      seel:       { next:'dewgong', lv: 34 }, koffing:    { next:'weezing', lv: 35 },
+      magikarp:   { next:'gyarados', lv: 20 },
+      eevee:      { next:['vaporeon','jolteon','flareon'], lv: 25, multi:true }
+    };
+
+    function showdownAniUrl(id) { return `https://play.pokemonshowdown.com/sprites/ani/${id}.gif`; }
+    function showdownBackUrl(id) { return `https://play.pokemonshowdown.com/sprites/ani-back/${id}.gif`; }
+    function pokeStaticUrl(dexNo) { return `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${dexNo}.png`; }
+    function renderMonsterSVG(id, flip = false) { const m = MONSTERS.find(x => x.id === id) || MONSTERS[0]; const src = pokeStaticUrl(m.dexNo); const flipStyle = flip ? 'transform: scaleX(-1);' : ''; return `<img src="${src}" alt="${m.name}" referrerpolicy="no-referrer" loading="lazy" class="w-full h-full object-contain monster-img" style="${flipStyle}" onerror="this.style.opacity=0.3">`; }
+    function renderBattlePlayer(id, useBack = false) { const m = MONSTERS.find(x => x.id === id) || MONSTERS[0]; const aniUrl = useBack ? showdownBackUrl(id) : showdownAniUrl(id); const fallbackAni = showdownAniUrl(id); const fallbackStatic = pokeStaticUrl(m.dexNo); return `<img src="${aniUrl}" alt="${m.name}" referrerpolicy="no-referrer" loading="lazy" class="w-full h-full object-contain monster-img" onerror="this.onerror=null;this.src='${fallbackAni}';this.onerror=function(){this.onerror=null;this.src='${fallbackStatic}';}">`; }
+    function renderBattleEnemy(id) { const m = MONSTERS.find(x => x.id === id) || MONSTERS[0]; const aniUrl = showdownAniUrl(id); const fallbackStatic = pokeStaticUrl(m.dexNo); return `<img src="${aniUrl}" alt="${m.name}" referrerpolicy="no-referrer" loading="lazy" class="w-full h-full object-contain monster-img" onerror="this.onerror=null;this.src='${fallbackStatic}'">`; }
+
+    // ========== 全部寶可夢（每招加入 accuracy 與 priority 欄位） ==========
+    const MONSTERS = [
+      // SSR 一階
+      { id:'charmander', name:'小火龍', types:['fire'], rarity:'SSR', dexNo:4, hp:118, atk:38, spd:42, base:true, skills:[{ name:'抓', power:1.0, cd:0, energy:1, type:'dmg', fxKey:'normal', fxEmoji:'🔥', category:'normal', accuracy:100, priority:0 },{ name:'火花', power:1.45, cd:2, energy:-1, type:'dmg', fxKey:'fire', fxEmoji:'💥', category:'fire', accuracy:100, priority:0, status:'burn', chance:0.15 },{ name:'火焰旋渦', power:0.35, cd:3, energy:-1, type:'debuff', debuff:'spd', fxKey:'fire', fxEmoji:'🌱', category:'fire', accuracy:85, priority:0 }] },
+      { id:'squirtle', name:'傑尼龜', types:['water'], rarity:'SSR', dexNo:7, hp:122, atk:36, spd:40, base:true, skills:[{ name:'水槍', power:1.0, cd:0, energy:1, type:'dmg', fxKey:'water', fxEmoji:'💧', category:'water', accuracy:100, priority:0 },{ name:'泡沫光線', power:1.42, cd:2, energy:-1, type:'dmg', fxKey:'water', fxEmoji:'🌊', category:'water', accuracy:100, priority:0 },{ name:'縮入殼中', power:0.38, cd:3, energy:-1, type:'heal', fxKey:'water', fxEmoji:'💦', category:'water', accuracy:100, priority:0 }] },
+      { id:'bulbasaur', name:'妙蛙種子', types:['grass','poison'], rarity:'SSR', dexNo:1, hp:128, atk:34, spd:38, base:true, skills:[{ name:'藤鞭', power:1.0, cd:0, energy:1, type:'dmg', fxKey:'grass', fxEmoji:'🌿', category:'grass', accuracy:100, priority:0 },{ name:'飛葉快刀', power:1.43, cd:2, energy:-1, type:'dmg', fxKey:'grass', fxEmoji:'🍃', category:'grass', accuracy:95, priority:0 },{ name:'光合作用', power:0.4, cd:3, energy:-1, type:'heal', fxKey:'grass', fxEmoji:'☀️', category:'grass', accuracy:100, priority:0 }] },
+      { id:'pikachu', name:'皮卡丘', types:['elec'], rarity:'SSR', dexNo:25, hp:165, atk:57, spd:58, base:true, skills:[{ name:'電擊', power:1.0, cd:0, energy:1, type:'dmg', fxKey:'elec', fxEmoji:'⚡', category:'elec', accuracy:100, priority:0 },{ name:'十萬伏特', power:1.8, cd:2, energy:-1, type:'dmg', fxKey:'elec', fxEmoji:'🌩️', category:'elec', accuracy:100, priority:0, status:'paralysis', chance:0.3 },{ name:'充電', power:0.4, cd:3, energy:-2, type:'buff', buff:'atk', fxKey:'elec', fxEmoji:'🔋', category:'elec', accuracy:100, priority:0 }] },
+      { id:'dratini', name:'迷你龍', types:['dragon'], rarity:'SSR', dexNo:147, hp:150, atk:46, spd:44, base:true, skills:[{ name:'龍息', power:1.0, cd:0, energy:1, type:'dmg', fxKey:'dragon', fxEmoji:'🐉', category:'dragon', accuracy:100, priority:0 },{ name:'龍捲風', power:1.5, cd:2, energy:-1, type:'dmg', fxKey:'dragon', fxEmoji:'🌌', category:'dragon', accuracy:95, priority:0 },{ name:'高速移動', power:0.35, cd:3, energy:-1, type:'buff', buff:'spd', fxKey:'normal', fxEmoji:'💨', category:'normal', accuracy:100, priority:0 }] },
+      { id:'abra', name:'凱西', types:['psychic'], rarity:'SSR', dexNo:63, hp:140, atk:52, spd:56, base:true, skills:[{ name:'念力', power:1.0, cd:0, energy:1, type:'dmg', fxKey:'light', fxEmoji:'✨', category:'psychic', accuracy:100, priority:0 },{ name:'瞬間移動', power:0.35, cd:2, energy:-1, type:'buff', buff:'spd', fxKey:'light', fxEmoji:'💫', category:'psychic', accuracy:100, priority:1 },{ name:'冥想', power:0.38, cd:3, energy:-1, type:'buff', buff:'atk', fxKey:'light', fxEmoji:'🐇', category:'psychic', accuracy:100, priority:0 }] },
+      { id:'mewtwo', name:'超夢', types:['psychic'], rarity:'SSR', dexNo:150, hp:175, atk:60, spd:55, base:true, legendary:true, skills:[{ name:'念力', power:1.0, cd:0, energy:1, type:'dmg', fxKey:'light', fxEmoji:'✨', category:'psychic', accuracy:100, priority:0 },{ name:'精神擊破', power:1.9, cd:2, energy:-1, type:'dmg', fxKey:'light', fxEmoji:'🌟', category:'psychic', accuracy:95, priority:0 },{ name:'自我再生', power:0.55, cd:3, energy:-2, type:'heal', fxKey:'light', fxEmoji:'💫', category:'psychic', accuracy:100, priority:0 }] },
+      // SR 一階
+      { id:'weedle', name:'獨角蟲', types:['bug','poison'], rarity:'SR', dexNo:13, hp:105, atk:40, spd:45, base:true, skills:[{ name:'毒針', power:1.0, cd:0, energy:1, type:'dmg', fxKey:'dark', fxEmoji:'🐛', category:'poison', accuracy:100, priority:0, status:'poison', chance:0.4 },{ name:'蟲咬', power:1.4, cd:2, energy:-1, type:'dmg', fxKey:'grass', fxEmoji:'🌩️', category:'bug', accuracy:100, priority:0 },{ name:'吐絲', power:0.32, cd:3, energy:-1, type:'debuff', debuff:'spd', fxKey:'normal', fxEmoji:'🔋', category:'bug', accuracy:95, priority:0 }] },
+      { id:'pidgey', name:'波波', types:['normal','flying'], rarity:'SR', dexNo:16, hp:135, atk:37, spd:44, base:true, skills:[{ name:'撞擊', power:1.0, cd:0, energy:1, type:'dmg', fxKey:'normal', fxEmoji:'🕊️', category:'normal', accuracy:100, priority:0 },{ name:'起風', power:1.44, cd:2, energy:-1, type:'dmg', fxKey:'normal', fxEmoji:'🪨', category:'flying', accuracy:100, priority:0 },{ name:'羽棲', power:0.36, cd:3, energy:-1, type:'heal', fxKey:'normal', fxEmoji:'🛡️', category:'flying', accuracy:100, priority:0 }] },
+      { id:'rattata', name:'小拉達', types:['normal'], rarity:'SR', dexNo:19, hp:105, atk:40, spd:52, base:true, skills:[{ name:'咬住', power:1.0, cd:0, energy:1, type:'dmg', fxKey:'dark', fxEmoji:'🌑', category:'dark', accuracy:100, priority:0 },{ name:'必殺門牙', power:1.45, cd:2, energy:-1, type:'dmg', fxKey:'normal', fxEmoji:'🦇', category:'normal', accuracy:90, priority:0 },{ name:'影子分身', power:0.35, cd:3, energy:-1, type:'buff', buff:'spd', fxKey:'dark', fxEmoji:'🌙', category:'normal', accuracy:100, priority:0 }] },
+      { id:'spearow', name:'烈雀', types:['normal','flying'], rarity:'SR', dexNo:21, hp:112, atk:39, spd:48, base:true, skills:[{ name:'啄', power:1.0, cd:0, energy:1, type:'dmg', fxKey:'normal', fxEmoji:'🕊️', category:'flying', accuracy:100, priority:0 },{ name:'追打', power:1.46, cd:2, energy:-1, type:'dmg', fxKey:'dark', fxEmoji:'☄️', category:'dark', accuracy:100, priority:0 },{ name:'羽棲', power:0.33, cd:3, energy:-1, type:'heal', fxKey:'normal', fxEmoji:'🐛', category:'flying', accuracy:100, priority:0 }] },
+      { id:'ekans', name:'阿柏蛇', types:['poison'], rarity:'SR', dexNo:23, hp:120, atk:38, spd:45, base:true, skills:[{ name:'咬住', power:1.0, cd:0, energy:1, type:'dmg', fxKey:'dark', fxEmoji:'🌑', category:'dark', accuracy:100, priority:0 },{ name:'毒針', power:1.41, cd:2, energy:-1, type:'dmg', fxKey:'dark', fxEmoji:'🌙', category:'poison', accuracy:100, priority:0, status:'poison', chance:0.4 },{ name:'蛻皮', power:0.36, cd:3, energy:-1, type:'heal', fxKey:'normal', fxEmoji:'🐍', category:'poison', accuracy:100, priority:0 }] },
+      { id:'clefairy', name:'皮皮', types:['fairy'], rarity:'SR', dexNo:35, hp:132, atk:36, spd:40, base:true, skills:[{ name:'拍擊', power:1.0, cd:0, energy:1, type:'dmg', fxKey:'normal', fxEmoji:'✨', category:'normal', accuracy:100, priority:0 },{ name:'月亮之力', power:1.4, cd:2, energy:-1, type:'dmg', fxKey:'light', fxEmoji:'🌟', category:'fairy', accuracy:100, priority:0 },{ name:'月光', power:0.42, cd:3, energy:-1, type:'heal', fxKey:'light', fxEmoji:'💫', category:'fairy', accuracy:100, priority:0 }] },
+      { id:'vulpix', name:'六尾', types:['fire'], rarity:'SR', dexNo:37, hp:116, atk:38, spd:46, base:true, skills:[{ name:'火花', power:1.0, cd:0, energy:1, type:'dmg', fxKey:'fire', fxEmoji:'🔥', category:'fire', accuracy:100, priority:0 },{ name:'烈焰衝刺', power:1.44, cd:2, energy:-1, type:'dmg', fxKey:'fire', fxEmoji:'💥', category:'fire', accuracy:100, priority:0 },{ name:'鬼火', power:0.35, cd:3, energy:-1, type:'debuff', debuff:'atk', fxKey:'fire', fxEmoji:'🐇', category:'fire', accuracy:85, priority:0, status:'burn', chance:0.5 }] },
+      { id:'jigglypuff', name:'胖丁', types:['normal','fairy'], rarity:'SR', dexNo:39, hp:128, atk:35, spd:38, base:true, skills:[{ name:'拍擊', power:1.0, cd:0, energy:1, type:'dmg', fxKey:'normal', fxEmoji:'✨', category:'normal', accuracy:100, priority:0 },{ name:'泰山壓頂', power:1.45, cd:2, energy:-1, type:'dmg', fxKey:'normal', fxEmoji:'🌟', category:'normal', accuracy:100, priority:0, status:'paralysis', chance:0.2 },{ name:'唱歌', power:0.4, cd:3, energy:-1, type:'debuff', debuff:'spd', fxKey:'light', fxEmoji:'🐢', category:'normal', accuracy:60, priority:0, status:'sleep', chance:0.6 }] },
+      { id:'zubat', name:'超音蝠', types:['poison','flying'], rarity:'SR', dexNo:41, hp:108, atk:39, spd:50, base:true, skills:[{ name:'吸血', power:1.0, cd:0, energy:1, type:'dmg', fxKey:'dark', fxEmoji:'🌑', category:'bug', accuracy:100, priority:0 },{ name:'空氣斬', power:1.43, cd:2, energy:-1, type:'dmg', fxKey:'normal', fxEmoji:'🌙', category:'flying', accuracy:95, priority:0 },{ name:'羽棲', power:0.34, cd:3, energy:-1, type:'heal', fxKey:'normal', fxEmoji:'🐭', category:'flying', accuracy:100, priority:0 }] },
+      { id:'meowth', name:'喵喵', types:['normal'], rarity:'SR', dexNo:52, hp:116, atk:38, spd:46, base:true, skills:[{ name:'抓', power:1.0, cd:0, energy:1, type:'dmg', fxKey:'normal', fxEmoji:'🌑', category:'normal', accuracy:100, priority:0 },{ name:'亂抓', power:1.44, cd:2, energy:-1, type:'dmg', fxKey:'normal', fxEmoji:'🌙', category:'normal', accuracy:100, priority:0 },{ name:'聚寶功', power:0.35, cd:3, energy:-1, type:'heal', fxKey:'normal', fxEmoji:'🐭', category:'normal', accuracy:100, priority:0 }] },
+      // R 一階
+      { id:'caterpie', name:'綠毛蟲', types:['bug'], rarity:'R', dexNo:10, hp:105, atk:40, spd:45, base:true, skills:[{ name:'撞擊', power:1.0, cd:0, energy:1, type:'dmg', fxKey:'normal', fxEmoji:'🐛', category:'normal', accuracy:100, priority:0 },{ name:'蟲咬', power:1.46, cd:2, energy:-1, type:'dmg', fxKey:'grass', fxEmoji:'🌩️', category:'bug', accuracy:100, priority:0 },{ name:'吐絲', power:0.32, cd:3, energy:-1, type:'debuff', debuff:'spd', fxKey:'normal', fxEmoji:'🔋', category:'bug', accuracy:95, priority:0 }] },
+      { id:'oddish', name:'走路草', types:['grass','poison'], rarity:'R', dexNo:43, hp:114, atk:38, spd:44, base:true, skills:[{ name:'吸取', power:1.0, cd:0, energy:1, type:'dmg', fxKey:'grass', fxEmoji:'🌿', category:'grass', accuracy:100, priority:0 },{ name:'溶解液', power:1.46, cd:2, energy:-1, type:'dmg', fxKey:'dark', fxEmoji:'🍃', category:'poison', accuracy:100, priority:0 },{ name:'光合作用', power:0.36, cd:3, energy:-1, type:'heal', fxKey:'grass', fxEmoji:'🐛', category:'grass', accuracy:100, priority:0 }] },
+      { id:'tentacool', name:'瑪瑙水母', types:['water','poison'], rarity:'R', dexNo:72, hp:120, atk:40, spd:50, base:true, skills:[{ name:'泡沫', power:1.0, cd:0, energy:1, type:'dmg', fxKey:'water', fxEmoji:'💧', category:'water', accuracy:100, priority:0 },{ name:'毒針', power:1.4, cd:2, energy:-1, type:'dmg', fxKey:'dark', fxEmoji:'☠️', category:'poison', accuracy:100, priority:0, status:'poison', chance:0.4 },{ name:'縮入殼中', power:0.36, cd:3, energy:-1, type:'heal', fxKey:'water', fxEmoji:'💦', category:'water', accuracy:100, priority:0 }] },
+      { id:'geodude', name:'小拳石', types:['rock','ground'], rarity:'R', dexNo:74, hp:130, atk:45, spd:30, base:true, skills:[{ name:'撞擊', power:1.0, cd:0, energy:1, type:'dmg', fxKey:'normal', fxEmoji:'🪨', category:'rock', accuracy:100, priority:0 },{ name:'落石', power:1.45, cd:2, energy:-1, type:'dmg', fxKey:'normal', fxEmoji:'⛰️', category:'rock', accuracy:90, priority:0 },{ name:'硬質化', power:0.36, cd:3, energy:-1, type:'buff', buff:'atk', fxKey:'normal', fxEmoji:'🛡️', category:'rock', accuracy:100, priority:0 }] },
+      { id:'psyduck', name:'可達鴨', types:['water'], rarity:'R', dexNo:54, hp:118, atk:42, spd:40, base:true, skills:[{ name:'抓', power:1.0, cd:0, energy:1, type:'dmg', fxKey:'normal', fxEmoji:'💧', category:'water', accuracy:100, priority:0 },{ name:'水槍', power:1.45, cd:2, energy:-1, type:'dmg', fxKey:'water', fxEmoji:'🌊', category:'water', accuracy:100, priority:0 },{ name:'頭痛', power:0.35, cd:3, energy:-1, type:'debuff', debuff:'atk', fxKey:'light', fxEmoji:'💫', category:'psychic', accuracy:100, priority:0 }] },
+      { id:'poliwag', name:'蚊香蝌蚪', types:['water'], rarity:'R', dexNo:60, hp:112, atk:38, spd:48, base:true, skills:[{ name:'水槍', power:1.0, cd:0, energy:1, type:'dmg', fxKey:'water', fxEmoji:'💧', category:'water', accuracy:100, priority:0 },{ name:'泡沫光線', power:1.42, cd:2, energy:-1, type:'dmg', fxKey:'water', fxEmoji:'🌊', category:'water', accuracy:100, priority:0 },{ name:'催眠術', power:0.3, cd:3, energy:-1, type:'debuff', debuff:'spd', fxKey:'light', fxEmoji:'🌀', category:'psychic', accuracy:60, priority:0, status:'sleep', chance:0.6 }] },
+      { id:'bellsprout', name:'喇叭芽', types:['grass','poison'], rarity:'R', dexNo:69, hp:118, atk:40, spd:42, base:true, skills:[{ name:'藤鞭', power:1.0, cd:0, energy:1, type:'dmg', fxKey:'grass', fxEmoji:'🌿', category:'grass', accuracy:100, priority:0 },{ name:'溶解液', power:1.44, cd:2, energy:-1, type:'dmg', fxKey:'dark', fxEmoji:'🍃', category:'poison', accuracy:100, priority:0, status:'poison', chance:0.3 },{ name:'光合作用', power:0.36, cd:3, energy:-1, type:'heal', fxKey:'grass', fxEmoji:'☀️', category:'grass', accuracy:100, priority:0 }] },
+      { id:'magnemite', name:'小磁怪', types:['elec','steel'], rarity:'R', dexNo:81, hp:110, atk:42, spd:38, base:true, skills:[{ name:'電擊', power:1.0, cd:0, energy:1, type:'dmg', fxKey:'elec', fxEmoji:'⚡', category:'elec', accuracy:100, priority:0 },{ name:'電磁炮', power:1.5, cd:2, energy:-1, type:'dmg', fxKey:'elec', fxEmoji:'🌩️', category:'steel', accuracy:80, priority:0, status:'paralysis', chance:0.2 },{ name:'金屬音', power:0.35, cd:3, energy:-1, type:'debuff', debuff:'atk', fxKey:'normal', fxEmoji:'🔩', category:'steel', accuracy:100, priority:0 }] },
+      { id:'doduo', name:'嘟嘟', types:['normal','flying'], rarity:'R', dexNo:84, hp:116, atk:44, spd:52, base:true, skills:[{ name:'啄', power:1.0, cd:0, energy:1, type:'dmg', fxKey:'normal', fxEmoji:'🕊️', category:'flying', accuracy:100, priority:0 },{ name:'雙重攻擊', power:1.5, cd:2, energy:-1, type:'dmg', fxKey:'normal', fxEmoji:'💢', category:'normal', accuracy:90, priority:0 },{ name:'高速移動', power:0.35, cd:3, energy:-1, type:'buff', buff:'spd', fxKey:'normal', fxEmoji:'💨', category:'normal', accuracy:100, priority:0 }] },
+      { id:'seel', name:'小海獅', types:['water'], rarity:'R', dexNo:86, hp:124, atk:38, spd:38, base:true, skills:[{ name:'水槍', power:1.0, cd:0, energy:1, type:'dmg', fxKey:'water', fxEmoji:'💧', category:'water', accuracy:100, priority:0 },{ name:'冰凍之風', power:1.45, cd:2, energy:-1, type:'dmg', fxKey:'water', fxEmoji:'🧊', category:'ice', accuracy:95, priority:0 },{ name:'縮入殼中', power:0.36, cd:3, energy:-1, type:'heal', fxKey:'water', fxEmoji:'💦', category:'water', accuracy:100, priority:0 }] },
+      { id:'koffing', name:'瓦斯彈', types:['poison'], rarity:'R', dexNo:109, hp:118, atk:40, spd:34, base:true, skills:[{ name:'撞擊', power:1.0, cd:0, energy:1, type:'dmg', fxKey:'normal', fxEmoji:'☠️', category:'poison', accuracy:100, priority:0 },{ name:'污泥炸彈', power:1.46, cd:2, energy:-1, type:'dmg', fxKey:'dark', fxEmoji:'💥', category:'poison', accuracy:100, priority:0, status:'poison', chance:0.4 },{ name:'煙霧', power:0.32, cd:3, energy:-1, type:'debuff', debuff:'spd', fxKey:'dark', fxEmoji:'💨', category:'poison', accuracy:95, priority:0 }] },
+      { id:'kangaskhan', name:'袋獸', types:['normal'], rarity:'R', dexNo:115, hp:150, atk:48, spd:44, base:true, noEvo:true, skills:[{ name:'抓', power:1.0, cd:0, energy:1, type:'dmg', fxKey:'normal', fxEmoji:'⬜', category:'normal', accuracy:100, priority:0 },{ name:'迷昏拳', power:1.45, cd:2, energy:-1, type:'dmg', fxKey:'normal', fxEmoji:'💢', category:'normal', accuracy:100, priority:0, status:'paralysis', chance:0.2 },{ name:'健美', power:0.4, cd:3, energy:-1, type:'buff', buff:'atk', fxKey:'normal', fxEmoji:'🔩', category:'normal', accuracy:100, priority:0 }] },
+      { id:'magikarp', name:'鯉魚王', types:['water'], rarity:'R', dexNo:129, hp:95, atk:25, spd:60, base:true, skills:[{ name:'水濺躍', power:0.5, cd:0, energy:1, type:'dmg', fxKey:'water', fxEmoji:'💧', category:'water', accuracy:100, priority:0 },{ name:'撞擊', power:1.0, cd:2, energy:-1, type:'dmg', fxKey:'normal', fxEmoji:'💥', category:'normal', accuracy:100, priority:0 },{ name:'拼命', power:0.3, cd:3, energy:-1, type:'buff', buff:'atk', fxKey:'normal', fxEmoji:'🐟', category:'normal', accuracy:100, priority:0 }] },
+      { id:'eevee', name:'伊布', types:['normal'], rarity:'R', dexNo:133, hp:120, atk:40, spd:44, base:true, skills:[{ name:'撞擊', power:1.0, cd:0, energy:1, type:'dmg', fxKey:'normal', fxEmoji:'⬜', category:'normal', accuracy:100, priority:0 },{ name:'電光一閃', power:1.4, cd:2, energy:-1, type:'dmg', fxKey:'normal', fxEmoji:'💨', category:'normal', accuracy:100, priority:1 },{ name:'撒嬌', power:0.35, cd:3, energy:-1, type:'debuff', debuff:'atk', fxKey:'light', fxEmoji:'🐰', category:'normal', accuracy:100, priority:0 }] },
+
+      // 進化型
+      { id:'charmeleon', name:'火恐龍', types:['fire'], rarity:'SR', dexNo:5, hp:145, atk:48, spd:52, skills:[{ name:'火焰牙', power:1.0, cd:0, energy:1, type:'dmg', fxKey:'fire', fxEmoji:'🔥', category:'fire', accuracy:100, priority:0, status:'burn', chance:0.2 },{ name:'火焰噴射', power:1.6, cd:2, energy:-1, type:'dmg', fxKey:'fire', fxEmoji:'🌩️', category:'fire', accuracy:100, priority:0 },{ name:'火焰旋渦', power:0.35, cd:3, energy:-2, type:'debuff', debuff:'atk', fxKey:'fire', fxEmoji:'🐉', category:'fire', accuracy:85, priority:0 }] },
+      { id:'charizard', name:'噴火龍', types:['fire','flying'], rarity:'SSR', dexNo:6, hp:170, atk:55, spd:48, skills:[{ name:'火焰牙', power:1.0, cd:0, energy:1, type:'dmg', fxKey:'fire', fxEmoji:'🔥', category:'fire', accuracy:100, priority:0 },{ name:'大字爆炎', power:1.7, cd:2, energy:-1, type:'dmg', fxKey:'fire', fxEmoji:'☄️', category:'fire', accuracy:85, priority:0 },{ name:'龍之舞', power:0.4, cd:3, energy:-2, type:'buff', buff:'atk', fxKey:'dragon', fxEmoji:'🐉', category:'dragon', accuracy:100, priority:0 }] },
+      { id:'wartortle', name:'卡咪龜', types:['water'], rarity:'SR', dexNo:8, hp:152, atk:46, spd:49, skills:[{ name:'水槍', power:1.0, cd:0, energy:1, type:'dmg', fxKey:'water', fxEmoji:'💧', category:'water', accuracy:100, priority:0 },{ name:'火箭頭鎚', power:1.6, cd:2, energy:-1, type:'dmg', fxKey:'normal', fxEmoji:'🍃', category:'normal', accuracy:100, priority:0 },{ name:'縮入殼中', power:0.45, cd:3, energy:-2, type:'heal', fxKey:'water', fxEmoji:'💚', category:'water', accuracy:100, priority:0 }] },
+      { id:'blastoise', name:'水箭龜', types:['water'], rarity:'SSR', dexNo:9, hp:190, atk:49, spd:44, skills:[{ name:'水炮', power:1.0, cd:0, energy:1, type:'dmg', fxKey:'water', fxEmoji:'🌊', category:'water', accuracy:100, priority:0 },{ name:'高壓水柱', power:1.65, cd:2, energy:-1, type:'dmg', fxKey:'water', fxEmoji:'🌀', category:'water', accuracy:95, priority:0 },{ name:'縮入殼中', power:0.5, cd:3, energy:-2, type:'heal', fxKey:'water', fxEmoji:'💧', category:'water', accuracy:100, priority:0 }] },
+      { id:'ivysaur', name:'妙蛙草', types:['grass','poison'], rarity:'SR', dexNo:2, hp:150, atk:47, spd:48, skills:[{ name:'藤鞭', power:1.0, cd:0, energy:1, type:'dmg', fxKey:'grass', fxEmoji:'🌿', category:'grass', accuracy:100, priority:0 },{ name:'飛葉快刀', power:1.6, cd:2, energy:-1, type:'dmg', fxKey:'grass', fxEmoji:'🍃', category:'grass', accuracy:95, priority:0 },{ name:'毒粉', power:0.3, cd:3, energy:-2, type:'debuff', debuff:'spd', fxKey:'dark', fxEmoji:'☠️', category:'poison', accuracy:85, priority:0, status:'poison', chance:0.7 }] },
+      { id:'venusaur', name:'妙蛙花', types:['grass','poison'], rarity:'SSR', dexNo:3, hp:185, atk:50, spd:45, skills:[{ name:'藤鞭', power:1.0, cd:0, energy:1, type:'dmg', fxKey:'grass', fxEmoji:'🌿', category:'grass', accuracy:100, priority:0 },{ name:'污泥炸彈', power:1.6, cd:2, energy:-1, type:'dmg', fxKey:'dark', fxEmoji:'☠️', category:'poison', accuracy:100, priority:0, status:'poison', chance:0.4 },{ name:'光合作用', power:0.5, cd:3, energy:-2, type:'heal', fxKey:'grass', fxEmoji:'💚', category:'grass', accuracy:100, priority:0 }] },
+      { id:'raichu', name:'雷丘', types:['elec'], rarity:'SR', dexNo:26, hp:140, atk:51, spd:56, skills:[{ name:'電光', power:1.0, cd:0, energy:1, type:'dmg', fxKey:'elec', fxEmoji:'⚡', category:'elec', accuracy:100, priority:1 },{ name:'打雷', power:1.58, cd:2, energy:-1, type:'dmg', fxKey:'elec', fxEmoji:'🌩️', category:'elec', accuracy:85, priority:0, status:'paralysis', chance:0.3 },{ name:'電磁浮游', power:0.35, cd:3, energy:-2, type:'buff', buff:'spd', fxKey:'elec', fxEmoji:'🦅', category:'elec', accuracy:100, priority:0 }] },
+      { id:'dragonair', name:'哈克龍', types:['dragon'], rarity:'SR', dexNo:148, hp:165, atk:52, spd:50, skills:[{ name:'龍息', power:1.0, cd:0, energy:1, type:'dmg', fxKey:'dragon', fxEmoji:'🐉', category:'dragon', accuracy:100, priority:0 },{ name:'龍捲風', power:1.6, cd:2, energy:-1, type:'dmg', fxKey:'dragon', fxEmoji:'🌌', category:'dragon', accuracy:95, priority:0 },{ name:'高速移動', power:0.4, cd:3, energy:-1, type:'buff', buff:'spd', fxKey:'normal', fxEmoji:'💨', category:'normal', accuracy:100, priority:0 }] },
+      { id:'dragonite', name:'快龍', types:['dragon','flying'], rarity:'SSR', dexNo:149, hp:185, atk:58, spd:50, skills:[{ name:'龍爪', power:1.05, cd:0, energy:1, type:'dmg', fxKey:'dragon', fxEmoji:'🐲', category:'dragon', accuracy:100, priority:0 },{ name:'逆鱗', power:1.85, cd:2, energy:-1, type:'dmg', fxKey:'dragon', fxEmoji:'🌌', category:'dragon', accuracy:100, priority:0 },{ name:'羽棲', power:0.48, cd:3, energy:-2, type:'heal', fxKey:'dragon', fxEmoji:'🛡️', category:'flying', accuracy:100, priority:0 }] },
+      { id:'kadabra', name:'勇基拉', types:['psychic'], rarity:'SR', dexNo:64, hp:145, atk:54, spd:58, skills:[{ name:'念力', power:1.0, cd:0, energy:1, type:'dmg', fxKey:'light', fxEmoji:'✨', category:'psychic', accuracy:100, priority:0 },{ name:'精神強念', power:1.55, cd:2, energy:-1, type:'dmg', fxKey:'light', fxEmoji:'🌕', category:'psychic', accuracy:100, priority:0 },{ name:'冥想', power:0.38, cd:3, energy:-2, type:'buff', buff:'atk', fxKey:'light', fxEmoji:'🐇', category:'psychic', accuracy:100, priority:0 }] },
+      { id:'alakazam', name:'胡地', types:['psychic'], rarity:'SR', dexNo:65, hp:142, atk:54, spd:60, skills:[{ name:'念力', power:1.0, cd:0, energy:1, type:'dmg', fxKey:'light', fxEmoji:'✨', category:'psychic', accuracy:100, priority:0 },{ name:'精神強念', power:1.62, cd:2, energy:-1, type:'dmg', fxKey:'light', fxEmoji:'🌕', category:'psychic', accuracy:100, priority:0 },{ name:'冥想', power:0.38, cd:3, energy:-2, type:'buff', buff:'atk', fxKey:'light', fxEmoji:'🐇', category:'psychic', accuracy:100, priority:0 }] },
+      { id:'kakuna', name:'鐵殼蛹', types:['bug','poison'], rarity:'R', dexNo:14, hp:108, atk:32, spd:30, skills:[{ name:'硬質化', power:0.3, cd:0, energy:1, type:'buff', buff:'atk', fxKey:'normal', fxEmoji:'🛡️', category:'bug', accuracy:100, priority:0 },{ name:'毒針', power:1.3, cd:2, energy:-1, type:'dmg', fxKey:'dark', fxEmoji:'☠️', category:'poison', accuracy:100, priority:0, status:'poison', chance:0.4 },{ name:'吐絲', power:0.32, cd:3, energy:-1, type:'debuff', debuff:'spd', fxKey:'normal', fxEmoji:'🔋', category:'bug', accuracy:95, priority:0 }] },
+      { id:'beedrill', name:'大針蜂', types:['bug','poison'], rarity:'SR', dexNo:15, hp:138, atk:52, spd:58, skills:[{ name:'毒針', power:1.0, cd:0, energy:1, type:'dmg', fxKey:'dark', fxEmoji:'☠️', category:'poison', accuracy:100, priority:0, status:'poison', chance:0.4 },{ name:'雙針', power:1.55, cd:2, energy:-1, type:'dmg', fxKey:'dark', fxEmoji:'💥', category:'bug', accuracy:100, priority:0 },{ name:'高速移動', power:0.36, cd:3, energy:-1, type:'buff', buff:'spd', fxKey:'normal', fxEmoji:'💨', category:'bug', accuracy:100, priority:0 }] },
+      { id:'pidgeotto', name:'比比鳥', types:['normal','flying'], rarity:'SR', dexNo:17, hp:142, atk:45, spd:50, skills:[{ name:'翅膀攻擊', power:1.0, cd:0, energy:1, type:'dmg', fxKey:'normal', fxEmoji:'🕊️', category:'flying', accuracy:100, priority:0 },{ name:'起風', power:1.5, cd:2, energy:-1, type:'dmg', fxKey:'normal', fxEmoji:'🌪️', category:'flying', accuracy:100, priority:0 },{ name:'羽棲', power:0.4, cd:3, energy:-1, type:'heal', fxKey:'normal', fxEmoji:'🛡️', category:'flying', accuracy:100, priority:0 }] },
+      { id:'pidgeot', name:'大比鳥', types:['normal','flying'], rarity:'SR', dexNo:18, hp:148, atk:47, spd:55, skills:[{ name:'翅膀攻擊', power:1.0, cd:0, energy:1, type:'dmg', fxKey:'normal', fxEmoji:'🕊️', category:'flying', accuracy:100, priority:0 },{ name:'勇鳥猛攻', power:1.55, cd:2, energy:-1, type:'dmg', fxKey:'normal', fxEmoji:'🌳', category:'flying', accuracy:100, priority:0 },{ name:'羽棲', power:0.48, cd:3, energy:-2, type:'heal', fxKey:'normal', fxEmoji:'🦌', category:'flying', accuracy:100, priority:0 }] },
+      { id:'raticate', name:'拉達', types:['normal'], rarity:'R', dexNo:20, hp:135, atk:48, spd:58, skills:[{ name:'咬住', power:1.0, cd:0, energy:1, type:'dmg', fxKey:'dark', fxEmoji:'🌑', category:'dark', accuracy:100, priority:0 },{ name:'必殺門牙', power:1.5, cd:2, energy:-1, type:'dmg', fxKey:'normal', fxEmoji:'🦇', category:'normal', accuracy:90, priority:0 },{ name:'影子分身', power:0.36, cd:3, energy:-1, type:'buff', buff:'spd', fxKey:'dark', fxEmoji:'🌙', category:'normal', accuracy:100, priority:0 }] },
+      { id:'fearow', name:'大嘴雀', types:['normal','flying'], rarity:'SR', dexNo:22, hp:140, atk:48, spd:54, skills:[{ name:'啄', power:1.0, cd:0, energy:1, type:'dmg', fxKey:'normal', fxEmoji:'🕊️', category:'flying', accuracy:100, priority:0 },{ name:'追打', power:1.55, cd:2, energy:-1, type:'dmg', fxKey:'dark', fxEmoji:'☄️', category:'dark', accuracy:100, priority:0 },{ name:'羽棲', power:0.4, cd:3, energy:-1, type:'heal', fxKey:'normal', fxEmoji:'🐛', category:'flying', accuracy:100, priority:0 }] },
+      { id:'arbok', name:'阿柏怪', types:['poison'], rarity:'SR', dexNo:24, hp:145, atk:48, spd:50, skills:[{ name:'咬住', power:1.0, cd:0, energy:1, type:'dmg', fxKey:'dark', fxEmoji:'🌑', category:'dark', accuracy:100, priority:0 },{ name:'毒針', power:1.55, cd:2, energy:-1, type:'dmg', fxKey:'dark', fxEmoji:'🌙', category:'poison', accuracy:100, priority:0, status:'poison', chance:0.4 },{ name:'蛻皮', power:0.4, cd:3, energy:-1, type:'heal', fxKey:'normal', fxEmoji:'🐍', category:'poison', accuracy:100, priority:0 }] },
+      { id:'clefable', name:'皮可西', types:['fairy'], rarity:'SR', dexNo:36, hp:155, atk:46, spd:42, skills:[{ name:'拍擊', power:1.0, cd:0, energy:1, type:'dmg', fxKey:'normal', fxEmoji:'✨', category:'normal', accuracy:100, priority:0 },{ name:'月亮之力', power:1.55, cd:2, energy:-1, type:'dmg', fxKey:'light', fxEmoji:'🌟', category:'fairy', accuracy:100, priority:0 },{ name:'月光', power:0.48, cd:3, energy:-1, type:'heal', fxKey:'light', fxEmoji:'💫', category:'fairy', accuracy:100, priority:0 }] },
+      { id:'ninetales', name:'九尾', types:['fire'], rarity:'SR', dexNo:38, hp:155, atk:49, spd:53, skills:[{ name:'火花', power:1.0, cd:0, energy:1, type:'dmg', fxKey:'fire', fxEmoji:'🔥', category:'fire', accuracy:100, priority:0, status:'burn', chance:0.2 },{ name:'大字爆炎', power:1.62, cd:2, energy:-1, type:'dmg', fxKey:'fire', fxEmoji:'💥', category:'fire', accuracy:85, priority:0 },{ name:'鬼火', power:0.38, cd:3, energy:-2, type:'debuff', debuff:'atk', fxKey:'fire', fxEmoji:'🦁', category:'fire', accuracy:85, priority:0, status:'burn', chance:0.6 }] },
+      { id:'wigglytuff', name:'胖可丁', types:['normal','fairy'], rarity:'SR', dexNo:40, hp:155, atk:44, spd:40, skills:[{ name:'拍擊', power:1.0, cd:0, energy:1, type:'dmg', fxKey:'normal', fxEmoji:'✨', category:'normal', accuracy:100, priority:0 },{ name:'泰山壓頂', power:1.55, cd:2, energy:-1, type:'dmg', fxKey:'normal', fxEmoji:'🌟', category:'normal', accuracy:100, priority:0, status:'paralysis', chance:0.2 },{ name:'唱歌', power:0.42, cd:3, energy:-1, type:'debuff', debuff:'spd', fxKey:'light', fxEmoji:'🐢', category:'normal', accuracy:60, priority:0, status:'sleep', chance:0.6 }] },
+      { id:'golbat', name:'大嘴蝠', types:['poison','flying'], rarity:'SR', dexNo:42, hp:138, atk:48, spd:55, skills:[{ name:'吸血', power:1.0, cd:0, energy:1, type:'dmg', fxKey:'dark', fxEmoji:'🌑', category:'bug', accuracy:100, priority:0 },{ name:'空氣斬', power:1.55, cd:2, energy:-1, type:'dmg', fxKey:'normal', fxEmoji:'🌙', category:'flying', accuracy:95, priority:0 },{ name:'羽棲', power:0.4, cd:3, energy:-1, type:'heal', fxKey:'normal', fxEmoji:'🐭', category:'flying', accuracy:100, priority:0 }] },
+      { id:'crobat', name:'叉字蝠', types:['poison','flying'], rarity:'SSR', dexNo:169, hp:150, atk:55, spd:68, skills:[{ name:'吸血', power:1.0, cd:0, energy:1, type:'dmg', fxKey:'dark', fxEmoji:'🌑', category:'bug', accuracy:100, priority:0 },{ name:'空氣斬', power:1.6, cd:2, energy:-1, type:'dmg', fxKey:'normal', fxEmoji:'🌙', category:'flying', accuracy:95, priority:0 },{ name:'羽棲', power:0.45, cd:3, energy:-2, type:'heal', fxKey:'normal', fxEmoji:'🐭', category:'flying', accuracy:100, priority:0 }] },
+      { id:'persian', name:'貓老大', types:['normal'], rarity:'SR', dexNo:53, hp:140, atk:48, spd:58, skills:[{ name:'抓', power:1.0, cd:0, energy:1, type:'dmg', fxKey:'normal', fxEmoji:'🌑', category:'normal', accuracy:100, priority:0 },{ name:'亂抓', power:1.55, cd:2, energy:-1, type:'dmg', fxKey:'normal', fxEmoji:'🌙', category:'normal', accuracy:100, priority:0 },{ name:'聚寶功', power:0.4, cd:3, energy:-1, type:'heal', fxKey:'normal', fxEmoji:'🐭', category:'normal', accuracy:100, priority:0 }] },
+      { id:'metapod', name:'鐵甲蛹', types:['bug'], rarity:'R', dexNo:11, hp:108, atk:30, spd:28, skills:[{ name:'硬質化', power:0.3, cd:0, energy:1, type:'buff', buff:'atk', fxKey:'normal', fxEmoji:'🛡️', category:'bug', accuracy:100, priority:0 },{ name:'撞擊', power:1.2, cd:2, energy:-1, type:'dmg', fxKey:'normal', fxEmoji:'💥', category:'normal', accuracy:100, priority:0 },{ name:'吐絲', power:0.32, cd:3, energy:-1, type:'debuff', debuff:'spd', fxKey:'normal', fxEmoji:'🔋', category:'bug', accuracy:95, priority:0 }] },
+      { id:'butterfree', name:'巴大蝶', types:['bug','flying'], rarity:'SR', dexNo:12, hp:138, atk:48, spd:58, skills:[{ name:'蟲咬', power:1.0, cd:0, energy:1, type:'dmg', fxKey:'grass', fxEmoji:'🐛', category:'bug', accuracy:100, priority:0 },{ name:'空氣斬', power:1.55, cd:2, energy:-1, type:'dmg', fxKey:'normal', fxEmoji:'🌙', category:'flying', accuracy:95, priority:0 },{ name:'睡眠粉', power:0.35, cd:3, energy:-1, type:'debuff', debuff:'spd', fxKey:'light', fxEmoji:'💤', category:'bug', accuracy:75, priority:0, status:'sleep', chance:0.6 }] },
+      { id:'gloom', name:'臭臭花', types:['grass','poison'], rarity:'R', dexNo:44, hp:138, atk:46, spd:40, skills:[{ name:'吸取', power:1.0, cd:0, energy:1, type:'dmg', fxKey:'grass', fxEmoji:'🌿', category:'grass', accuracy:100, priority:0 },{ name:'溶解液', power:1.5, cd:2, energy:-1, type:'dmg', fxKey:'dark', fxEmoji:'🍃', category:'poison', accuracy:100, priority:0, status:'poison', chance:0.4 },{ name:'光合作用', power:0.4, cd:3, energy:-1, type:'heal', fxKey:'grass', fxEmoji:'🐛', category:'grass', accuracy:100, priority:0 }] },
+      { id:'vileplume', name:'霸王花', types:['grass','poison'], rarity:'SR', dexNo:45, hp:160, atk:52, spd:46, skills:[{ name:'花瓣舞', power:1.0, cd:0, energy:1, type:'dmg', fxKey:'grass', fxEmoji:'🌸', category:'grass', accuracy:100, priority:0 },{ name:'污泥炸彈', power:1.6, cd:2, energy:-1, type:'dmg', fxKey:'dark', fxEmoji:'☠️', category:'poison', accuracy:100, priority:0, status:'poison', chance:0.4 },{ name:'光合作用', power:0.45, cd:3, energy:-2, type:'heal', fxKey:'grass', fxEmoji:'💚', category:'grass', accuracy:100, priority:0 }] },
+      { id:'tentacruel', name:'毒刺水母', types:['water','poison'], rarity:'SR', dexNo:73, hp:150, atk:50, spd:55, skills:[{ name:'泡沫', power:1.0, cd:0, energy:1, type:'dmg', fxKey:'water', fxEmoji:'💧', category:'water', accuracy:100, priority:0 },{ name:'毒針', power:1.55, cd:2, energy:-1, type:'dmg', fxKey:'dark', fxEmoji:'☠️', category:'poison', accuracy:100, priority:0, status:'poison', chance:0.4 },{ name:'縮入殼中', power:0.42, cd:3, energy:-2, type:'heal', fxKey:'water', fxEmoji:'💦', category:'water', accuracy:100, priority:0 }] },
+      { id:'graveler', name:'隆隆石', types:['rock','ground'], rarity:'R', dexNo:75, hp:150, atk:55, spd:35, skills:[{ name:'撞擊', power:1.0, cd:0, energy:1, type:'dmg', fxKey:'normal', fxEmoji:'🪨', category:'rock', accuracy:100, priority:0 },{ name:'落石', power:1.55, cd:2, energy:-1, type:'dmg', fxKey:'normal', fxEmoji:'⛰️', category:'rock', accuracy:90, priority:0 },{ name:'硬質化', power:0.4, cd:3, energy:-1, type:'buff', buff:'atk', fxKey:'normal', fxEmoji:'🛡️', category:'rock', accuracy:100, priority:0 }] },
+      { id:'golem', name:'隆隆岩', types:['rock','ground'], rarity:'SR', dexNo:76, hp:175, atk:60, spd:38, skills:[{ name:'撞擊', power:1.0, cd:0, energy:1, type:'dmg', fxKey:'normal', fxEmoji:'🪨', category:'rock', accuracy:100, priority:0 },{ name:'地震', power:1.65, cd:2, energy:-1, type:'dmg', fxKey:'normal', fxEmoji:'💢', category:'ground', accuracy:100, priority:0 },{ name:'硬質化', power:0.45, cd:3, energy:-2, type:'buff', buff:'atk', fxKey:'normal', fxEmoji:'🛡️', category:'rock', accuracy:100, priority:0 }] },
+      { id:'golduck', name:'哥達鴨', types:['water'], rarity:'SR', dexNo:55, hp:150, atk:52, spd:50, skills:[{ name:'抓', power:1.0, cd:0, energy:1, type:'dmg', fxKey:'normal', fxEmoji:'💧', category:'water', accuracy:100, priority:0 },{ name:'水炮', power:1.6, cd:2, energy:-1, type:'dmg', fxKey:'water', fxEmoji:'🌊', category:'water', accuracy:95, priority:0 },{ name:'頭痛', power:0.4, cd:3, energy:-1, type:'debuff', debuff:'atk', fxKey:'light', fxEmoji:'💫', category:'psychic', accuracy:100, priority:0 }] },
+      { id:'poliwhirl', name:'蚊香君', types:['water'], rarity:'R', dexNo:61, hp:138, atk:46, spd:52, skills:[{ name:'水槍', power:1.0, cd:0, energy:1, type:'dmg', fxKey:'water', fxEmoji:'💧', category:'water', accuracy:100, priority:0 },{ name:'泡沫光線', power:1.5, cd:2, energy:-1, type:'dmg', fxKey:'water', fxEmoji:'🌊', category:'water', accuracy:100, priority:0 },{ name:'催眠術', power:0.35, cd:3, energy:-1, type:'debuff', debuff:'spd', fxKey:'light', fxEmoji:'🌀', category:'psychic', accuracy:60, priority:0, status:'sleep', chance:0.6 }] },
+      { id:'poliwrath', name:'蚊香泳士', types:['water','fighting'], rarity:'SR', dexNo:62, hp:160, atk:56, spd:48, skills:[{ name:'泡沫', power:1.0, cd:0, energy:1, type:'dmg', fxKey:'water', fxEmoji:'💧', category:'water', accuracy:100, priority:0 },{ name:'爆裂拳', power:1.65, cd:2, energy:-1, type:'dmg', fxKey:'normal', fxEmoji:'🥊', category:'fighting', accuracy:80, priority:0 },{ name:'健美', power:0.45, cd:3, energy:-2, type:'buff', buff:'atk', fxKey:'normal', fxEmoji:'🔩', category:'fighting', accuracy:100, priority:0 }] },
+      { id:'weepinbell', name:'口呆花', types:['grass','poison'], rarity:'R', dexNo:70, hp:140, atk:48, spd:48, skills:[{ name:'藤鞭', power:1.0, cd:0, energy:1, type:'dmg', fxKey:'grass', fxEmoji:'🌿', category:'grass', accuracy:100, priority:0 },{ name:'溶解液', power:1.52, cd:2, energy:-1, type:'dmg', fxKey:'dark', fxEmoji:'🍃', category:'poison', accuracy:100, priority:0, status:'poison', chance:0.3 },{ name:'光合作用', power:0.4, cd:3, energy:-1, type:'heal', fxKey:'grass', fxEmoji:'☀️', category:'grass', accuracy:100, priority:0 }] },
+      { id:'victreebel', name:'大食花', types:['grass','poison'], rarity:'SR', dexNo:71, hp:160, atk:56, spd:52, skills:[{ name:'藤鞭', power:1.0, cd:0, energy:1, type:'dmg', fxKey:'grass', fxEmoji:'🌿', category:'grass', accuracy:100, priority:0 },{ name:'溶解液', power:1.65, cd:2, energy:-1, type:'dmg', fxKey:'dark', fxEmoji:'🍃', category:'poison', accuracy:100, priority:0, status:'poison', chance:0.4 },{ name:'光合作用', power:0.45, cd:3, energy:-2, type:'heal', fxKey:'grass', fxEmoji:'☀️', category:'grass', accuracy:100, priority:0 }] },
+      { id:'magneton', name:'三合一磁怪', types:['elec','steel'], rarity:'SR', dexNo:82, hp:140, atk:52, spd:44, skills:[{ name:'電擊', power:1.0, cd:0, energy:1, type:'dmg', fxKey:'elec', fxEmoji:'⚡', category:'elec', accuracy:100, priority:0 },{ name:'電磁炮', power:1.6, cd:2, energy:-1, type:'dmg', fxKey:'elec', fxEmoji:'🌩️', category:'steel', accuracy:80, priority:0, status:'paralysis', chance:0.2 },{ name:'金屬音', power:0.4, cd:3, energy:-2, type:'debuff', debuff:'atk', fxKey:'normal', fxEmoji:'🔩', category:'steel', accuracy:100, priority:0 }] },
+      { id:'dodrio', name:'嘟嘟利', types:['normal','flying'], rarity:'SR', dexNo:85, hp:145, atk:54, spd:60, skills:[{ name:'啄', power:1.0, cd:0, energy:1, type:'dmg', fxKey:'normal', fxEmoji:'🕊️', category:'flying', accuracy:100, priority:0 },{ name:'三重攻擊', power:1.6, cd:2, energy:-1, type:'dmg', fxKey:'normal', fxEmoji:'💢', category:'normal', accuracy:90, priority:0 },{ name:'高速移動', power:0.4, cd:3, energy:-2, type:'buff', buff:'spd', fxKey:'normal', fxEmoji:'💨', category:'normal', accuracy:100, priority:0 }] },
+      { id:'dewgong', name:'白海獅', types:['water','ice'], rarity:'SR', dexNo:87, hp:160, atk:50, spd:46, skills:[{ name:'水槍', power:1.0, cd:0, energy:1, type:'dmg', fxKey:'water', fxEmoji:'💧', category:'water', accuracy:100, priority:0 },{ name:'冰凍光束', power:1.6, cd:2, energy:-1, type:'dmg', fxKey:'water', fxEmoji:'🧊', category:'ice', accuracy:95, priority:0 },{ name:'縮入殼中', power:0.42, cd:3, energy:-2, type:'heal', fxKey:'water', fxEmoji:'💦', category:'water', accuracy:100, priority:0 }] },
+      { id:'weezing', name:'雙彈瓦斯', types:['poison'], rarity:'SR', dexNo:110, hp:150, atk:52, spd:40, skills:[{ name:'撞擊', power:1.0, cd:0, energy:1, type:'dmg', fxKey:'normal', fxEmoji:'☠️', category:'poison', accuracy:100, priority:0 },{ name:'污泥炸彈', power:1.62, cd:2, energy:-1, type:'dmg', fxKey:'dark', fxEmoji:'💥', category:'poison', accuracy:100, priority:0, status:'poison', chance:0.4 },{ name:'煙霧', power:0.38, cd:3, energy:-2, type:'debuff', debuff:'spd', fxKey:'dark', fxEmoji:'💨', category:'poison', accuracy:95, priority:0 }] },
+      { id:'gyarados', name:'暴鯉龍', types:['water','flying'], rarity:'SSR', dexNo:130, hp:170, atk:58, spd:50, skills:[{ name:'咬住', power:1.0, cd:0, energy:1, type:'dmg', fxKey:'dark', fxEmoji:'💧', category:'dark', accuracy:100, priority:0 },{ name:'水炮', power:1.7, cd:2, energy:-1, type:'dmg', fxKey:'water', fxEmoji:'🌊', category:'water', accuracy:95, priority:0 },{ name:'龍之舞', power:0.45, cd:3, energy:-2, type:'buff', buff:'atk', fxKey:'dragon', fxEmoji:'🐍', category:'dragon', accuracy:100, priority:0 }] },
+      { id:'vaporeon', name:'水伊布', types:['water'], rarity:'SR', dexNo:134, hp:160, atk:48, spd:46, skills:[{ name:'水槍', power:1.0, cd:0, energy:1, type:'dmg', fxKey:'water', fxEmoji:'💧', category:'water', accuracy:100, priority:0 },{ name:'水炮', power:1.6, cd:2, energy:-1, type:'dmg', fxKey:'water', fxEmoji:'🌊', category:'water', accuracy:95, priority:0 },{ name:'縮入殼中', power:0.45, cd:3, energy:-2, type:'heal', fxKey:'water', fxEmoji:'💦', category:'water', accuracy:100, priority:0 }] },
+      { id:'jolteon', name:'雷伊布', types:['elec'], rarity:'SR', dexNo:135, hp:140, atk:54, spd:64, skills:[{ name:'電擊', power:1.0, cd:0, energy:1, type:'dmg', fxKey:'elec', fxEmoji:'⚡', category:'elec', accuracy:100, priority:0 },{ name:'十萬伏特', power:1.62, cd:2, energy:-1, type:'dmg', fxKey:'elec', fxEmoji:'🌩️', category:'elec', accuracy:100, priority:0, status:'paralysis', chance:0.3 },{ name:'充電', power:0.4, cd:3, energy:-2, type:'buff', buff:'atk', fxKey:'elec', fxEmoji:'🔋', category:'elec', accuracy:100, priority:0 }] },
+      { id:'flareon', name:'火伊布', types:['fire'], rarity:'SR', dexNo:136, hp:150, atk:56, spd:48, skills:[{ name:'火焰牙', power:1.0, cd:0, energy:1, type:'dmg', fxKey:'fire', fxEmoji:'🔥', category:'fire', accuracy:100, priority:0, status:'burn', chance:0.2 },{ name:'大字爆炎', power:1.62, cd:2, energy:-1, type:'dmg', fxKey:'fire', fxEmoji:'💥', category:'fire', accuracy:85, priority:0 },{ name:'鬼火', power:0.4, cd:3, energy:-2, type:'debuff', debuff:'atk', fxKey:'fire', fxEmoji:'🦁', category:'fire', accuracy:85, priority:0, status:'burn', chance:0.6 }] }
+    ];
+
+    const BASE_MONSTERS = MONSTERS.filter(m => m.base);
+
+    // ========== 玩法說明 ==========
+    const HELP_TABS = {
+      basic: `<div class="space-y-3"><div class="p-3 rounded-xl bg-indigo-900/40 border border-indigo-400/40"><h4 class="font-black text-indigo-200 mb-1.5">🎮 遊戲目標</h4><p class="text-[12px] text-slate-200 leading-relaxed">收集寶可夢、培育隊伍、挑戰道館館主與競技場，揭開星塵流星雨背後的真相！</p></div><div class="p-3 rounded-xl bg-slate-900/70 border border-slate-700"><h4 class="font-black text-amber-200 mb-1.5">🗺️ 四個主要頁面</h4><ul class="text-[12px] space-y-1.5 text-slate-200"><li><strong class="text-indigo-300">冒險</strong>：主線章節，擊敗館主可獲得鑽石與 EXP。</li><li><strong class="text-amber-300">抽卡</strong>：花費鑽石召喚一階寶可夢，重複抽到會升星。</li><li><strong class="text-emerald-300">編隊</strong>：從圖鑑選擇最多 3 隻寶可夢出戰。</li><li><strong class="text-rose-300">競技</strong>：4 個難度可重複挑戰，賺取鑽石與 EXP。</li></ul></div></div>`,
+      type: `<div class="space-y-3"><div class="p-3 rounded-xl bg-orange-900/30 border border-orange-400/40"><h4 class="font-black text-orange-200 mb-1.5">🔥 屬性相剋</h4><p class="text-[12px] text-slate-200 leading-relaxed">攻擊方屬性對防禦方屬性有倍率加成：<strong class="text-amber-300">2x 效果絕佳</strong>、<strong class="text-slate-400">0.5x 效果不好</strong>、<strong class="text-slate-500">0x 無效</strong>。</p></div><div class="p-3 rounded-xl bg-slate-900/70 border border-slate-700"><h4 class="font-black text-amber-200 mb-1.5">🛡️ 雙屬性防禦</h4><p class="text-[12px] text-slate-200 leading-relaxed">寶可夢有兩個屬性時，防禦倍率<strong class="text-amber-300">相乘</strong>。例如噴火龍（火/飛行）被岩石打中：2x × 2x = <strong class="text-rose-400">4x</strong>。</p></div></div>`,
+      evo: `<div class="space-y-3"><div class="p-3 rounded-xl bg-emerald-900/30 border border-emerald-400/40"><h4 class="font-black text-emerald-200 mb-1.5">🧬 一階寶可夢</h4><p class="text-[12px] text-slate-200 leading-relaxed">抽卡池只包含<strong class="text-emerald-300">一階（基礎形態）</strong>寶可夢，進化型只能透過進化獲得。</p></div><div class="p-3 rounded-xl bg-slate-900/70 border border-slate-700"><h4 class="font-black text-sky-200 mb-1.5">🔄 進化鏈（依本家設定）</h4><ul class="text-[11px] space-y-1 text-slate-200"><li>🔥 小火龍 → 火恐龍 Lv.16 → 噴火龍 Lv.36</li><li>💧 傑尼龜 → 卡咪龜 Lv.16 → 水箭龜 Lv.36</li><li>🌿 妙蛙種子 → 妙蛙草 Lv.16 → 妙蛙花 Lv.32</li><li>⚡ 皮卡丘 → 雷丘 Lv.30</li><li>🐉 迷你龍 → 哈克龍 Lv.30 → 快龍 Lv.55</li><li>🔮 凱西 → 勇基拉 Lv.16 → 胡地 Lv.36</li><li>💧 鯉魚王 → 暴鯉龍 Lv.20</li><li>🐰 伊布 → 水伊布 / 雷伊布 / 火伊布 Lv.25</li></ul></div></div>`,
+      battle: `<div class="space-y-3"><div class="p-3 rounded-xl bg-rose-900/30 border border-rose-400/40"><h4 class="font-black text-rose-200 mb-1.5">⚔️ 速度決定行動順序</h4><p class="text-[12px] text-slate-200 leading-relaxed">每回合開始比較我方與敵方 <strong class="text-amber-300">spd</strong>，速度高的先出手。招式可設「先制」（優先度 +1），例如電光一閃必定先手。</p></div><div class="p-3 rounded-xl bg-slate-900/70 border border-slate-700"><h4 class="font-black text-amber-200 mb-1.5">🎯 命中率</h4><p class="text-[12px] text-slate-200 leading-relaxed">每個招式有命中率（大文字爆炎 85%、十萬伏特 100%、催眠術 60%）。命中判定失敗顯示「MISS」，低命中高威力招式有風險。</p></div><div class="p-3 rounded-xl bg-slate-900/70 border border-slate-700"><h4 class="font-black text-purple-200 mb-1.5">☠️ 異常狀態每回合結算</h4><ul class="text-[12px] space-y-1 text-slate-200"><li><strong class="text-purple-300">中毒</strong>：每回合扣 1/8 HP。</li><li><strong class="text-orange-300">燒傷</strong>：每回合扣 1/16 HP、攻擊降低 50%。</li><li><strong class="text-yellow-300">麻痺</strong>：25% 機率無法行動、速度降低 50%。</li><li><strong class="text-slate-300">睡眠</strong>：2~3 回合無法行動。</li></ul></div></div>`,
+      grow: `<div class="space-y-3"><div class="p-3 rounded-xl bg-sky-900/30 border border-sky-400/40"><h4 class="font-black text-sky-200 mb-1.5">📈 等級（EXP）</h4><p class="text-[12px] text-slate-200 leading-relaxed">戰鬥勝利後，出戰寶可夢獲得 EXP，累積到門檻自動升級（Lv.1→Lv.100）。每級 +14% HP/ATK。</p></div><div class="p-3 rounded-xl bg-slate-900/70 border border-slate-700"><h4 class="font-black text-amber-200 mb-1.5">⭐ 星級</h4><p class="text-[12px] text-slate-200 leading-relaxed">重複抽到同一隻寶可夢會升星（1→5★），每星 +8% HP/ATK。3★ 解鎖「堅韌」（受傷 -8%），5★ 解鎖「銳利」（傷害 +12%）。</p></div></div>`
+    };
+    function openHelp() { SFX.click(); document.getElementById('help-modal').classList.remove('hidden'); switchHelpTab('basic'); }
+    function switchHelpTab(tab) { SFX.click(); document.querySelectorAll('[data-helptab]').forEach(btn => { btn.classList.toggle('active', btn.dataset.helptab === tab); }); document.getElementById('help-content').innerHTML = HELP_TABS[tab] || ''; }
+
+    // ========== 章節 / 競技場 / 存檔 ==========
+    function getStageBgHTML(bgKey) { switch (bgKey) { case 'ch1': return `<div class="layer bg-ch1"><div class="layer layer-1"></div><div class="layer layer-2"></div><div class="layer layer-3"></div><div class="layer fog"></div></div>`; case 'ch2': return `<div class="layer bg-ch2"><div class="layer layer-1"></div><div class="layer layer-2"></div><div class="layer layer-3"></div><div class="layer lava"></div></div>`; case 'ch3': return `<div class="layer bg-ch3"><div class="layer layer-1"></div><div class="layer layer-2"></div><div class="layer layer-3"></div><div class="layer waves"></div></div>`; case 'ch4': return `<div class="layer bg-ch4"><div class="layer layer-1"></div><div class="layer layer-2"></div><div class="layer layer-3"></div><div class="layer pillar"></div></div>`; case 'arena': return `<div class="layer bg-arena"><div class="layer layer-1"></div><div class="layer layer-2"></div><div class="layer layer-3"></div></div>`; default: return `<div class="layer bg-arena"><div class="layer layer-1"></div></div>`; } }
+    const PROLOGUE = [{ speaker:'星靈導師・莉亞', avatar:'🔮', text:'和平的「翠羽地區」某日降下神秘流星雨，帶來了蘊含神秘力量的「星塵結晶」……' },{ speaker:'星靈導師・莉亞', avatar:'🔮', text:'受星塵影響，各地的道館館主與精靈變得狂暴。年輕的訓練家，請帶著你的夥伴踏上淨化之旅吧！' }];
+    const CHAPTERS = [
+      { id:'ch1', title:'第一章：迷霧森林的試煉', boss:'森林守衛・艾莉', reward:350, exp:60, desc:'迷霧籠罩的古老森林，守衛艾莉正被星塵結晶迷惑。', bgKey:'ch1', enemies:[{id:'bulbasaur',lv:1},{id:'ivysaur',lv:2},{id:'oddish',lv:2}], preStory:[{ speaker:'森林守衛・艾莉', avatar:'🌿', text:'別再前進了……森林的星塵在咆哮！只有擊敗我，你才有資格通過！' }], postStory:[{ speaker:'森林守衛・艾莉', avatar:'🌿', text:'啊……意識終於清醒了。謝謝你，快前往熔岩洞窟幫助炎格吧！' }] },
+      { id:'ch2', title:'第二章：熔岩洞窟的怒火', boss:'鍛造大師・炎格', reward:500, exp:100, desc:'熾熱的火山深處，狂暴的炎龍正在摧毀鍛造爐。', bgKey:'ch2', enemies:[{id:'charmander',lv:2},{id:'charmeleon',lv:3},{id:'charizard',lv:4}], preStory:[{ speaker:'鍛造大師・炎格', avatar:'🔥', text:'哈哈哈！感受星塵火焰的炙熱吧！沒有人能擋得住我的炎龍！' }], postStory:[{ speaker:'鍛造大師・炎格', avatar:'🔥', text:'痛快！星塵的狂躁被你的信念熄滅了，接下來去深海神殿吧。' }] },
+      { id:'ch3', title:'第三章：深海神殿的迴響', boss:'海潮巫女・澪', reward:650, exp:150, desc:'沉睡於蔚藍海溝的古老神殿，潮汐失控洶湧。', bgKey:'ch3', enemies:[{id:'squirtle',lv:3},{id:'wartortle',lv:4},{id:'blastoise',lv:5}], preStory:[{ speaker:'海潮巫女・澪', avatar:'💧', text:'海神在悲鳴……星穹塔的力量正在吞噬整片海洋！' }], postStory:[{ speaker:'海潮巫女・澪', avatar:'💧', text:'謝謝你平息了海潮。最終的真相，就在「星穹塔」之上……' }] },
+      { id:'ch4', title:'最終章：星穹塔的真相', boss:'星辰執政官・阿斯特拉', reward:1200, exp:250, desc:'高聳入雲的星辰之塔，與執政官展開決定世界命運的對決！', bgKey:'ch4', enemies:[{id:'gengar',lv:5},{id:'raichu',lv:5},{id:'alakazam',lv:5},{id:'dragonite',lv:6},{id:'mewtwo',lv:6}], preStory:[{ speaker:'星辰執政官・阿斯特拉', avatar:'✨', text:'為了讓精靈獲得永恆的進化，我召喚了流星雨。證明你的羈絆比星塵更強大吧！' }], postStory:[{ speaker:'星辰執政官・阿斯特拉', avatar:'✨', text:'我明白了……真正的奇蹟不是星塵，而是訓練家與精靈之間的心靈共鳴。翠羽地區重歸和平了！' }] }
+    ];
+    const ARENA_TIERS = [
+      { id:'ar1', name:'新星組・試煉者', reward:180, exp:40, bgKey:'arena', enemies:[{id:'pikachu',lv:2},{id:'charmander',lv:2},{id:'squirtle',lv:2}] },
+      { id:'ar2', name:'進階組・菁英訓練家', reward:320, exp:80, bgKey:'arena', enemies:[{id:'raichu',lv:3},{id:'gengar',lv:3},{id:'pidgeot',lv:4}] },
+      { id:'ar3', name:'大師組・星輝冠軍', reward:600, exp:140, bgKey:'arena', enemies:[{id:'charizard',lv:5},{id:'blastoise',lv:5},{id:'venusaur',lv:5},{id:'gyarados',lv:6}] },
+      { id:'ar4', name:'傳說組・星神試煉', reward:1000, exp:220, bgKey:'arena', enemies:[{id:'dragonite',lv:6},{id:'mewtwo',lv:6},{id:'pikachu',lv:7}] }
+    ];
+
+    const SAVE_KEY = 'stardust_era_duel_save_pokemon_30_speed';
+    const DEFAULT_SAVE = { diamonds: 2000, owned: { charmander:{lv:2,star:1,exp:0}, squirtle:{lv:1,star:1,exp:0}, bulbasaur:{lv:1,star:1,exp:0}, pikachu:{lv:1,star:1,exp:0}, pidgey:{lv:1,star:1,exp:0} }, team: ['charmander','squirtle','bulbasaur'], cleared: [], lastCheckIn: '', helpSeen: true };
+    let state = loadSave();
+    function loadSave() { try { const raw = localStorage.getItem(SAVE_KEY); if (raw) { const parsed = JSON.parse(raw); Object.keys(parsed.owned || {}).forEach(id => { if (parsed.owned[id].star === undefined) parsed.owned[id].star = 1; if (parsed.owned[id].exp === undefined) parsed.owned[id].exp = 0; }); return { ...DEFAULT_SAVE, ...parsed }; } } catch (e) {} return JSON.parse(JSON.stringify(DEFAULT_SAVE)); }
+    function persistSave() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(state)); } catch (e) {} document.getElementById('ui-diamonds').textContent = state.diamonds; }
+
+    function expForLevel(lv) { return 50 + (lv - 1) * 25; }
+    function grantExp(id, amount) { const owned = state.owned[id]; if (!owned || owned.lv >= 100) return 0; owned.exp = (owned.exp || 0) + amount; let levelUps = 0; while (owned.lv < 100 && owned.exp >= expForLevel(owned.lv)) { owned.exp -= expForLevel(owned.lv); owned.lv += 1; levelUps += 1; } return levelUps; }
+    function grantBattleExp(baseExp) { const results = []; const uniqueIds = [...new Set(battle.playerTeam.map(m => m.id))]; uniqueIds.forEach((id, idx) => { const amount = idx === 0 ? baseExp : Math.round(baseExp * 0.6); const owned = state.owned[id]; if (owned) { const before = owned.lv; const ups = grantExp(id, amount); results.push({ id, name: (MONSTERS.find(m => m.id === id) || {}).name || id, amount, levelUps: ups, toLv: owned.lv }); if (ups > 0) { SFX.levelUp(); VIB.medium(); } } }); return results; }
+    function getMonsterStats(id, customLv = null, customStar = null) { const m = MONSTERS.find(x => x.id === id) || MONSTERS[0]; const owned = state.owned[id]; const lv = customLv !== null ? customLv : (owned?.lv || 1); const star = customStar !== null ? customStar : (owned?.star || 1); const lvScale = 1 + (lv - 1) * 0.14, starScale = 1 + (star - 1) * 0.08; const stats = { ...m, lv, star, maxHp: Math.round(m.hp * lvScale * starScale), atk: Math.round(m.atk * lvScale * starScale), spd: Math.round(m.spd * lvScale) }; stats.dmgReduce = 0; stats.dmgBoost = 0; if (star >= 3) stats.dmgReduce = 0.08; if (star >= 5) stats.dmgBoost = 0.12; return stats; }
+
+    function exportSave() { const blob = new Blob([JSON.stringify(state, null, 2)], { type:'application/json' }); const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = `stardust_duel_save_${new Date().toISOString().slice(0,10)}.json`; a.click(); URL.revokeObjectURL(url); showToast('📦','匯出成功','已將遊戲存檔下載為 JSON 檔案。'); }
+    function importSave(event) { const file = event.target.files[0]; if (!file) return; const reader = new FileReader(); reader.onload = (e) => { try { const data = JSON.parse(e.target.result); if (!data.owned || !Array.isArray(data.team)) throw new Error('Invalid'); Object.keys(data.owned).forEach(id => { if (data.owned[id].star === undefined) data.owned[id].star = 1; if (data.owned[id].exp === undefined) data.owned[id].exp = 0; }); state = { ...DEFAULT_SAVE, ...data }; persistSave(); renderAll(); showToast('✅','匯入成功','存檔已成功載入！'); } catch { showToast('⚠️','匯入失敗','檔案格式不正確。'); } }; reader.readAsText(file); event.target.value = ''; }
+    function openResetConfirm() { document.getElementById('toast-icon').textContent = '⚠️'; document.getElementById('toast-title').textContent = '確定要重置進度嗎？'; document.getElementById('toast-msg').textContent = '此動作將清除所有精靈、鑽石與通關紀錄，無法復原。'; document.getElementById('toast-actions').innerHTML = `<button onclick="closeModal('toast-modal')" class="px-5 py-2 rounded-xl bg-slate-700 text-sm font-bold text-slate-200">取消</button><button onclick="confirmReset()" class="px-5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-sm font-bold text-white">確定重置</button>`; document.getElementById('toast-modal').classList.remove('hidden'); }
+    function confirmReset() { state = JSON.parse(JSON.stringify(DEFAULT_SAVE)); persistSave(); renderAll(); closeModal('toast-modal'); showToast('🔄','已重置','進度已恢復為初始狀態。'); }
+
+    function switchTab(tab) { SFX.click(); ['story','gacha','team','arena','battle'].forEach(id => { const el = document.getElementById(`view-${id}`); el.classList.toggle('hidden', id !== tab); el.classList.toggle('flex', id === tab); el.classList.toggle('flex-col', id === tab); }); document.querySelectorAll('.nav-btn').forEach(btn => { const active = btn.dataset.tab === tab; btn.classList.toggle('text-indigo-300', active); btn.classList.toggle('bg-indigo-500/20', active); btn.classList.toggle('text-slate-400', !active); }); if (tab === 'team') renderTeamView(); if (tab === 'story') renderChapters(); if (tab === 'arena') renderArena(); }
+    function showToast(icon, title, msg) { document.getElementById('toast-icon').textContent = icon; document.getElementById('toast-title').textContent = title; document.getElementById('toast-msg').textContent = msg; document.getElementById('toast-actions').innerHTML = `<button onclick="closeModal('toast-modal')" class="btn-primary px-6 py-2 rounded-xl text-sm font-bold">確定</button>`; document.getElementById('toast-modal').classList.remove('hidden'); }
+    function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+    function openTypeChart() { SFX.click(); document.getElementById('type-modal').classList.remove('hidden'); }
+    function dailyCheckIn() { const today = new Date().toISOString().slice(0,10); if (state.lastCheckIn === today) { showToast('📅','今日已簽到','明天再來領取免費的 300 星塵鑽石吧！'); return; } state.lastCheckIn = today; state.diamonds += 300; persistSave(); SFX.win(); VIB.medium(); showToast('🎁','簽到成功','獲得 300 星塵鑽石！快去祈願召喚強大精靈吧！'); }
+
+    let storyQueue = [], storyCallback = null, typingTimer = null;
+    function playStory(lines, onDone) { storyQueue = [...lines]; storyCallback = onDone; document.getElementById('story-modal').classList.remove('hidden'); nextStoryLine(); }
+    function nextStoryLine() { if (typingTimer) { clearInterval(typingTimer); typingTimer = null; } if (storyQueue.length === 0) { document.getElementById('story-modal').classList.add('hidden'); if (storyCallback) { const cb = storyCallback; storyCallback = null; cb(); } return; } const line = storyQueue.shift(); document.getElementById('story-avatar').textContent = line.avatar; document.getElementById('story-speaker').textContent = line.speaker; const el = document.getElementById('story-text'); el.textContent = ''; let i = 0; typingTimer = setInterval(() => { el.textContent += line.text[i++]; if (i >= line.text.length) { clearInterval(typingTimer); typingTimer = null; } }, 25); }
+    function skipStory() { if (typingTimer) { clearInterval(typingTimer); typingTimer = null; } storyQueue = []; nextStoryLine(); }
+    function playPrologue() { SFX.click(); playStory(PROLOGUE); }
+
+    function renderChapters() { document.getElementById('chapter-list').innerHTML = CHAPTERS.map((ch, idx) => { const cleared = state.cleared.includes(ch.id); const locked = idx > 0 && !state.cleared.includes(CHAPTERS[idx-1].id); return `<div class="glass-card rounded-xl p-3 flex flex-col justify-between gap-2 border ${cleared?'border-emerald-400/40':locked?'border-slate-700/60 opacity-65':'border-indigo-400/45'}"><div><div class="flex items-center justify-between gap-2 mb-1"><span class="text-[10px] font-bold ${cleared?'text-emerald-300':locked?'text-slate-400':'text-amber-300'}">${cleared?'✅ 已淨化':locked?'🔒 未解鎖':'✨ 可挑戰'}</span><span class="text-[10px] font-bold text-amber-300">💎 ${ch.reward} ・ EXP ${ch.exp}</span></div><h3 class="text-xs sm:text-sm font-black text-white">${ch.title}</h3><p class="text-[10px] text-slate-300 mt-0.5">${ch.desc}</p><div class="mt-1 text-[10px] text-indigo-200">對手：${ch.boss}（${ch.enemies.length}隻）</div></div><button ${locked?'disabled':`onclick="startChapter('${ch.id}')"`} class="w-full py-1.5 rounded-lg font-black text-[11px] ${locked?'bg-slate-800 text-slate-500 cursor-not-allowed':'btn-primary text-white'}">${locked?'需先通關前一章':cleared?'再次挑戰':'開始冒險'}</button></div>`; }).join(''); }
+    function renderArena() { document.getElementById('arena-list').innerHTML = ARENA_TIERS.map(t => `<div class="glass-card rounded-xl p-3 flex flex-col justify-between gap-2 border border-rose-400/35"><div><div class="text-[10px] font-bold text-amber-300 mb-1">💎 ${t.reward} ・ EXP ${t.exp}</div><h3 class="text-xs sm:text-sm font-black text-white">${t.name}</h3><p class="text-[10px] text-slate-400 mt-0.5">敵方：${t.enemies.map(e => (MONSTERS.find(m=>m.id===e.id)||{}).name||e.id).join('、')}</p></div><button onclick="startArena('${t.id}')" class="w-full py-1.5 rounded-lg btn-gold font-black text-[11px]">挑戰</button></div>`).join(''); }
+    function renderStars(star) { return '★'.repeat(star) + '☆'.repeat(5 - star); }
+    function renderExpBar(id, compact = false) { const m = state.owned[id]; if (!m) return ''; const need = expForLevel(m.lv), cur = m.exp || 0; const pct = Math.min(100, Math.round((cur / need) * 100)); return `<div class="exp-bar ${compact?'mt-1':''}"><div class="exp-fill ${m.lv>=100?'exp-fill-max':''}" style="width:${pct}%"></div></div><div class="text-[8px] text-slate-400 ${compact?'':'mt-0.5'}">EXP ${cur} / ${need}${m.lv>=100?' (MAX)':''}</div>`; }
+    function renderTypeTags(types) { return types.map(t => { const tm = TYPE_META[t] || TYPE_META.normal; return `<span class="text-[9px] px-1 py-0.5 rounded border ${tm.color}">${tm.emoji} ${tm.label}</span>`; }).join(''); }
+
+    function renderTeamView() {
+      document.getElementById('owned-count').textContent = Object.keys(state.owned).length;
+      document.getElementById('total-count').textContent = MONSTERS.length;
+      document.getElementById('team-count-badge').textContent = `已編隊 ${state.team.length} / 3`;
+      document.getElementById('team-slots').innerHTML = [0,1,2].map(i => { const id = state.team[i]; if (!id) return `<div class="rounded-lg border-2 border-dashed border-slate-700 p-2 flex items-center justify-center text-[10px] text-slate-500 min-h-[72px]">空位</div>`; const m = getMonsterStats(id); return `<div class="rounded-lg p-2 rarity-${m.rarity} flex items-center gap-2"><div class="w-12 h-12 shrink-0">${renderMonsterSVG(id)}</div><div class="min-w-0 flex-1"><div class="flex items-center gap-1 flex-wrap"><span class="text-[9px] font-black px-1 py-0.5 rounded bg-black/40 text-amber-300">${m.rarity}</span>${renderTypeTags(m.types)}<span class="star-badge text-[9px] font-black">${renderStars(m.star)}</span></div><div class="text-[11px] font-black text-white truncate">${m.name}</div><div class="text-[9px] text-slate-300">Lv.${m.lv} HP${m.maxHp} 攻${m.atk}</div>${renderExpBar(id, true)}<button onclick="event.stopPropagation(); toggleTeamMember('${id}')" class="mt-1 text-[9px] px-1.5 py-0.5 rounded bg-rose-900/70 hover:bg-rose-800 text-rose-200">移除</button></div></div>`; }).join('');
+      const ownedIds = Object.keys(state.owned);
+      document.getElementById('monster-dex').innerHTML = ownedIds.map(id => { const m = MONSTERS.find(x => x.id === id); if (!m) return ''; const inTeam = state.team.includes(id); const stats = getMonsterStats(id); const evo = EVO_CHAINS[id]; const canEvolve = evo && stats.lv >= evo.lv; return `<div class="rounded-lg p-2 flex flex-col items-center text-center relative transition rarity-${m.rarity}">${inTeam?'<span class="absolute top-1 right-1 px-1 py-0.5 rounded bg-emerald-500 text-[8px] font-black text-slate-950">出戰中</span>':''}<span class="self-start text-[8px] font-black px-1 py-0.5 rounded bg-black/40 ${m.rarity==='SSR'?'text-amber-300':m.rarity==='SR'?'text-purple-300':'text-sky-300'}">${m.rarity}</span><div class="w-14 h-14 my-0.5">${renderMonsterSVG(m.id)}</div><div class="text-[10px] font-black text-white truncate w-full">${m.name}</div><div class="flex gap-1 mt-0.5">${renderTypeTags(m.types)}</div><div class="star-badge text-[8px] font-black">${renderStars(stats.star)}</div><div class="text-[8px] text-slate-300">Lv.${stats.lv}${m.legendary?' ・傳說':''}</div>${renderExpBar(m.id, true)}<button onclick="event.stopPropagation(); toggleTeamMember('${m.id}')" class="mt-1 text-[9px] px-1.5 py-0.5 rounded hw-btn ${inTeam?'text-rose-200':'text-indigo-200'}">${inTeam?'移除':'編隊'}</button>${canEvolve?`<button onclick="event.stopPropagation(); evolveMonster('${m.id}')" class="evolve-btn mt-0.5 text-[8px] px-1.5 py-0.5 rounded font-black">進化</button>`:''}</div>`; }).join('');
+    }
+    function toggleTeamMember(id) { SFX.click(); VIB.light(); if (!state.owned[id]) return; const idx = state.team.indexOf(id); if (idx >= 0) { if (state.team.length <= 1) { showToast('⚠️','無法移除','隊伍至少需要保留 1 隻出戰精靈！'); return; } state.team.splice(idx, 1); } else { if (state.team.length >= 3) { showToast('⚠️','隊伍已滿','最多只能編隊 3 隻精靈，請先移除一隻。'); return; } state.team.push(id); } persistSave(); renderTeamView(); }
+
+    function evolveMonster(id) { const evo = EVO_CHAINS[id]; if (!evo) return; const owned = state.owned[id]; if (!owned || owned.lv < evo.lv) { showToast('⚠️','等級不足',`需要 Lv.${evo.lv} 才能進化。`); return; } const nextIds = Array.isArray(evo.next) ? evo.next : [evo.next]; if (nextIds.length > 1) { const listHtml = nextIds.map(nid => { const nm = MONSTERS.find(m => m.id === nid); return `<button onclick="confirmEvolve('${id}','${nid}')" class="w-full p-3 rounded-lg hw-btn flex items-center justify-between"><span class="font-bold text-sm">${TYPE_META[nm.types[0]].emoji} ${nm.name}</span><span class="text-[10px] text-slate-300">${nm.types.map(t=>TYPE_META[t].label).join('/')}</span></button>`; }).join(''); document.getElementById('toast-icon').textContent = '🧬'; document.getElementById('toast-title').textContent = '選擇進化型態'; document.getElementById('toast-msg').textContent = '伊布可以進化成多種型態，選擇一隻：'; document.getElementById('toast-actions').innerHTML = listHtml + `<button onclick="closeModal('toast-modal')" class="w-full py-2 rounded-xl bg-slate-700 text-sm font-bold text-slate-200 mt-2">取消</button>`; document.getElementById('toast-modal').classList.remove('hidden'); return; } confirmEvolve(id, nextIds[0]); }
+    function confirmEvolve(id, nextId) { closeModal('toast-modal'); const owned = state.owned[id]; const nextMon = MONSTERS.find(m => m.id === nextId); if (!nextMon || !owned) return; const wasInTeam = state.team.includes(id); const newLv = owned.lv, newStar = owned.star || 1, newExp = owned.exp || 0; if (state.owned[nextId]) { state.owned[nextId].lv = Math.max(state.owned[nextId].lv, newLv); state.owned[nextId].star = Math.min(5, (state.owned[nextId].star || 1) + newStar); state.owned[nextId].exp = Math.max(state.owned[nextId].exp || 0, newExp); } else { state.owned[nextId] = { lv: newLv, star: newStar, exp: newExp }; } delete state.owned[id]; if (wasInTeam) { const ti = state.team.indexOf(id); if (ti >= 0) state.team[ti] = nextId; } persistSave(); SFX.evolve(); VIB.super(); spawnConfetti(30); screenFlash('win'); renderTeamView(); showToast('✨','進化成功！',`${MONSTERS.find(x=>x.id===id).name} 進化為 ${nextMon.name}！`); }
+
+    function rollOne(guaranteeSR = false) { const r = Math.random(); let rarity = 'R'; if (guaranteeSR) rarity = r < 0.15 ? 'SSR' : 'SR'; else { if (r < 0.05) rarity = 'SSR'; else if (r < 0.30) rarity = 'SR'; } const pool = BASE_MONSTERS.filter(m => m.rarity === rarity); return pool[Math.floor(Math.random() * pool.length)]; }
+    function doGacha(count) { const cost = count === 10 ? 900 : 100; if (state.diamonds < cost) { showToast('💎','星塵鑽石不足','可以前往主線冒險、競技場或每日簽到獲取更多鑽石！'); return; } state.diamonds -= cost; persistSave(); document.getElementById('gacha-overlay').classList.remove('hidden'); SFX.gachaGold(); VIB.heavy(); setTimeout(() => { document.getElementById('gacha-overlay').classList.add('hidden'); const results = []; let hasSR = false; for (let i = 0; i < count; i++) { const isLastGuarantee = (count === 10 && i === 9 && !hasSR); const m = rollOne(isLastGuarantee); if (m.rarity === 'SR' || m.rarity === 'SSR') hasSR = true; let isDup = false, starUp = false; if (state.owned[m.id]) { isDup = true; if (state.owned[m.id].star < 5) { state.owned[m.id].star += 1; starUp = true; } else { grantExp(m.id, 100); } } else { state.owned[m.id] = { lv:1, star:1, exp:0 }; } results.push({ ...m, isDup, starUp }); } persistSave(); renderGachaResults(results); if (results.some(r => r.rarity === 'SSR')) { spawnConfetti(25); VIB.super(); } }, 1050); }
+    function renderGachaResults(results) { document.getElementById('gacha-results-wrap').classList.remove('hidden'); document.getElementById('gacha-results').innerHTML = results.map((m,i) => `<div class="rounded-lg p-2 text-center rarity-${m.rarity} card-reveal" style="animation-delay:${i*0.08}s"><div class="flex justify-between items-center text-[8px] font-black mb-0.5"><span class="${m.rarity==='SSR'?'text-amber-300':m.rarity==='SR'?'text-purple-300':'text-sky-300'}">${m.rarity}</span><span class="px-1 rounded bg-black/40 text-emerald-300">${m.starUp?'升星+1':m.isDup?'EXP+100':'NEW'}</span></div><div class="w-12 h-12 mx-auto">${renderMonsterSVG(m.id)}</div><div class="text-[10px] font-black text-white truncate mt-0.5">${m.name}</div></div>`).join(''); }
+
+    // ========== 戰鬥系統（速度・狀態・命中率） ==========
+    let battle = null, isAuto = false, battleSpeed = 1;
+    function startChapter(chId) { const ch = CHAPTERS.find(x => x.id === chId); if (!ch) return; playStory(ch.preStory, () => initBattle({ title:ch.title, mode:'story', ref:ch, enemies:ch.enemies, reward:ch.reward, expReward:ch.exp, bgKey:ch.bgKey })); }
+    function startArena(arId) { const ar = ARENA_TIERS.find(x => x.id === arId); if (!ar) return; initBattle({ title:`競技場・${ar.name}`, mode:'arena', ref:ar, enemies:ar.enemies, reward:ar.reward, expReward:ar.exp, bgKey:ar.bgKey }); }
+    function initBattle(config) {
+      const playerTeam = state.team.map(id => { const s = getMonsterStats(id); return { ...s, hp:s.maxHp, maxHp:s.maxHp, energy:2, cds:[0,0,0], status:null, statusTurns:0, atkMod:0, spdMod:0, dmgBoost: s.dmgBoost||0, dmgReduce: s.dmgReduce||0 }; });
+      const enemyTeam = config.enemies.map(e => { const s = getMonsterStats(e.id, e.lv, 1); return { ...s, hp:s.maxHp, maxHp:s.maxHp, energy:2, cds:[0,0,0], status:null, statusTurns:0, atkMod:0, spdMod:0, dmgBoost:0, dmgReduce:0 }; });
+      battle = { ...config, playerTeam, enemyTeam, pIdx:0, eIdx:0, potions:3, busy:false, ended:false, turnCount:0 };
+      switchTab('battle'); document.getElementById('battle-title').textContent = config.title;
+      document.getElementById('stage-bg').innerHTML = getStageBgHTML(config.bgKey || 'arena');
+      updateBattleUI('戰鬥開始！請選擇你的指令。'); startBGM('battle'); if (isAuto) scheduleAutoTurn();
+    }
+    function getActivePlayer() { return battle.playerTeam[battle.pIdx]; }
+    function getActiveEnemy() { return battle.enemyTeam[battle.eIdx]; }
+    function setBusy(isBusy) { if (!battle) return; battle.busy = isBusy; document.getElementById('busy-indicator').classList.toggle('hidden', !isBusy); const skillsEl = document.getElementById('battle-skills'); if (isBusy) { skillsEl.querySelectorAll('button').forEach(b => b.classList.add('skill-btn-locked')); document.getElementById('btn-potion').disabled = true; document.getElementById('btn-potion').classList.add('skill-btn-locked'); } else { updateBattleUI(); } }
+    function updateHpBar(barId, ratio) { const bar = document.getElementById(barId); bar.style.width = `${Math.max(0, ratio * 100)}%`; bar.classList.toggle('low-hp', ratio > 0 && ratio < 0.3); }
+    function renderStatusTag(status) { if (!status) return ''; const map = { poison:{label:'中毒',cls:'status-poison'}, burn:{label:'燒傷',cls:'status-burn'}, paralysis:{label:'麻痺',cls:'status-paralysis'}, sleep:{label:'睡眠',cls:'status-sleep'} }; const s = map[status]; if (!s) return ''; return `<span class="status-tag ${s.cls}">${s.label}</span>`; }
+
+    function updateBattleUI(logText = null) {
+      if (!battle) return; const p = getActivePlayer(), e = getActiveEnemy(); const pStars = '★'.repeat(p.star || 1), eStars = '★'.repeat(e.star || 1);
+      document.getElementById('player-name').innerHTML = `${p.name} Lv.${p.lv} ${pStars} ${renderStatusTag(p.status)}`;
+      document.getElementById('player-type').innerHTML = renderTypeTags(p.types); document.getElementById('player-type').className = 'flex gap-1';
+      updateHpBar('player-hp-bar', p.hp / p.maxHp); document.getElementById('player-hp-text').textContent = `${Math.max(0,p.hp)} / ${p.maxHp}`; document.getElementById('player-energy').textContent = `能量: ${p.energy}`; document.getElementById('player-sprite').innerHTML = renderBattlePlayer(p.id, true);
+      document.getElementById('enemy-name').innerHTML = `${e.name} Lv.${e.lv} ${eStars} ${renderStatusTag(e.status)}`;
+      document.getElementById('enemy-type').innerHTML = renderTypeTags(e.types); document.getElementById('enemy-type').className = 'flex gap-1';
+      updateHpBar('enemy-hp-bar', e.hp / e.maxHp); document.getElementById('enemy-hp-text').textContent = `${Math.max(0,e.hp)} / ${e.maxHp}`; document.getElementById('enemy-team-left').textContent = `剩餘: ${battle.enemyTeam.filter(x=>x.hp>0).length}`; document.getElementById('enemy-sprite').innerHTML = renderBattleEnemy(e.id);
+      document.getElementById('potion-count').textContent = battle.potions; document.getElementById('btn-potion').disabled = battle.potions <= 0 || battle.busy;
+      if (logText) document.getElementById('battle-log').textContent = logText;
+      const owned = state.owned[p.id]; if (owned) { const need = expForLevel(owned.lv), cur = owned.exp || 0; const pct = Math.min(100, Math.round((cur / need) * 100)); document.getElementById('player-exp-bar').style.width = pct + '%'; document.getElementById('player-exp-bar').classList.toggle('exp-fill-max', owned.lv >= 100); document.getElementById('player-exp-text').textContent = `EXP ${cur} / ${need}${owned.lv>=100?' (MAX)':''}`; }
+      document.getElementById('battle-skills').innerHTML = p.skills.map((sk, idx) => { const onCd = p.cds[idx] > 0; const noEn = sk.energy < 0 && p.energy + sk.energy < 0; const disabled = battle.busy || onCd || noEn; let effectText = ''; if (sk.type === 'dmg') effectText = `威力${Math.round(sk.power*100)}%`; else if (sk.type === 'heal') effectText = `回復${Math.round(sk.power*100)}%`; else if (sk.type === 'buff') effectText = `強化${sk.buff==='atk'?'攻擊':'速度'}`; else if (sk.type === 'debuff') effectText = `弱化${sk.debuff==='atk'?'攻擊':'速度'}`; const statusTag = sk.status ? `・${({poison:'中毒',burn:'燒傷',paralysis:'麻痺',sleep:'睡眠'})[sk.status]}` : ''; const accTag = sk.accuracy && sk.accuracy < 100 ? `・命中${sk.accuracy}%` : ''; const priTag = sk.priority && sk.priority > 0 ? '・先制' : ''; return `<button ${disabled?'disabled':`onclick="playerUseSkill(${idx})"`} class="px-2 py-2 rounded-lg text-left border transition ${disabled?'bg-slate-900/60 border-slate-700 text-slate-500 cursor-not-allowed':'glass-card border-indigo-400/40 hover:border-amber-300/70 text-white active:scale-95'} ${battle.busy?'skill-btn-locked':''}"><div class="text-[10px] font-black flex justify-between items-center"><span>${sk.name}</span>${onCd?`<span class="text-rose-400 text-[9px]">CD ${p.cds[idx]}</span>`:''}</div><div class="text-[9px] text-slate-300 mt-0.5">${effectText}${statusTag}${accTag}${priTag}・${sk.energy>0?`+${sk.energy}`:`${sk.energy}`}能量</div></button>`; }).join('');
+    }
+    function spawnDamagePopup(side, text, colorClass = 'text-white', isSuper = false) { const anchor = document.getElementById(side === 'enemy' ? 'enemy-dmg-anchor' : 'player-dmg-anchor'); const div = document.createElement('div'); div.className = `dmg-popup text-base sm:text-xl ${colorClass} ${isSuper?'dmg-popup-super':''}`; if (isSuper) div.style.fontSize = '1.5rem'; div.textContent = text; anchor.appendChild(div); setTimeout(() => div.remove(), 1200); }
+    function spawnParticles(layer, color, count, targetSide) { const baseLeft = targetSide === 'enemy' ? 55 : 25; const baseTop = targetSide === 'enemy' ? 20 : 60; for (let i = 0; i < count; i++) { const p = document.createElement('div'); p.className = 'fx-particle'; p.style.background = color; p.style.boxShadow = `0 0 8px 2px ${color}`; p.style.left = (baseLeft + (Math.random() - 0.5) * 30) + '%'; p.style.top = (baseTop + (Math.random() - 0.5) * 30) + '%'; const angle = Math.random() * Math.PI * 2; const dist = 30 + Math.random() * 60; const dx = Math.cos(angle) * dist, dy = Math.sin(angle) * dist; p.animate([{ transform: 'translate(0,0) scale(1)', opacity: 1 }, { transform: `translate(${dx}px, ${dy}px) scale(0.2)`, opacity: 0 }], { duration: 500 + Math.random() * 300, easing: 'cubic-bezier(0.2,0.8,0.3,1)', fill: 'forwards' }); layer.appendChild(p); setTimeout(() => p.remove(), 900); } }
+    function playSkillFx(fxKey, fxEmoji, targetSide = 'enemy', opts = {}) { const layer = document.getElementById('battle-fx-layer'); if (!layer) return 0; const { type = 'dmg', isSuper = false, status = null } = opts; const wrapper = document.createElement('div'); let typeClass = 'fx-dmg'; if (type === 'heal') typeClass = 'fx-heal'; else if (type === 'buff') typeClass = 'fx-buff'; else if (type === 'debuff') typeClass = 'fx-debuff'; else if (type === 'normal') typeClass = 'fx-normal'; wrapper.className = `fx-layer ${typeClass} fx-${fxKey || 'normal'}`; const emoji = document.createElement('div'); emoji.className = 'fx-emoji'; emoji.textContent = fxEmoji || TYPE_META[fxKey]?.emoji || '✨'; const baseLeft = targetSide === 'enemy' ? 55 : 25; const baseTop = targetSide === 'enemy' ? 20 : 60; emoji.style.left = baseLeft + '%'; emoji.style.top = baseTop + '%'; wrapper.appendChild(emoji); if (type === 'dmg' || type === 'normal') { const fxColor = TYPE_META[fxKey]?.hex || '#e2e8f0'; spawnParticles(wrapper, fxColor, isSuper ? 24 : 12, targetSide); if (fxKey === 'dragon' || fxKey === 'fire' || fxKey === 'water' || fxKey === 'light') { const beam = document.createElement('div'); beam.className = `fx-beam ${fxKey}`; beam.style.width = (isSuper ? 260 : 200) + 'px'; beam.style.height = (isSuper ? 16 : 12) + 'px'; beam.style.left = targetSide === 'enemy' ? '30%' : '10%'; beam.style.top = targetSide === 'enemy' ? '35%' : '70%'; wrapper.appendChild(beam); } } else if (type === 'heal') { spawnParticles(wrapper, '#34d399', 10, targetSide); } else if (type === 'buff') { spawnParticles(wrapper, '#fbbf24', 14, targetSide); } else if (type === 'debuff') { spawnParticles(wrapper, '#a855f7', 14, targetSide); } if (status) { const statusColors = { poison: '#a855f7', burn: '#f97316', paralysis: '#facc15', sleep: '#94a3b8' }; spawnParticles(wrapper, statusColors[status] || '#ffffff', 12, targetSide); } layer.appendChild(wrapper); setTimeout(() => wrapper.remove(), 950); return 850; }
+    function triggerAnim(elId, cls) { const el = document.getElementById(elId); el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
+    function sleep(ms) { return new Promise(r => setTimeout(r, ms / battleSpeed)); }
+
+    // 計算實際速度（含狀態與 buff/debuff）
+    function getEffectiveSpd(m) { let spd = m.spd; if (m.status === 'paralysis') spd *= 0.5; spd *= (1 + m.spdMod * 0.15); return spd; }
+    // 計算實際攻擊（含燒傷）
+    function getEffectiveAtk(m) { let atk = m.atk; if (m.status === 'burn') atk *= 0.5; atk *= (1 + m.atkMod * 0.15); return atk; }
+
+    // 命中判定
+    function rollHit(sk) { const acc = sk.accuracy !== undefined ? sk.accuracy : 100; return Math.random() * 100 < acc; }
+
+    // 回合開始：狀態結算 + 決定先後
+    async function startTurn() {
+      if (!battle || battle.ended) return;
+      battle.turnCount = (battle.turnCount || 0) + 1;
+      const p = getActivePlayer(), e = getActiveEnemy();
+      // 狀態結算
+      for (const [mon, side, name] of [[p, 'player', p.name], [e, 'enemy', e.name]]) {
+        if (mon.hp <= 0) continue;
+        if (mon.status === 'poison') {
+          const dmg = Math.max(1, Math.round(mon.maxHp / 8));
+          mon.hp = Math.max(0, mon.hp - dmg);
+          spawnDamagePopup(side, `-${dmg} 中毒`, 'text-purple-400');
+          updateBattleUI(`${name} 受到中毒傷害 ${dmg}！`);
+          await sleep(500);
+          if (mon.hp <= 0) { if (side === 'player') { const nextIdx = battle.playerTeam.findIndex(x => x.hp > 0); if (nextIdx === -1) { finishBattle(false); return; } battle.pIdx = nextIdx; updateBattleUI(`${battle.playerTeam[nextIdx].name} 登場支援！`); await sleep(500); } else { await handleEnemyDefeated(); return; } }
+        } else if (mon.status === 'burn') {
+          const dmg = Math.max(1, Math.round(mon.maxHp / 16));
+          mon.hp = Math.max(0, mon.hp - dmg);
+          spawnDamagePopup(side, `-${dmg} 燒傷`, 'text-orange-400');
+          updateBattleUI(`${name} 受到燒傷傷害 ${dmg}！`);
+          await sleep(500);
+          if (mon.hp <= 0) { if (side === 'player') { const nextIdx = battle.playerTeam.findIndex(x => x.hp > 0); if (nextIdx === -1) { finishBattle(false); return; } battle.pIdx = nextIdx; updateBattleUI(`${battle.playerTeam[nextIdx].name} 登場支援！`); await sleep(500); } else { await handleEnemyDefeated(); return; } }
+        } else if (mon.status === 'sleep') {
+          mon.statusTurns -= 1;
+          if (mon.statusTurns <= 0) { mon.status = null; updateBattleUI(`${name} 醒了！`); await sleep(400); }
+        }
+      }
+      // 更新 UI
+      updateBattleUI();
+    }
+
+    // 玩家出招（含命中判定、速度與先制）
+    async function playerUseSkill(skillIdx) {
+      if (!battle || battle.busy || battle.ended) return;
+      const p = getActivePlayer();
+      if (p.status === 'sleep') { updateBattleUI(`${p.name} 正在沉睡，無法行動！`); await sleep(600); await enemyTurn(); return; }
+      if (p.status === 'paralysis' && Math.random() < 0.25) { updateBattleUI(`${p.name} 麻痺了，無法行動！`); await sleep(600); await enemyTurn(); return; }
+      setBusy(true);
+      const e = getActiveEnemy(), sk = p.skills[skillIdx];
+      p.energy = Math.max(0, Math.min(5, p.energy + sk.energy)); if (sk.cd > 0) p.cds[skillIdx] = sk.cd;
+
+      // 命中判定（治療、增益、減益也有命中）
+      if (!rollHit(sk)) {
+        updateBattleUI(`${p.name} 使用了「${sk.name}」，但是 MISS 了！`);
+        spawnDamagePopup('enemy', 'MISS', 'text-slate-400');
+        await sleep(600);
+        p.cds = p.cds.map((c,i) => i === skillIdx ? c : Math.max(0, c-1));
+        await enemyTurn();
+        return;
+      }
+
+      if (sk.type === 'heal') { const heal = Math.round(p.maxHp * sk.power); p.hp = Math.min(p.maxHp, p.hp + heal); SFX.heal(); VIB.light(); updateBattleUI(`${p.name} 使用了「${sk.name}」，回復了 ${heal} HP！`); playElementSfx(sk.fxKey, 1); const fxDur = playSkillFx(sk.fxKey, sk.fxEmoji, 'player', { type:'heal' }); await sleep(fxDur * 0.6); spawnDamagePopup('player', `+${heal}`, 'text-emerald-300'); await sleep(fxDur * 0.4); }
+      if (sk.type === 'buff') { if (sk.buff === 'atk') p.atkMod = Math.min(3, p.atkMod + 1); else p.spdMod = Math.min(3, p.spdMod + 1); SFX.heal(); VIB.light(); updateBattleUI(`${p.name} 使用了「${sk.name}」，${sk.buff==='atk'?'攻擊':'速度'}提升了！`); playElementSfx(sk.fxKey, 1); const fxDur = playSkillFx(sk.fxKey, sk.fxEmoji, 'player', { type:'buff' }); await sleep(fxDur * 0.6); spawnDamagePopup('player', `+${sk.buff==='atk'?'攻':'速'}`, 'text-amber-300'); await sleep(fxDur * 0.4); }
+      if (sk.type === 'debuff') { if (sk.debuff === 'atk') e.atkMod = Math.max(-3, e.atkMod - 1); else e.spdMod = Math.max(-3, e.spdMod - 1); SFX.hit(); VIB.light(); updateBattleUI(`${p.name} 使用了「${sk.name}」，${e.name} 的${sk.debuff==='atk'?'攻擊':'速度'}下降了！`); playElementSfx(sk.fxKey, 1); const fxDur = playSkillFx(sk.fxKey, sk.fxEmoji, 'enemy', { type:'debuff', status: sk.status }); await sleep(fxDur * 0.6); spawnDamagePopup('enemy', `-${sk.debuff==='atk'?'攻':'速'}`, 'text-rose-400'); await sleep(fxDur * 0.4); if (sk.status && Math.random() < (sk.chance||0.5) && !e.status) { applyStatus(e, sk.status); updateBattleUI(`${e.name} 陷入${statusLabel(sk.status)}！`); } }
+      if (sk.type === 'dmg') { const mult = typeMultiplier(sk.category, e.types); const isSuper = mult > 1; const boost = 1 + (p.dmgBoost || 0); const atk = getEffectiveAtk(p); const raw = atk * sk.power * mult * boost * (0.92 + Math.random()*0.16); const dmg = Math.max(8, Math.round(raw)); triggerAnim('player-sprite','anim-lunge-player'); const fxDur = playSkillFx(sk.fxKey, sk.fxEmoji, 'enemy', { type:'dmg', isSuper, status: sk.status }); playElementSfx(sk.fxKey, mult); await sleep(fxDur * 0.18); e.hp = Math.max(0, e.hp - dmg); hitStop(document.getElementById('battle-field'), 60); triggerAnim('enemy-sprite','anim-hit'); if (mult > 1) { triggerAnim('battle-stage','anim-screen-shake'); SFX.superHit(); VIB.super(); screenFlash('super'); } else if (mult === 0) { SFX.hit(); VIB.light(); } else { SFX.hit(); VIB.medium(); screenFlash('hit'); } await sleep(fxDur * 0.42); const label = mult > 1 ? `-${dmg} 效果絕佳！` : mult === 0 ? `-0 沒有效果...` : mult < 1 ? `-${dmg} 效果不好...` : `-${dmg}`; spawnDamagePopup('enemy', label, mult > 1 ? 'text-amber-300' : mult === 0 ? 'text-slate-500' : mult < 1 ? 'text-slate-400' : 'text-white', mult > 1); updateBattleUI(`${p.name} 使用了「${sk.name}」，造成 ${dmg} 傷害！`); await sleep(fxDur * 0.4); if (sk.status && Math.random() < (sk.chance||0.3) && !e.status) { applyStatus(e, sk.status); updateBattleUI(`${e.name} 陷入${statusLabel(sk.status)}！`); await sleep(400); } }
+      p.cds = p.cds.map((c,i) => i === skillIdx ? c : Math.max(0, c-1)); if (e.hp <= 0) { await handleEnemyDefeated(); return; } await enemyTurn();
+    }
+    function applyStatus(mon, status) { mon.status = status; if (status === 'sleep') mon.statusTurns = 2 + Math.floor(Math.random() * 2); }
+    function statusLabel(s) { return ({poison:'中毒',burn:'燒傷',paralysis:'麻痺',sleep:'睡眠'})[s] || s; }
+    async function usePotion() { if (!battle || battle.busy || battle.potions <= 0) return; setBusy(true); battle.potions -= 1; const p = getActivePlayer(); const heal = Math.round(p.maxHp * 0.45); p.hp = Math.min(p.maxHp, p.hp + heal); SFX.heal(); VIB.light(); updateBattleUI(`使用了傷藥！${p.name} 回復了 ${heal} HP。`); const fxDur = playSkillFx('grass', '💊', 'player', { type:'heal' }); await sleep(fxDur * 0.6); spawnDamagePopup('player', `+${heal}`, 'text-emerald-300'); await sleep(fxDur * 0.4); await enemyTurn(); }
+    async function enemyTurn() {
+      if (!battle || battle.ended) return; const e = getActiveEnemy(), p = getActivePlayer();
+      if (e.status === 'sleep') { updateBattleUI(`${e.name} 正在沉睡！`); await sleep(500); setBusy(false); if (isAuto) scheduleAutoTurn(); return; }
+      if (e.status === 'paralysis' && Math.random() < 0.25) { updateBattleUI(`${e.name} 麻痺了，無法行動！`); await sleep(500); setBusy(false); if (isAuto) scheduleAutoTurn(); return; }
+      const sk = e.skills[Math.floor(Math.random() * e.skills.length)];
+      // 命中判定
+      if (!rollHit(sk)) {
+        updateBattleUI(`${e.name} 使用了「${sk.name}」，但是 MISS 了！`);
+        spawnDamagePopup('player', 'MISS', 'text-slate-400');
+        await sleep(600);
+        setBusy(false); if (isAuto) scheduleAutoTurn();
+        return;
+      }
+      const mult = typeMultiplier(sk.category, p.types); const isSuper = mult > 1; const reduce = 1 - (p.dmgReduce || 0); const atk = getEffectiveAtk(e); const dmg = Math.max(6, Math.round(atk * sk.power * mult * reduce * (0.9 + Math.random()*0.2)));
+      triggerAnim('enemy-sprite','anim-lunge-enemy'); const fxDur = playSkillFx(sk.fxKey, sk.fxEmoji, 'player', { type:'dmg', isSuper, status: sk.status }); playElementSfx(sk.fxKey, mult); await sleep(fxDur * 0.18);
+      p.hp = Math.max(0, p.hp - dmg); hitStop(document.getElementById('battle-field'), 50); triggerAnim('player-sprite','anim-hit'); SFX.hit(); VIB.medium(); await sleep(fxDur * 0.42);
+      const label = mult > 1 ? `-${dmg} 效果絕佳！` : mult === 0 ? `-0 沒有效果...` : `-${dmg}`; spawnDamagePopup('player', label, mult > 1 ? 'text-rose-400' : 'text-white', mult > 1); updateBattleUI(`${e.name} 使用了「${sk.name}」，造成 ${dmg} 傷害！`); await sleep(fxDur * 0.4);
+      if (sk.status && Math.random() < (sk.chance||0.3) && !p.status) { applyStatus(p, sk.status); updateBattleUI(`${p.name} 陷入${statusLabel(sk.status)}！`); await sleep(400); }
+      if (p.hp <= 0) { const nextIdx = battle.playerTeam.findIndex(x => x.hp > 0); if (nextIdx === -1) { finishBattle(false); return; } battle.pIdx = nextIdx; updateBattleUI(`${battle.playerTeam[nextIdx].name} 登場支援！`); await sleep(500); }
+      setBusy(false); if (isAuto) scheduleAutoTurn();
+    }
+    async function handleEnemyDefeated() { const nextE = battle.enemyTeam.findIndex(x => x.hp > 0); if (nextE === -1) { finishBattle(true); return; } battle.eIdx = nextE; updateBattleUI(`敵方派出 ${battle.enemyTeam[nextE].name}！`); await sleep(550); setBusy(false); if (isAuto) scheduleAutoTurn(); }
+    function finishBattle(win) { battle.ended = true; battle.busy = true; stopBGM(); if (win) { SFX.win(); startBGM('win'); VIB.win(); spawnConfetti(50); screenFlash('win'); state.diamonds += battle.reward; const expResults = grantBattleExp(battle.expReward || 50); if (battle.mode === 'story' && !state.cleared.includes(battle.ref.id)) state.cleared.push(battle.ref.id); persistSave(); const expLines = expResults.map(r => `${r.name} +${r.amount} EXP${r.levelUps>0?` → Lv.${r.toLv}！`:''}`).join('\n'); const doneCb = () => { switchTab(battle.mode === 'story' ? 'story' : 'arena'); showToast('🏆','戰鬥勝利！',`獲得 ${battle.reward} 鑽石！\n${expLines}`); startBGM('title'); }; if (battle.mode === 'story' && battle.ref.postStory) playStory(battle.ref.postStory, doneCb); else doneCb(); } else { SFX.lose(); startBGM('lose'); VIB.lose(); switchTab(battle.mode === 'story' ? 'story' : 'arena'); showToast('💔','挑戰失敗','試著透過抽卡強化精靈或調整屬性隊伍再戰吧！'); setTimeout(() => startBGM('title'), 2500); } }
+    function openSwitchModal() { if (!battle || battle.busy) return; document.getElementById('switch-list').innerHTML = battle.playerTeam.map((m, idx) => { const disabled = m.hp <= 0 || idx === battle.pIdx; return `<button ${disabled?'disabled':`onclick="doSwitch(${idx})"`} class="w-full p-2 rounded-lg flex items-center justify-between border ${disabled?'bg-slate-900/50 border-slate-800 text-slate-500':'bg-slate-800 hover:bg-slate-700 border-slate-600 text-white'}"><span class="font-bold text-xs">${TYPE_META[m.types[0]].emoji} ${m.name} Lv.${m.lv} ${'★'.repeat(m.star||1)}</span><span class="text-[10px]">${m.hp<=0?'已倒下':idx===battle.pIdx?'上場中':`HP ${m.hp}/${m.maxHp}`}</span></button>`; }).join(''); document.getElementById('switch-modal').classList.remove('hidden'); }
+    function doSwitch(idx) { battle.pIdx = idx; closeModal('switch-modal'); SFX.click(); VIB.light(); updateBattleUI(`更換為 ${battle.playerTeam[idx].name}！`); }
+    function toggleAutoBattle() { isAuto = !isAuto; document.getElementById('btn-auto').textContent = `自動：${isAuto?'開':'關'}`; document.getElementById('btn-auto').classList.toggle('text-amber-300', isAuto); if (isAuto && battle && !battle.busy && !battle.ended) scheduleAutoTurn(); }
+    function toggleSpeed() { battleSpeed = battleSpeed === 1 ? 2 : 1; document.getElementById('btn-speed').textContent = `速度：${battleSpeed}x`; document.getElementById('btn-speed').classList.toggle('text-amber-300', battleSpeed === 2); }
+    function scheduleAutoTurn() { setTimeout(() => { if (!battle || !isAuto || battle.busy || battle.ended) return; const p = getActivePlayer(); const avail = [1,2,0].find(i => p.cds[i] === 0 && (p.skills[i].energy >= 0 || p.energy + p.skills[i].energy >= 0)); playerUseSkill(avail !== undefined ? avail : 0); }, 450 / battleSpeed); }
+    function exitBattle() { if (battle) battle.ended = true; stopBGM(); switchTab('story'); startBGM('title'); }
+
+    function renderAll() { persistSave(); renderChapters(); renderArena(); renderTeamView(); }
+    window.addEventListener('load', () => {
+      renderAll(); startBGM('title');
+      if (!state.helpSeen) { state.helpSeen = true; persistSave(); setTimeout(() => openHelp(), 600); }
+    });
+  </script>
+</body>
+</html>
