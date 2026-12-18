@@ -2246,7 +2246,145 @@ button:disabled {cursor:not-allowed;}
 <style id="dex-c3">#view-team{overflow:auto}#view-team>div{flex-shrink:0}#view-team>div:last-child{flex:1 0 auto}#monster-dex{overflow:visible;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));align-items:start}.dex-card{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px;border-radius:10px;min-width:0;overflow-wrap:anywhere}.dex-sprite{width:56px;height:56px}.dex-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.dex-controls input,.dex-controls select,#view-team button{min-height:44px;min-width:44px}.dex-controls input,.dex-controls select,#view-team button{background:#263550;color:#e2e8f0;border:1px solid #64748b;border-radius:6px;padding:5px}#view-team button:disabled{opacity:.45}#dex-detail{padding:8px;overflow-wrap:anywhere}#dex-detail[hidden]{display:none}
 </style>
 <style>#mission-list{display:grid;gap:6px}#mission-list article{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px;border:1px solid #64748b;border-radius:8px}#mission-list article span{flex:1}#mission-list button{min-width:44px;min-height:44px;padding:8px;background:#403452;color:white;border-radius:8px}#mission-list button:disabled{opacity:.5}
-</style></head>
+</style><style id="home-v02-a1">
+/* A1: home-only visual layer; no animation or external resources */
+#view-home:not(.hidden){display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:10px;padding:10px;background:radial-gradient(ellipse at 50% 0%,#20365b,#0b1428 65%);}
+#view-home .home-panel{background:linear-gradient(145deg,#1c304d,#101d33);border:1px solid #746344;border-radius:14px;padding:12px;min-width:0;}
+#view-home .home-hero{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#45638b,#172b4a 48%,#101b32 80%);}
+#view-home .home-hero::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(circle,#e9d7aa 1px,transparent 1.5px),radial-gradient(circle,#a8c6ed 1px,transparent 1.5px);background-size:53px 47px,71px 83px;background-position:7px 11px,23px 37px;opacity:.45;}
+#view-home h2{color:#f4d99d;letter-spacing:.04em;}
+#view-home .hero-kicker{color:#b8c9e3;font-size:11px;letter-spacing:.16em;}
+#home-lead{display:grid;justify-items:center;text-align:center;gap:4px;min-width:0;}
+#home-lead .lead-art{width:min(100%,180px);height:156px;filter:drop-shadow(0 12px 8px #071020aa);}
+#home-lead .lead-art img{width:100%;height:100%;object-fit:contain;}
+#home-lead strong{font-size:20px;color:#fff0c9;}
+#home-lead span{font-size:12px;color:#d1def1;}
+#view-home .home-action{min-width:44px;min-height:44px;background:linear-gradient(145deg,#30496b,#1b2d48);border-color:#927b52;color:#f5e4bb;}
+#view-home .home-adventure .home-action{width:100%;background:linear-gradient(120deg,#e3c38a,#b18a4d);color:#17243a;border-color:#f3d9a0;}
+#view-home .home-actions button{display:flex;align-items:center;gap:8px;text-align:left;}
+#view-home .home-actions button span:first-child{font-size:19px;color:#e6c78c;}
+#view-home .home-actions button span:last-child{min-width:0;}
+#view-home progress{display:block;width:100%;height:10px;accent-color:#d6b77d;margin:8px 0;}
+#view-home .home-meta{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:#c4d2e8;font-size:12px;}
+#view-home #mission-list{display:grid;gap:6px;}
+#view-home details summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:#f4d99d;font-weight:700;}
+#view-home details summary::after{content:'+';margin-left:auto;}
+#view-home details[open] summary::after{content:'-';}
+.console-screen:has(#view-home:not(.hidden)) .home-nav button{min-height:44px;border:1px solid #45546d;background:#15253d;color:#b9c9df;}
+.console-screen:has(#view-home:not(.hidden)) .home-nav button[aria-current="page"]{border-color:#c6a66c;background:#3b3a40;color:#ffe3a5;}
+@media(min-width:768px){#view-home:not(.hidden){grid-template-columns:repeat(2,minmax(0,1fr));padding:14px;gap:12px;}#view-home .home-hero{grid-column:1;grid-row:span 2;}#view-home .home-missions{grid-column:1/-1;} }
+@media(orientation:landscape) and (max-height:500px){#view-home:not(.hidden){grid-template-columns:repeat(2,minmax(0,1fr));padding:8px;}#home-lead .lead-art{height:110px;}#view-home .home-hero{grid-column:1;grid-row:span 2;}}
+@media(prefers-reduced-motion:reduce){#view-home *, .console-screen:has(#view-home:not(.hidden)) .home-nav *{transition:none!important;animation:none!important;}}
+</style>
+<style id="battle-v02-a2">
+#battle-stage{background:radial-gradient(ellipse at top,#294466,#101a30 65%);border:1px solid #b99b62;box-shadow:inset 0 0 0 3px #14243d,0 5px 16px #080f20aa;color:#f4e5c4}
+#battle-toolbar button,#battle-commands>div:last-child button{background:#203550;border:1px solid #88764f;border-radius:9px;min-height:44px;min-width:44px}
+#battle-field{border:1px solid #a88b56;border-radius:12px;background-color:#152941;isolation:isolate}
+#battle-field .glass-card{background:linear-gradient(145deg,#213653f5,#101b30f5);border:1px solid #a88b56;box-shadow:0 3px 10px #0006;border-radius:10px}
+#battle-field .glass-card>div:first-child{display:flex;flex-direction:column;align-items:flex-start}
+#player-name,#enemy-name{font-size:12px;color:#fff0cb;line-height:1.4}
+#player-hp-text,#enemy-hp-text,#player-energy,#enemy-energy{font-size:11px;font-variant-numeric:tabular-nums;color:#e5edf9}
+#player-hp-bar{background:linear-gradient(90deg,#198b69,#83e5b2)}#enemy-hp-bar{background:linear-gradient(90deg,#bd5159,#f6a66d)}
+#battle-field .glass-card .h-2{height:9px;border-color:#63718a}
+#battle-field .battle-energy-track{height:8px;background:#101a2c;border:1px solid #61718a}
+#battle-field .battle-energy-fill{background:repeating-linear-gradient(90deg,#f0c77c 0,#f0c77c calc(20% - 2px),#263750 calc(20% - 2px),#263750 20%);background-size:100% 100%;background:linear-gradient(90deg,#c58c39,#ffe0a1)}
+#player-sprite,#enemy-sprite{isolation:isolate;width:clamp(72px,24vw,152px);height:clamp(72px,24vw,152px)}
+#player-sprite::before,#enemy-sprite::before{content:'';position:absolute;bottom:4%;left:10%;width:80%;height:12%;border-radius:50%;background:#070e20a8;z-index:-1}
+#battle-skills .a2-skill{min-width:44px;min-height:96px;padding:7px;border:1px solid var(--skill-color);border-top-width:3px;background:linear-gradient(155deg,#283d5b,#142238);color:#f4e7cc;border-radius:9px;display:flex;flex-direction:column;gap:4px;justify-content:space-between;text-align:left;touch-action:manipulation}
+#battle-skills .a2-skill:disabled{background:#182337;color:#c3cbd9;opacity:.82;cursor:not-allowed}
+#battle-skills .a2-skill .a2-type{color:var(--skill-color);font-weight:700;overflow-wrap:anywhere}
+#battle-skills .a2-skill .a2-skill-name{font-size:13px;font-weight:800;line-height:1.35}
+#battle-skills .a2-skill .battle-skill-reason{color:#ffe0a0;font-size:11px}
+#battle-skills .a2-skill:disabled .battle-skill-reason{color:#ffc4b0}
+#battle-log{background:#111f35;border-color:#88764f;color:#e5edf9;font-size:12px}
+#battle-field .status-tag{display:inline-block;white-space:normal;font-size:10px;border:1px solid currentColor;padding:2px 4px;border-radius:5px}
+#battle-field .dmg-popup{font-weight:900;font-size:clamp(18px,4vw,25px);text-shadow:0 2px 2px #000,1px 0 #000,-1px 0 #000,0 -1px #000;white-space:nowrap;pointer-events:none}
+#battle-field .dmg-popup.text-emerald-400,#battle-field .dmg-popup.text-green-400{color:#9affc8}
+@media(max-width:480px){#battle-skills .a2-skill{padding:5px;min-height:96px}#battle-field .glass-card{padding:6px}#battle-field{min-height:240px}}
+@media(orientation:landscape) and (max-height:500px){#battle-field{min-height:220px}#player-sprite,#enemy-sprite{width:88px;height:88px}#battle-skills .a2-skill{min-height:88px}}
+@media(min-width:1000px){#battle-field{min-height:300px}#battle-skills .a2-skill{min-height:100px}}
+@media(prefers-reduced-motion:reduce){#battle-field .hp-bar-transition{transition:none}#player-sprite,#enemy-sprite{animation:none}}
+</style>
+<style id="dex-v02-a3">
+#view-team{background:linear-gradient(145deg,#20365b,#0b1428);color:#e2e8f0;overflow:auto;}
+#view-team .glass,#view-team .dex-card,#dex-detail{background:linear-gradient(145deg,#263e60,#14233b);border:1px solid #927b52;border-radius:12px;min-width:0;}
+#view-team h2,#view-team h3,#view-team strong{color:#f4d99d;}
+#view-team #monster-dex{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
+#view-team .dex-card{align-items:stretch;text-align:center;padding:8px;gap:6px;}
+#view-team .dex-sprite{width:min(100%,96px);height:96px;margin:auto;filter:drop-shadow(0 7px 4px #081426);}
+#view-team .a3-stats{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;font-size:11px;color:#d5e4f5;}
+#view-team button,#view-team input,#view-team select{min-height:44px;min-width:44px;max-width:100%;touch-action:manipulation;}
+#view-team button{border-color:#a88b56;color:#f4e5c4;white-space:normal;overflow-wrap:anywhere;}
+#view-team button:disabled{opacity:.45;}
+#view-team .dex-controls>*{width:100%;min-width:0;}
+#view-team .a3-route,#view-team .a3-skill{padding:8px;margin:6px 0;border:1px solid #526781;border-radius:8px;overflow-wrap:anywhere;}
+#view-team #team-slots>div{min-width:0;flex-wrap:wrap;}
+@media(min-width:700px){#view-team #monster-dex{grid-template-columns:repeat(4,minmax(0,1fr));}#view-team .dex-controls{grid-template-columns:repeat(3,minmax(0,1fr));}}
+@media(orientation:landscape) and (max-height:500px){#view-team .dex-sprite{height:72px;}#view-team #team-slots{grid-template-columns:repeat(3,minmax(0,1fr));}}
+</style>
+<style id="a4-animation">
+#view-gacha{color:#f5e6c5;min-width:0;overflow-y:auto}#view-gacha>.glass{background:linear-gradient(145deg,#253b60,#101c32);border:1px solid #b99a61}#view-gacha button,#gacha-overlay button{min-height:44px;min-width:44px;touch-action:manipulation}#gacha-results{grid-template-columns:repeat(2,minmax(0,1fr));align-content:start}.a4-card{display:grid;gap:5px;justify-items:center;padding:10px;min-width:0;border:1px solid var(--a4-color);border-radius:10px;background:linear-gradient(145deg,#263a57,#101c32);overflow-wrap:anywhere}.rarity-R{--a4-color:#93c5fd}.rarity-SR{--a4-color:#d8b4fe}.rarity-SSR{--a4-color:#f9d58b}.a4-card>strong:first-child{color:var(--a4-color)}.a4-sprite{width:80px;height:80px}.a4-scene{position:relative;width:min(92vw,480px);max-height:94dvh;overflow:auto;padding:18px;text-align:center;color:#f9e8c2;background:radial-gradient(ellipse at center,#304b72,#101a30 75%);border:1px solid var(--a4-color);border-radius:16px}.a4-content{position:relative;z-index:1}.a4-scene button{position:relative;z-index:2;background:#d9b879;color:#14233b;border-radius:8px;padding:8px 18px;margin-top:10px}.a4-ring{position:absolute;inset:15% 22%;border:2px solid var(--a4-color);border-radius:50%;animation:a4ring 1s ease-out both;pointer-events:none}.a4-particles{position:absolute;inset:0;pointer-events:none;overflow:hidden}.a4-particles i{position:absolute;left:50%;top:45%;color:var(--a4-color);animation:a4spark .95s ease-out both;transform:rotate(calc(var(--i)*30deg)) translateX(90px)}.a4-pair{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px}.a4-pair img{width:100%;height:100px;object-fit:contain}.a4-reveal{animation:a4reveal .25s ease-out var(--delay) both}@keyframes a4ring{from{opacity:0;scale:.4}50%{opacity:1}to{opacity:0;scale:1.4}}@keyframes a4spark{from{opacity:1;translate:0 0}to{opacity:0;translate:0 -40px}}@keyframes a4reveal{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}@media(min-width:700px){#gacha-results{grid-template-columns:repeat(5,minmax(0,1fr))}}@media(orientation:landscape) and (max-height:500px){.a4-pair img{height:64px}.a4-scene{padding:8px}}@media(prefers-reduced-motion:reduce){.a4-ring,.a4-particles i,.a4-reveal{animation:none!important}}
+</style>
+<style id="a5-responsive">
+/* A5: viewport layout, one vertical scroll owner per active view. */
+.console-shell,.console-screen,.console-screen main{min-width:0;min-height:0;box-sizing:border-box}
+.console-shell{height:100vh;height:100dvh;padding:max(4px,env(safe-area-inset-top,0px)) max(4px,env(safe-area-inset-right,0px)) max(4px,env(safe-area-inset-bottom,0px)) max(4px,env(safe-area-inset-left,0px))}
+.console-screen header>div,.console-screen header>div>div:last-child,#battle-toolbar,#battle-toolbar>div:last-child{flex-wrap:wrap;min-width:0}
+#ui-diamonds,#fullscreen-notice,#battle-title,#player-name,#enemy-name,#player-hp-text,#enemy-hp-text{white-space:normal;overflow-wrap:anywhere;min-width:0}
+.console-screen main>section{min-width:0;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scroll-padding-bottom:12px}
+.console-screen main>section:not(.hidden)>div{min-width:0}
+#view-team>.glass,#view-gacha>#gacha-results-wrap,#chapter-list,#arena-list{flex:0 0 auto;overflow:visible}
+#monster-dex,#gacha-results{flex:0 0 auto;overflow:visible;align-content:start}
+#view-home:not(.hidden){align-content:start;grid-auto-rows:max-content}
+#view-home .home-panel,#view-team .dex-card,#view-gacha .a4-card{overflow-wrap:anywhere;min-width:0}
+.home-nav{grid-template-columns:repeat(5,minmax(44px,1fr));gap:3px;padding:4px}
+.home-nav button{padding:2px;min-height:44px;min-width:44px;white-space:normal}
+button,select,input:not([type=file]),label:has(input[type=file]),summary{min-height:44px;touch-action:manipulation;box-sizing:border-box}
+label:has(input[type=file]){display:inline-flex;align-items:center;min-width:44px}
+button{overflow-wrap:anywhere;white-space:normal}
+#battle-stage{min-width:0;flex:0 0 auto}
+#battle-field{height:auto;min-height:250px;flex-shrink:0}
+#battle-field .glass-card{min-width:0;overflow-wrap:anywhere}
+#battle-field .glass-card>div{flex-wrap:wrap}
+#battle-skills{grid-template-columns:repeat(3,minmax(44px,1fr));min-width:0}
+#battle-log{height:auto;max-height:88px;overflow-y:auto;overflow-wrap:anywhere}
+#story-modal,#type-modal,#switch-modal,#toast-modal,#help-modal,#bg-modal,#gacha-overlay{padding:max(8px,env(safe-area-inset-top,0px)) max(8px,env(safe-area-inset-right,0px)) max(8px,env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px));overflow-y:auto;overscroll-behavior:contain}
+#story-modal>div,#type-modal>div,#switch-modal>div,#toast-modal>div,#help-modal>div,#bg-modal>div,#gacha-overlay>.a4-scene{max-width:100%;max-height:100%;min-height:0;overflow:auto;overflow-wrap:anywhere}
+#toast-actions{flex-wrap:wrap}.a4-pair>div{min-width:0}.a5-result{animation:none!important}
+@media(max-width:480px){.console-shell>div:first-child,.console-shell>div:last-child{display:none}#view-team #team-slots{grid-template-columns:minmax(0,1fr)}#view-team #monster-dex,#gacha-results{grid-template-columns:repeat(2,minmax(0,1fr))}#battle-stage{padding:6px}#battle-skills .a2-skill{font-size:11px;padding:5px}#battle-field .glass-card{width:54%}#player-sprite,#enemy-sprite{width:76px;height:76px}}
+@media(max-width:480px) and (max-height:700px){.console-screen header{padding:4px}#view-home .home-panel{padding:8px}#home-lead .lead-art{height:112px}#battle-field{min-height:230px}}
+@media(orientation:landscape) and (max-height:500px){.console-shell>div:first-child,.console-shell>div:last-child{display:none}#view-home:not(.hidden){grid-template-columns:repeat(2,minmax(0,1fr))}#battle-stage{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#battle-field{min-height:220px}#battle-skills .a2-skill{min-height:88px}#view-team #team-slots{grid-template-columns:repeat(3,minmax(0,1fr))}#view-team #monster-dex{grid-template-columns:repeat(4,minmax(0,1fr))}#gacha-results{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(min-width:1000px) and (min-height:501px){.console-shell{max-width:1152px}#view-home:not(.hidden){grid-template-columns:repeat(2,minmax(0,1fr))}#battle-field{min-height:300px}#view-team #monster-dex{grid-template-columns:repeat(4,minmax(0,1fr))}#gacha-results{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.stardust-immersive .console-shell{max-width:none;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+@media(prefers-reduced-motion:reduce){.a4-ring,.a4-particles i,.a4-reveal,.a5-result{animation:none!important;transition:none!important}}
+</style>
+<style id="a6-ui">
+/* A6: scoped final cascade; preserve battle and rarity colors. */
+.console-screen .nav-btn[aria-current="page"]{color:#ffe0a1;background:#59492e;border-color:#c6a66c}
+.console-screen .nav-btn:not([aria-current]){color:#c4d2e8}
+#view-story .glass,#view-arena .glass,#view-gacha .glass,#view-team .glass{border-color:#927b52;background-color:#182b46}
+button,select,input:not([type=file]),summary,label:has(input[type=file]){min-width:44px;min-height:44px;max-width:100%;box-sizing:border-box}
+.console-screen .truncate{white-space:normal;overflow-wrap:anywhere;text-overflow:clip}
+#ui-diamonds,.a3-stats,.a4-content,.a4-card,.a3-route,#toast-msg{overflow-wrap:anywhere;min-width:0;max-width:100%}
+.a3-stats,.a4-pair,#toast-actions{flex-wrap:wrap}
+#gacha-overlay:not(.hidden){overscroll-behavior:contain;z-index:100}
+#gacha-overlay .a5-result{max-height:100%;overflow:auto}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid #f9d58b;outline-offset:2px}
+</style>
+<style id="b1-growth">
+#b1-center{background:linear-gradient(145deg,#243c60,#101a30);border:1px solid #b99a61;border-radius:12px;padding:12px;color:#e5edf9;min-width:0;overflow-wrap:anywhere;flex:0 0 auto}
+#b1-center h2,#b1-center h3,#b1-center strong{color:#f4d99d;font-weight:700;margin:6px 0}
+#b1-center button,#b1-center select,#b1-entry{min-height:44px;min-width:44px;max-width:100%;white-space:normal;background:#263e60;color:#ffe0a1;border:1px solid #927b52;border-radius:8px;padding:8px}
+#b1-center select{width:100%}#b1-center progress{width:100%;accent-color:#d9b879}
+.b1-hero{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;align-items:center}.b1-art{height:150px;display:flex;justify-content:center}.b1-art img,.b1-art svg{max-height:100%;max-width:100%;object-fit:contain}
+.b1-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}.b1-grid article,.b1-route{border:1px solid #526781;border-radius:8px;padding:8px;margin:4px 0;min-width:0}
+@media(min-width:700px){.b1-hero,.b1-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(orientation:landscape) and (max-height:500px){.b1-art{height:100px}}
+</style>
+<style id="b2-personality">
+.b2-trait{min-width:0;overflow-wrap:anywhere;color:#f4d99d;background:#192b44;border:1px solid #927b52;border-radius:8px;padding:8px;margin:4px 0;font-size:.875rem;line-height:1.5}.b2-trait p{color:#e2e8f0;margin:4px 0}.b2-trait small{color:#c4d2e8;display:block}.b2-trait span{color:#ffe0a1}#b1-center select{min-height:44px;max-width:100%}@media(max-width:380px){.b2-trait{padding:6px;font-size:.8rem}}
+</style>
+</head>
 <body>
 <div id="save-safety-warning" role="alert" hidden style="position:fixed;top:0;left:0;right:0;z-index:99999;background:#7f1d1d;color:white;padding:8px;text-align:center"></div>
   <div class="stars-bg"></div>
@@ -2287,12 +2425,13 @@ button:disabled {cursor:not-allowed;}
       <main class="relative z-10 flex-1 min-h-0 flex flex-col">
 
         <section id="view-home" class="flex-1 min-h-0 flex flex-col">
-<div class="home-panel home-hero"><h2>星塵紀元 · 星輝旅程</h2><p>集結夥伴，探索翠羽地區。</p></div>
-<div class="home-panel"><h2>任務及成就</h2><div id="mission-list"></div></div><div class="home-panel"><h2>冒險者進度</h2><div class="home-grid"><div>精靈<br><strong id="home-progress">—</strong></div><div>章節<br><strong id="home-cleared">—</strong></div><div>隊伍<br><strong>最多 3 隻</strong></div></div></div>
-<div class="home-panel"><h2>出戰隊伍</h2><div id="home-team" class="home-team"></div><button class="home-action" onclick="switchTab('team')">編輯隊伍</button></div>
-<div class="home-panel"><h2>主線冒險</h2><p id="home-next">—</p><button class="home-action" onclick="switchTab('story')">前往冒險</button></div>
-<div class="home-panel"><h2>快捷功能</h2><div class="home-actions"><button class="home-action" onclick="switchTab('arena')">競技場</button><button class="home-action" onclick="switchTab('gacha')">精靈召喚</button><button class="home-action" onclick="switchTab('team')">精靈圖鑑</button><button class="home-action" onclick="dailyCheckIn();">每日簽到</button></div></div>
-<div class="home-panel"><h2>旅程工具</h2><div class="home-actions"><button class="home-action" onclick="openHelp()">玩法說明</button><button class="home-action" onclick="switchTab('story')">存檔與背景</button></div></div>
+<div class="home-panel home-hero"><p class="hero-kicker">STARDUST ERA · 星輝旅程</p><h2>我的星輝夥伴</h2><button id="b1-entry" onclick="b1Open()">精靈養成中心</button><div id="home-lead"></div><button class="home-action" onclick="switchTab('team')">編輯隊伍</button></div>
+<div class="home-panel home-adventure"><h2>主線冒險</h2><p id="home-next">—</p><p>章節進度 <strong id="home-cleared">—</strong></p><button class="home-action" onclick="switchTab('story')">繼續星塵之旅 ›</button></div>
+<div class="home-panel"><h2>星輝旅程</h2><div class="home-actions"><button class="home-action" onclick="switchTab('team')"><span>✦</span><span>精靈養成</span></button><button class="home-action" onclick="switchTab('gacha')"><span>✧</span><span>星光召喚</span></button><button class="home-action" onclick="switchTab('arena')"><span>⚔</span><span>競技挑戰</span></button><button class="home-action" onclick="document.getElementById('home-missions').open=true;document.getElementById('home-missions').scrollIntoView({block:'nearest'})"><span>☷</span><span>每日任務</span></button></div></div>
+<div class="home-panel"><h2>圖鑑收藏</h2><div class="home-meta"><span>歷史收集種類</span><strong id="home-progress">—</strong></div><progress id="home-collection-meter" aria-label="圖鑑收藏進度" max="75" value="0"></progress><button class="home-action" onclick="switchTab('team')">查看圖鑑</button></div>
+<div class="home-panel"><h2>出戰隊伍</h2><div id="home-team" class="home-team"></div></div>
+<details class="home-panel home-missions" id="home-missions"><summary>任務及成就</summary><div id="mission-list"></div></details>
+<div class="home-panel"><h2>旅程工具</h2><div class="home-actions"><button class="home-action" onclick="dailyCheckIn()">每日簽到</button><button class="home-action" onclick="openHelp()">玩法說明</button><button class="home-action" onclick="switchTab('story')">存檔與背景</button></div></div>
 </section>
 <section id="view-story" class="hidden flex-1 min-h-0 flex-col p-3 gap-3">
           <div class="glass rounded-xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 border border-indigo-400/30 shrink-0">
@@ -2333,6 +2472,7 @@ button:disabled {cursor:not-allowed;}
         </section>
 
         <section id="view-team" class="hidden flex-1 min-h-0 flex-col p-3 gap-3">
+<div id="b1-center"></div>
           <div class="glass rounded-xl p-3 border border-indigo-400/25 shrink-0">
             <div class="flex items-center justify-between mb-2">
               <h2 class="text-xs sm:text-sm font-black text-white">出戰隊伍（最多 3 隻）</h2>
@@ -2342,7 +2482,7 @@ button:disabled {cursor:not-allowed;}
           </div>
           <div class="glass rounded-xl p-3 flex-1 min-h-0 flex flex-col">
             <h3 class="text-xs font-black text-white mb-2 shrink-0">精靈圖鑑（<span id="owned-count">0</span> / <span id="total-count">0</span>）</h3>
-            <div class="dex-controls"><input id="dex-query" aria-label="搜尋精靈" placeholder="搜尋精靈" oninput="dexFilter()"><select id="dex-owned" aria-label="收集狀態" onchange="dexFilter()"><option value="">全部</option><option value="owned">已收集</option><option value="missing">未解鎖</option></select><select id="dex-type" aria-label="屬性" onchange="dexFilter()"><option value="">全部屬性</option></select><select id="dex-rarity" aria-label="稀有度" onchange="dexFilter()"><option value="">全部稀有度</option><option>R</option><option>SR</option><option>SSR</option></select></div><div><button id="dex-prev" onclick="dexMove(-1)">上一頁</button> <span id="dex-page"></span> <button id="dex-next" onclick="dexMove(1)">下一頁</button></div><div id="dex-detail" hidden></div><div id="monster-dex" class="scroll-area flex-1 min-h-0 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2 pr-1"></div>
+            <div class="dex-controls"><input id="dex-query" aria-label="搜尋精靈" placeholder="搜尋精靈" oninput="dexFilter()"><select id="dex-owned" aria-label="收集狀態" onchange="dexFilter()"><option value="">全部</option><option value="owned">目前持有</option><option value="collected">歷史收藏</option><option value="missing">未解鎖</option></select><select id="dex-type" aria-label="屬性" onchange="dexFilter()"><option value="">全部屬性</option></select><select id="dex-rarity" aria-label="稀有度" onchange="dexFilter()"><option value="">全部稀有度</option><option>R</option><option>SR</option><option>SSR</option></select><select id="dex-sort" aria-label="排序" onchange="dexFilter()"><option value="">原始順序</option><option value="name">名稱</option><option value="rarity">稀有度</option><option value="level">等級</option></select></div><div><button id="dex-prev" onclick="dexMove(-1)">上一頁</button> <span id="dex-page"></span> <button id="dex-next" onclick="dexMove(1)">下一頁</button></div><div id="dex-detail" hidden></div><div id="monster-dex" class="scroll-area flex-1 min-h-0 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2 pr-1"></div>
           </div>
         </section>
 
@@ -2958,7 +3098,7 @@ function renderMissions(){const el=document.getElementById('mission-list');if(!e
     function confirmReset(){return lockedAction(()=>confirmResetInside());}
     function confirmResetInside(){if(!held)return false; if(saveBlocked||journalBlocked||transactionBusy||!writeSave(DEFAULT_SAVE)){transactionFailed();return false;} state = JSON.parse(JSON.stringify(DEFAULT_SAVE)); renderAll(); closeModal('toast-modal'); showToast('🔄','已重置','進度已恢復為初始狀態。'); }
 
-    function switchTab(tab) { if(tab!=="battle"&&battle&&!battle.ended)invalidateBattle(); SFX.click(); ['home','story','gacha','team','arena','battle'].forEach(id => { const el = document.getElementById(`view-${id}`); el.classList.toggle('hidden', id !== tab); el.classList.toggle('flex', id === tab); el.classList.toggle('flex-col', id === tab); }); document.querySelectorAll('.nav-btn').forEach(btn => { const active = btn.dataset.tab === tab; if(active)btn.setAttribute('aria-current','page');else btn.removeAttribute('aria-current'); btn.classList.toggle('text-indigo-300', active); btn.classList.toggle('bg-indigo-500/20', active); btn.classList.toggle('text-slate-400', !active); }); if (tab === 'home') renderHome(); if (tab === 'team') renderTeamView(); if (tab === 'story') renderChapters(); if (tab === 'arena') renderArena(); }
+    function switchTab(tab) { if(!["home","story","gacha","team","arena","battle"].includes(tab))return false; a4Finish(true,true); if(tab!=="battle"&&battle&&!battle.ended)invalidateBattle(); SFX.click(); ['home','story','gacha','team','arena','battle'].forEach(id => { const el = document.getElementById(`view-${id}`); el.classList.toggle('hidden', id !== tab); el.classList.toggle('flex', id === tab); el.classList.toggle('flex-col', id === tab); }); document.querySelectorAll('.nav-btn').forEach(btn => { const active = btn.dataset.tab === tab; if(active)btn.setAttribute('aria-current','page');else btn.removeAttribute('aria-current'); btn.classList.toggle('text-indigo-300', active); btn.classList.toggle('bg-indigo-500/20', active); btn.classList.toggle('text-slate-400', !active); }); if (tab === 'home') renderHome(); if (tab === 'team') renderTeamView(); if (tab === 'story') renderChapters(); if (tab === 'arena') renderArena(); }
     function showToast(icon, title, msg) { document.getElementById('toast-icon').textContent = icon; document.getElementById('toast-title').textContent = title; document.getElementById('toast-msg').textContent = msg; document.getElementById('toast-actions').innerHTML = `<button onclick="closeModal('toast-modal')" class="btn-primary px-6 py-2 rounded-xl text-sm font-bold">確定</button>`; document.getElementById('toast-modal').classList.remove('hidden'); }
     function closeModal(id) { if(id==='switch-modal'){cancelSwitch();return;} document.getElementById(id).classList.add('hidden'); }
     function openTypeChart() { SFX.click(); document.getElementById('type-modal').classList.remove('hidden'); }
@@ -3004,15 +3144,42 @@ function renderMissions(){const el=document.getElementById('mission-list');if(!e
     function renderTypeTags(types) { return types.map(t => { const tm = TYPE_META[t] || TYPE_META.normal; return `<span class="text-[9px] px-1 py-0.5 rounded border ${tm.color}">${tm.emoji} ${tm.label}</span>`; }).join(''); }
 
     function renderTeamView() {
+      b1Render();
       document.getElementById('owned-count').textContent = Object.keys(state.owned).length;
       document.getElementById('total-count').textContent = MONSTERS.length;
       document.getElementById('team-count-badge').textContent = `已編隊 ${state.team.length} / 3`;
-      document.getElementById('team-slots').innerHTML = [0,1,2].map(i => { const id = state.team[i]; if (!id) return `<div class="rounded-lg border-2 border-dashed border-slate-700 p-2 flex items-center justify-center text-[10px] text-slate-500 min-h-[72px]">空位</div>`; const m = getMonsterStats(id); return `<div class="rounded-lg p-2 rarity-${m.rarity} flex items-center gap-2"><div class="w-12 h-12 shrink-0">${renderMonsterSVG(id)}</div><div class="min-w-0 flex-1"><div class="flex items-center gap-1 flex-wrap"><span class="text-[9px] font-black px-1 py-0.5 rounded bg-black/40 text-amber-300">${m.rarity}</span>${renderTypeTags(m.types)}<span class="star-badge text-[9px] font-black">${renderStars(m.star)}</span></div><div class="text-[11px] font-black text-white truncate">${m.name}</div><div class="text-[9px] text-slate-300">Lv.${m.lv} HP${m.maxHp} 攻${m.atk}</div>${renderExpBar(id, true)}<button onclick="moveTeamMember('${id}',-1)" ${i===0?'disabled':''}>↑</button><button onclick="moveTeamMember('${id}',1)" ${i===state.team.length-1?'disabled':''}>↓</button><button onclick="event.stopPropagation(); toggleTeamMember('${id}')" class="mt-1 text-[9px] px-1.5 py-0.5 rounded bg-rose-900/70 hover:bg-rose-800 text-rose-200">移除</button></div></div>`; }).join('');
+      document.getElementById('team-slots').innerHTML = [0,1,2].map(i => { const id = state.team[i]; if (!id) return `<div class="rounded-lg border-2 border-dashed border-slate-700 p-2 flex items-center justify-center text-[10px] text-slate-500 min-h-[72px]">空位</div>`; const m = getMonsterStats(id); return `<div class="rounded-lg p-2 rarity-${m.rarity} flex items-center gap-2"><div class="w-12 h-12 shrink-0">${renderMonsterSVG(id)}</div><div class="min-w-0 flex-1"><div class="flex items-center gap-1 flex-wrap"><span class="text-[9px] font-black px-1 py-0.5 rounded bg-black/40 text-amber-300">${m.rarity}</span>${renderTypeTags(m.types)}<span class="star-badge text-[9px] font-black">${renderStars(m.star)}</span></div><div class="text-[11px] font-black text-white truncate">${m.name}</div><div class="text-[9px] text-slate-300">Lv.${m.lv} HP${m.maxHp} 攻${m.atk} 速${m.spd}</div>${renderExpBar(id, true)}<button onclick="moveTeamMember('${id}',-1)" ${i===0?'disabled':''}>↑</button><button onclick="moveTeamMember('${id}',1)" ${i===state.team.length-1?'disabled':''}>↓</button><button onclick="event.stopPropagation(); toggleTeamMember('${id}')" class="mt-1 text-[9px] px-1.5 py-0.5 rounded bg-rose-900/70 hover:bg-rose-800 text-rose-200">移除</button></div></div>`; }).join('');
       renderDex();document.getElementById("dex-detail").hidden=true;
     }
+const B2_TRAITS=Object.freeze([
+ {name:'勇敢',icon:'⚔',role:'攻擊型',tip:'優先觀察攻擊技能與屬性優勢。'},
+ {name:'堅毅',icon:'◆',role:'防禦型',tip:'留意生命值、減傷與恢復技能。'},
+ {name:'敏捷',icon:'ϟ',role:'速度型',tip:'留意速度及先手技能。'},
+ {name:'溫和',icon:'♥',role:'支援型',tip:'觀察恢復與輔助技能，搭配隊友。'},
+ {name:'冷靜',icon:'✦',role:'技巧型',tip:'規劃能量、冷卻及異常狀態。'},
+ {name:'開朗',icon:'☀',role:'均衡型',tip:'兼顧生命、攻擊及速度。'}
+].map(Object.freeze));
+const B2_FAMILIES=(()=>{const parents=new Map(MONSTERS.map(m=>[m.id,m.id]));const root=id=>{while(parents.get(id)!==id)id=parents.get(id);return id};for(const [id,e] of Object.entries(EVO_CHAINS))for(const n of [e.next].flat()){if(!parents.has(id)||!parents.has(n))throw Error('Invalid evolution');const a=root(id),b=root(n);if(a!==b)parents.set(a<b?b:a,a<b?a:b)}return new Map(MONSTERS.map(m=>[m.id,root(m.id)]));})();
+function b2Trait(id){const family=B2_FAMILIES.get(id);if(!family)return null;let h=2166136261;for(const c of 'stardust-personality-v1:'+family)h=Math.imul(h^c.charCodeAt(0),16777619)>>>0;return {family,...B2_TRAITS[h%6]};}
+function b2Markup(id,detail=false){const t=b2Trait(id);if(!t)return '';return `<div class="b2-trait"><span aria-hidden="true">${t.icon}</span> <strong>${t.name} · ${t.role}</strong>${detail?`<p>${t.tip}</p><small>固定家族性格 · 僅供養成參考，不影響戰鬥能力</small>`:''}</div>`;}
+
+let b1Selected=null;
+function b1Model(id){
+ const m=MONSTER_INDEX.get(id);if(!m)return null;
+ const owned=state.owned[id],s=getMonsterStats(id),e=EVO_CHAINS[id];
+ return {id,owned:!!owned,s,exp:owned?.exp||0,need:s.lv<100?expForLevel(s.lv):0,next:s.lv<100?getMonsterStats(id,s.lv+1,s.star):null,max:getMonsterStats(id,100,s.star),stars:[1,2,3,4,5].map(n=>getMonsterStats(id,s.lv,n)),routes:e?[e.next].flat().map(n=>({id:n,lv:e.lv,ready:!!owned&&s.lv>=e.lv,merge:!!state.owned[n],preview:owned?evolutionPreview(id,n):{before:getMonsterStats(id,1,1),after:getMonsterStats(n,1,1)}})):[]};
+}
+function b1Stats(s){return `HP ${s.maxHp} · ATK ${s.atk} · SPD ${s.spd}`;}
+function b1Render(id){
+ const lead=state.team.find(n=>state.owned[n]&&MONSTER_INDEX.has(n));
+ const p=b1Model(id||b1Selected||lead||MONSTERS[0].id);if(!p)return false;b1Selected=p.id;
+ const s=p.s;document.getElementById('b1-center').innerHTML=`<h2>星輝精靈養成中心</h2><p>主力：${lead?MONSTER_INDEX.get(lead).name:'未編隊'}</p><label>選擇精靈 <select aria-label="選擇精靈" onchange="b1Render(this.value)">${MONSTERS.map(m=>`<option value="${m.id}" ${m.id===p.id?'selected':''}>${m.name} · ${state.owned[m.id]?'持有':'未持有'}</option>`).join('')}</select></label><div class="b1-hero"><div class="b1-art">${renderMonsterSVG(p.id)}</div><div><h3>${s.name} · ${s.rarity}</h3>${renderTypeTags(s.types)}<p>${p.owned?'目前能力':'未持有 · Lv.1 基礎能力'} · Lv.${s.lv} ★${s.star}</p><p>${b1Stats(s)}</p>${b2Markup(p.id,true)}<p>${p.need?`EXP ${p.exp} / ${p.need}`:'Lv.100 已達上限'}</p><progress aria-label="經驗值" max="${p.need||1}" value="${p.need?Math.min(p.exp,p.need):1}"></progress></div></div><div class="b1-grid"><article><h3>下一級</h3>${p.next?`Lv.${p.next.lv} · ${b1Stats(p.next)}`:'已達上限'}</article><article><h3>Lv.100 預覽（同星級）</h3>${b1Stats(p.max)}</article><article><h3>星級比較（同等級）</h3>${p.stars.map(t=>`<p>★${t.star} · ${b1Stats(t)} · 減傷 ${t.dmgReduce*100}% · 增傷 ${t.dmgBoost*100}%</p>`).join('')}</article><article><h3>技能資訊</h3>${s.skills.map(k=>`<p>${k.name} · ${TYPE_META[k.category]?.label||k.category} · 威力 ${k.power} · 能量 ${k.energy} · CD ${k.cd} · 命中 ${k.accuracy}%</p>`).join('')}</article></div><h3>下一階段進化</h3>${p.routes.map(t=>`<article class="b1-route"><strong>${MONSTER_INDEX.get(t.id).name} · 需要 Lv.${t.lv}</strong><p>${!p.owned?'基礎比較，非實際進化':t.ready?'符合等級條件':'等級不足'}${p.owned&&t.merge?' · 合併既有精靈':''}</p><p>Lv.${t.preview.before.lv} ★${t.preview.before.star} → Lv.${t.preview.after.lv} ★${t.preview.after.star}</p><p>${b1Stats(t.preview.before)} → ${b1Stats(t.preview.after)}</p><button onclick="b1Render('${t.id}')">查看進化型態</button></article>`).join('')||'<p>無後續進化</p>'}<button onclick="switchTab('team')">前往隊伍編成</button>`;return true;
+}
+function b1Open(){switchTab('team');b1Selected=null;b1Render();document.getElementById('b1-center').scrollIntoView?.({block:'start'});}
+
 let dexPage=0;
 function dexResults(q='',ownership='',type='',rarity=''){
- q=q.trim().toLowerCase();return MONSTERS.filter(m=>(!q||m.name.toLowerCase().includes(q)||m.id.includes(q))&&(!ownership||(ownership==='owned')===!!state.owned[m.id])&&(!type||m.types.includes(type))&&(!rarity||m.rarity===rarity));
+ q=q.trim().toLowerCase();return MONSTERS.filter(m=>(!q||m.name.toLowerCase().includes(q)||m.id.includes(q))&&(!ownership||(ownership==='owned'?!!state.owned[m.id]:ownership==='collected'?a3Collected(m.id):!a3Collected(m.id)))&&(!type||m.types.includes(type))&&(!rarity||m.rarity===rarity));
 }
 function dexFilter(){dexPage=0;renderDex();}
 function dexMove(d){dexPage+=d;renderDex();}
@@ -3020,9 +3187,13 @@ function renderDex(){
  const el=id=>document.getElementById(id);const type=el('dex-type');if(!type.options||type.options.length<=1)type.innerHTML='<option value="">全部屬性</option>'+Object.entries(TYPE_META).map(([k,v])=>`<option value="${k}">${v.label}</option>`).join('');
  const rows=dexResults(el('dex-query').value||'',el('dex-owned').value||'',type.value||'',el('dex-rarity').value||'');const pages=Math.max(1,Math.ceil(rows.length/12));dexPage=Math.max(0,Math.min(dexPage,pages-1));
  el('dex-page').textContent=`${dexPage+1} / ${pages} · ${rows.length}`;el('dex-prev').disabled=dexPage===0;el('dex-next').disabled=dexPage===pages-1;
- updateMarkup('monster-dex',rows.slice(dexPage*12,dexPage*12+12).map(m=>{const owned=!!state.owned[m.id],s=getMonsterStats(m.id),inTeam=state.team.includes(m.id);return `<article class="dex-card rarity-${m.rarity}"><div class="dex-sprite">${renderMonsterSVG(m.id)}</div><strong>${m.name}</strong><small>${m.rarity} · ${owned?'已收集':'未解鎖'}</small>${renderTypeTags(m.types)}<small>${owned?'Lv.'+s.lv+' '+renderStars(s.star):'基礎能力'}</small><button onclick="dexDetail('${m.id}')">詳細</button>${owned?`<button onclick="toggleTeamMember('${m.id}')">${inTeam?'移除':'編隊'}</button>${EVO_CHAINS[m.id]&&s.lv>=EVO_CHAINS[m.id].lv?`<button onclick="evolveMonster('${m.id}')">進化</button>`:''}`:''}</article>`}).join('')||'<p>沒有符合條件的精靈</p>');
+ updateMarkup('monster-dex',a3Sort(rows,el('dex-sort').value).slice(dexPage*12,dexPage*12+12).map(a3Card).join('')||'<p>沒有符合條件的精靈</p>');
 }
-function dexDetail(id){const m=MONSTER_INDEX.get(id);if(!m)return;const s=getMonsterStats(id),e=EVO_CHAINS[id];const routes=e?[e.next].flat().map(n=>`${MONSTER_INDEX.get(n).name} Lv.${e.lv}${state.owned[id]?' · '+evolutionPreviewText(id,n):''}`).join('<br>'):'無後續進化';document.getElementById('dex-detail').innerHTML=`<button onclick="document.getElementById('dex-detail').hidden=true">關閉詳細</button><strong>${m.name} · ${state.owned[id]?'已收集':'基礎能力'}</strong><p>HP ${s.maxHp} / ATK ${s.atk} / SPD ${s.spd}</p>${m.skills.map(k=>`<p>${k.name} · ${TYPE_META[k.category]?.label||k.category} · 威力 ${k.power} · 冷卻 ${k.cd} · 能量 ${k.energy>0?'+':''}${k.energy} · 命中 ${k.accuracy}%</p>`).join('')}<p>${routes}</p>`;document.getElementById('dex-detail').hidden=false;}
+function a3Collected(id){return !!state.owned[id]||(state.missions?.collectedIds||[]).includes(id);}
+function a3Stats(s){return `<div class="a3-stats"><span>HP ${s.maxHp}</span><span>ATK ${s.atk}</span><span>SPD ${s.spd}</span></div>`;}
+function a3Sort(rows,mode){const rank={R:0,SR:1,SSR:2};return rows.slice().sort((a,b)=>mode==='name'?a.name.localeCompare(b.name,'zh-Hant'):mode==='rarity'?rank[b.rarity]-rank[a.rarity]:mode==='level'?getMonsterStats(b.id).lv-getMonsterStats(a.id).lv:0);}
+function a3Card(m){const owned=!!state.owned[m.id],s=getMonsterStats(m.id),inTeam=state.team.includes(m.id),e=EVO_CHAINS[m.id];return `<article class="dex-card rarity-${m.rarity}"><div class="dex-sprite">${renderMonsterSVG(m.id)}</div><strong>${m.name}</strong><small>${m.rarity} · ${owned?'持有':a3Collected(m.id)?'曾收藏':'未解鎖'}</small>${renderTypeTags(m.types)}<small>${owned?'Lv.'+s.lv+' '+renderStars(s.star):'基礎能力'}</small>${a3Stats(s)}${b2Markup(m.id)}<button onclick="dexDetail('${m.id}')">詳細</button>${owned?`<button onclick="toggleTeamMember('${m.id}')" ${inTeam?state.team.length===1?'disabled':'':state.team.length>=3?'disabled':''}>${inTeam?'移除':'編隊'}</button>${e&&s.lv>=e.lv?`<button onclick="evolveMonster('${m.id}')">進化</button>`:''}`:''}</article>`;}
+function dexDetail(id){const m=MONSTER_INDEX.get(id);if(!m)return;const s=getMonsterStats(id),e=EVO_CHAINS[id],owned=!!state.owned[id];const routes=e?[e.next].flat().map(n=>{const p=owned?evolutionPreview(id,n):{before:getMonsterStats(id,1,1),after:getMonsterStats(n,1,1)};return `<div class="a3-route" data-target="${n}"><div class="dex-sprite">${renderMonsterSVG(n)}</div><strong>${MONSTER_INDEX.get(n).name} · Lv.${e.lv}</strong><small>${owned?'目前能力預覽':'基礎能力比較（非實際進化結果）'}</small><p>HP ${p.before.maxHp} → ${p.after.maxHp} · ATK ${p.before.atk} → ${p.after.atk} · SPD ${p.before.spd} → ${p.after.spd}</p><small>Lv.${p.before.lv} → ${p.after.lv} · ★${p.before.star} → ${p.after.star}</small></div>`}).join(''):'無後續進化';const el=document.getElementById('dex-detail');el.innerHTML=`<button onclick="document.getElementById('dex-detail').hidden=true">關閉詳細</button><div class="dex-sprite">${renderMonsterSVG(id)}</div><strong>${m.name} · ${owned?'持有':'基礎能力'}</strong>${a3Stats(s)}${b2Markup(id,true)}${m.skills.map(k=>`<p class="a3-skill">${k.name} · ${TYPE_META[k.category]?.label||k.category} · 威力 ${k.power} · 冷卻 ${k.cd} · 能量 ${k.energy>0?'+':''}${k.energy} · 命中 ${k.accuracy}%</p>`).join('')}<h3>進化路線</h3>${routes}`;el.hidden=false;}
 function moveTeamMember(id,d){return lockedAction(()=>{const i=state.team.indexOf(id),j=i+d;if(!held||![-1,1].includes(d)||i<0||j<0||j>=state.team.length)return false;if(!transact(()=>{[state.team[i],state.team[j]]=[state.team[j],state.team[i]]})){transactionFailed();return false;}renderTeamView();return true;});}
 
         function toggleTeamMember(id){return lockedAction(()=>toggleTeamMemberInside(id));}
@@ -3032,12 +3203,21 @@ function moveTeamMember(id,d){return lockedAction(()=>{const i=state.team.indexO
     function evolutionPreviewText(id,nextId){const {before:a,after:b}=evolutionPreview(id,nextId);return `Lv.${a.lv} → ${b.lv} ★${a.star} → ${b.star} | HP ${a.maxHp} → ${b.maxHp} | ATK ${a.atk} → ${b.atk} | SPD ${a.spd} → ${b.spd}`;}
     function evolveMonster(id) { const evo = EVO_CHAINS[id]; if (!evo) return; const owned = state.owned[id]; if (!owned || owned.lv < evo.lv) { showToast('⚠️','等級不足',`需要 Lv.${evo.lv} 才能進化。`); return; } const nextIds = Array.isArray(evo.next) ? evo.next : [evo.next]; { const listHtml = nextIds.map(nid => { const nm = MONSTERS.find(m => m.id === nid); return `<button onclick="confirmEvolve('${id}','${nid}')" class="w-full p-3 rounded-lg hw-btn flex items-center justify-between"><span class="font-bold text-sm">${TYPE_META[nm.types[0]].emoji} ${nm.name}</span><span class="text-[10px] text-slate-300">${nm.types.map(t=>TYPE_META[t].label).join('/')}<br>${evolutionPreviewText(id,nid)}</span></button>`; }).join(''); document.getElementById('toast-icon').textContent = '🧬'; document.getElementById('toast-title').textContent = '選擇進化型態'; document.getElementById('toast-msg').textContent = '確認進化前後能力，再選擇進化型態：'; document.getElementById('toast-actions').innerHTML = listHtml + `<button onclick="closeModal('toast-modal')" class="w-full py-2 rounded-xl bg-slate-700 text-sm font-bold text-slate-200 mt-2">取消</button>`; document.getElementById('toast-modal').classList.remove('hidden'); return; } confirmEvolve(id, nextIds[0]); }
     function confirmEvolve(id, nextId){return lockedAction(()=>confirmEvolveInside(id, nextId));}
-    function confirmEvolveInside(id, nextId){if(!held)return false; closeModal('toast-modal'); const owned = state.owned[id]; const nextMon = MONSTER_INDEX.get(nextId); const evo=EVO_CHAINS[id]; if (!nextMon || !owned || !evo || owned.lv<evo.lv || ![evo.next].flat().includes(nextId)) return; if(!transact(()=>{const owned=state.owned[id]; const wasInTeam = state.team.includes(id); const newLv = owned.lv, newStar = owned.star || 1, newExp = owned.exp || 0; if (state.owned[nextId]) { state.owned[nextId].lv = Math.max(state.owned[nextId].lv, newLv); state.owned[nextId].star = Math.min(5, (state.owned[nextId].star || 1) + newStar); state.owned[nextId].exp = Math.max(state.owned[nextId].exp || 0, newExp); } else { state.owned[nextId] = { lv: newLv, star: newStar, exp: newExp }; } delete state.owned[id]; if (wasInTeam) { const ti = state.team.indexOf(id); if (ti >= 0) state.team[ti] = nextId; } state.team=[...new Set(state.team)];missionEvent("evolve"); })){transactionFailed();return;} SFX.evolve(); VIB.super(); spawnConfetti(30); screenFlash('win'); renderTeamView(); showToast('✨','進化成功！',`${MONSTER_INDEX.get(id).name} 進化為 ${nextMon.name}！`); }
+    function confirmEvolveInside(id, nextId){if(!held||a6PresentationLocked())return false; closeModal('toast-modal'); const owned = state.owned[id]; const nextMon = MONSTER_INDEX.get(nextId); const evo=EVO_CHAINS[id]; if (!nextMon || !owned || !evo || owned.lv<evo.lv || ![evo.next].flat().includes(nextId)) return; const preview=evolutionPreview(id,nextId); if(!transact(()=>{const owned=state.owned[id]; const wasInTeam = state.team.includes(id); const newLv = owned.lv, newStar = owned.star || 1, newExp = owned.exp || 0; if (state.owned[nextId]) { state.owned[nextId].lv = Math.max(state.owned[nextId].lv, newLv); state.owned[nextId].star = Math.min(5, (state.owned[nextId].star || 1) + newStar); state.owned[nextId].exp = Math.max(state.owned[nextId].exp || 0, newExp); } else { state.owned[nextId] = { lv: newLv, star: newStar, exp: newExp }; } delete state.owned[id]; if (wasInTeam) { const ti = state.team.indexOf(id); if (ti >= 0) state.team[ti] = nextId; } state.team=[...new Set(state.team)];missionEvent("evolve"); })){transactionFailed();return;} renderTeamView(); a4Play('evolve',nextMon.rarity,a4Evolution(id,nextId,preview)); }
 
     function rollOne(guaranteeSR = false) { const r = Math.random(); let rarity = 'R'; if (guaranteeSR) rarity = r < 0.15 ? 'SSR' : 'SR'; else { if (r < 0.05) rarity = 'SSR'; else if (r < 0.30) rarity = 'SR'; } const pool = BASE_MONSTERS.filter(m => m.rarity === rarity); return pool[Math.floor(Math.random() * pool.length)]; }
     function doGacha(count){return lockedAction(()=>doGachaInside(count));}
-    function doGachaInside(count){if(!held)return false; if(gachaBusy||transactionBusy||![1,10].includes(count))return; const cost = count === 10 ? 900 : 100; if (state.diamonds < cost) { showToast('💎','星塵鑽石不足','可以前往主線冒險、競技場或每日簽到獲取更多鑽石！'); return; } const results=[]; gachaBusy=true; if(!transact(()=>{state.diamonds-=cost; let hasSR = false; for (let i = 0; i < count; i++) { const isLastGuarantee = (count === 10 && i === 9 && !hasSR); const m = rollOne(isLastGuarantee); if (m.rarity === 'SR' || m.rarity === 'SSR') hasSR = true; let isDup = false, starUp = false; if (state.owned[m.id]) { isDup = true; if (state.owned[m.id].star < 5) { state.owned[m.id].star += 1; starUp = true; } else { grantExp(m.id, 100); } } else { state.owned[m.id] = { lv:1, star:1, exp:0 }; } results.push({ ...m, isDup, starUp }); } missionEvent("draw",count); })){gachaBusy=false;transactionFailed();return;} document.getElementById('ui-diamonds').textContent=state.diamonds; document.getElementById('gacha-overlay').classList.remove('hidden'); SFX.gachaGold(); VIB.heavy(); setTimeout(()=>{gachaBusy=false; document.getElementById('gacha-overlay').classList.add('hidden'); renderGachaResults(results); if (results.some(r => r.rarity === 'SSR')) { spawnConfetti(25); VIB.super(); } }, 1050); }
-    function renderGachaResults(results) { document.getElementById('gacha-results-wrap').classList.remove('hidden'); document.getElementById('gacha-results').innerHTML = results.map((m,i) => `<div class="rounded-lg p-2 text-center rarity-${m.rarity} card-reveal" style="animation-delay:${i*0.08}s"><div class="flex justify-between items-center text-[8px] font-black mb-0.5"><span class="${m.rarity==='SSR'?'text-amber-300':m.rarity==='SR'?'text-purple-300':'text-sky-300'}">${m.rarity}</span><span class="px-1 rounded bg-black/40 text-emerald-300">${m.starUp?'升星+1':m.isDup?'EXP+100':'NEW'}</span></div><div class="w-12 h-12 mx-auto">${renderMonsterSVG(m.id)}</div><div class="text-[10px] font-black text-white truncate mt-0.5">${m.name}</div></div>`).join(''); }
+    function doGachaInside(count){if(!held)return false; if(a6PresentationLocked()||transactionBusy||![1,10].includes(count))return; const cost = count === 10 ? 900 : 100; if (state.diamonds < cost) { showToast('💎','星塵鑽石不足','可以前往主線冒險、競技場或每日簽到獲取更多鑽石！'); return; } const results=[]; gachaBusy=true; if(!transact(()=>{state.diamonds-=cost; let hasSR = false; for (let i = 0; i < count; i++) { const isLastGuarantee = (count === 10 && i === 9 && !hasSR); const m = rollOne(isLastGuarantee); if (m.rarity === 'SR' || m.rarity === 'SSR') hasSR = true; let isDup = false, starUp = false; if (state.owned[m.id]) { isDup = true; if (state.owned[m.id].star < 5) { state.owned[m.id].star += 1; starUp = true; } else { grantExp(m.id, 100); } } else { state.owned[m.id] = { lv:1, star:1, exp:0 }; } results.push({ ...m, isDup, starUp }); } missionEvent("draw",count); })){gachaBusy=false;transactionFailed();return;} document.getElementById('ui-diamonds').textContent=state.diamonds; const rarity=results.some(r=>r.rarity==='SSR')?'SSR':results.some(r=>r.rarity==='SR')?'SR':'R'; a4Play('gacha',rarity,`<h2>星辰祈願 · ${rarity}</h2><p>${count} 次召喚完成</p>`,results); }
+let a4Scene=null;
+let a6ResultOpen=false;
+function a6PresentationLocked(){return gachaBusy||a6ResultOpen;}
+
+function a5CloseResult(){a6ResultOpen=false;const el=document.getElementById('gacha-overlay');el.classList.add('hidden');el.innerHTML='';gachaBusy=false;}
+function a4Finish(skip=false,dismiss=false){const scene=a4Scene;if(!scene){if(dismiss&&gachaBusy===false)a5CloseResult();return;}a4Scene=null;clearTimeout(scene.timer);const el=document.getElementById('gacha-overlay');if(scene.results){a5CloseResult();renderGachaResults(scene.results,skip);}else if(scene.kind==='evolve'&&!dismiss){el.innerHTML=`<div class="a4-scene a5-result rarity-${scene.rarity}"><div class="a4-content">${scene.markup}</div><button onclick="a5CloseResult()">確認進化結果</button></div>`;el.classList.remove('hidden');gachaBusy=false;a6ResultOpen=true;}else a5CloseResult();}
+function a4Play(kind,rarity,markup,results=null){a4Finish(true,true);const el=document.getElementById('gacha-overlay');const scene={kind,rarity,markup,results,timer:null};a4Scene=scene;gachaBusy=true;if(document.hidden){a4Finish(true,true);return;}if(globalThis.window?.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches){a4Finish(true);return;}el.innerHTML=`<div class="a4-scene rarity-${rarity}"><div class="a4-ring" aria-hidden="true"></div><div class="a4-particles" aria-hidden="true">${Array.from({length:12},(_,i)=>`<i style="--i:${i}">✦</i>`).join('')}</div><div class="a4-content">${markup}</div><button onclick="a4Finish(true)">跳過動畫</button></div>`;el.classList.remove('hidden');scene.timer=setTimeout(()=>{if(a4Scene===scene)a4Finish();},1050);}
+function a4Evolution(id,nextId,p){const a=p.before,b=p.after;return `<h2>進化成功</h2><div class="a4-pair"><div>${renderMonsterSVG(id)}<strong>${a.name}</strong></div><span>→</span><div>${renderMonsterSVG(nextId)}<strong>${b.name}</strong></div></div><p>HP ${a.maxHp} → ${b.maxHp}</p><p>ATK ${a.atk} → ${b.atk} · SPD ${a.spd} → ${b.spd}</p><p>Lv.${a.lv} → ${b.lv} · ★${a.star} → ${b.star}</p>`;}
+function renderGachaResults(results,skip=false){document.getElementById('gacha-results-wrap').classList.remove('hidden');document.getElementById('gacha-results').innerHTML=results.map((m,i)=>`<article class="a4-card rarity-${m.rarity} ${skip?'':'a4-reveal'}" style="--delay:${i*60}ms"><strong>${m.rarity}</strong><div class="a4-sprite">${renderMonsterSVG(m.id)}</div><strong>${m.name}</strong><small>${m.isDup?(m.starUp?'重複 · 升星+1':'重複 · EXP+100'):'NEW · 新精靈'}</small></article>`).join('');}
+
 
     // ========== 戰鬥系統 ==========
     let battle = null, isAuto = false, battleSpeed = 1;
@@ -3055,9 +3235,9 @@ function moveTeamMember(id,d){return lockedAction(()=>{const i=state.team.indexO
     }
     function getActivePlayer() { return battle.playerTeam[battle.pIdx]; }
     function getActiveEnemy() { return battle.enemyTeam[battle.eIdx]; }
-    function setBusy(isBusy) { if (!battle) return; battle.busy = isBusy; document.getElementById('busy-indicator').classList.toggle('hidden', !isBusy); const skillsEl = document.getElementById('battle-skills'); if (isBusy) { skillsEl.querySelectorAll('button').forEach(b => b.classList.add('skill-btn-locked')); document.getElementById('btn-potion').disabled = true; document.getElementById('btn-potion').classList.add('skill-btn-locked'); } else { updateBattleUI(); } }
+    function setBusy(isBusy) { if (!battle) return; battle.busy = isBusy; document.getElementById('busy-indicator').classList.toggle('hidden', !isBusy); const skillsEl = document.getElementById('battle-skills'); if (isBusy) { skillsEl.querySelectorAll('button').forEach(b => {b.disabled=true;b.classList.add('skill-btn-locked');}); updateBattleUI(); document.getElementById('btn-potion').disabled = true; document.getElementById('btn-potion').classList.add('skill-btn-locked'); } else { updateBattleUI(); } }
     function updateHpBar(barId, ratio) { const bar = document.getElementById(barId); bar.style.width = `${Math.max(0, ratio * 100)}%`; bar.classList.toggle('low-hp', ratio > 0 && ratio < 0.3); }
-    function renderStatusTag(status) { if (!status) return ''; const map = { poison:{label:'中毒',cls:'status-poison'}, burn:{label:'燒傷',cls:'status-burn'}, paralysis:{label:'麻痺',cls:'status-paralysis'}, sleep:{label:'睡眠',cls:'status-sleep'} }; const s = map[status]; if (!s) return ''; return `<span class="status-tag ${s.cls}">${s.label}</span>`; }
+    function renderStatusTag(status) { if (!status) return ''; const map = { poison:{label:'中毒',cls:'status-poison'}, burn:{label:'燒傷',cls:'status-burn'}, paralysis:{label:'麻痺',cls:'status-paralysis'}, sleep:{label:'睡眠',cls:'status-sleep'} }; const s = map[status]; if (!s) return ''; return `<span class="status-tag ${s.cls}"><span class="a2-status-icon" aria-hidden="true">${({poison:"☠",burn:"♨",paralysis:"ϟ",sleep:"☾"})[status]}</span> ${s.label}</span>`; }
 
     function renderBattleEnergy(side,mon){
       const value=Math.max(0,Math.min(5,mon.energy));
@@ -3067,6 +3247,15 @@ function moveTeamMember(id,d){return lockedAction(()=>{const i=state.team.indexO
     function syncBattleControls(){
       document.getElementById('btn-auto').setAttribute('aria-pressed',String(isAuto));
       document.getElementById('btn-speed').setAttribute('aria-pressed',String(battleSpeed===2));
+    }
+    function renderA2SkillCard(p,sk,idx){
+      const tm=TYPE_META[sk.category]||TYPE_META.normal;
+      const onCd=p.cds[idx]>0, noEn=p.energy+sk.energy<0;
+      const disabled=battleInputLocked()||switchPending()||!legalSkill(p,idx);
+      const effect=sk.type==='dmg'?`威力 ${Math.round(sk.power*100)}%`:sk.type==='heal'?`回復 ${Math.round(sk.power*100)}%`:sk.type==='buff'?`強化${sk.buff==='atk'?'攻擊':'速度'}`:sk.type==='debuff'?`弱化${sk.debuff==='atk'?'攻擊':'速度'}`:'';
+      const detail=[effect,sk.status?({poison:'中毒',burn:'燒傷',paralysis:'麻痺',sleep:'睡眠'})[sk.status]:'',sk.accuracy!==undefined&&sk.accuracy<100?`命中 ${sk.accuracy}%`:'',sk.priority>0?'先制':''].filter(Boolean).join(' · ');
+      const reason=[onCd?`冷卻 ${p.cds[idx]} 回合`:'',noEn?'能量不足':''].filter(Boolean).join(' / ')||(disabled?'等待':'可使用');
+      return `<button type="button" ${disabled?'disabled':`onclick="playerUseSkill(${idx})"`} class="a2-skill ${battle.busy?'skill-btn-locked':''}" style="--skill-color:${tm.hex}"><div class="a2-type">${tm.emoji} ${tm.label}</div><div class="a2-skill-name">${sk.name}</div><div>${detail}</div><div>能量 ${sk.energy>0?'+':''}${sk.energy} · CD ${sk.cd??sk.cooldown??0}</div><div class="battle-skill-reason">${reason}</div></button>`;
     }
     function updateBattleUI(logText = null) {
       if (!battle) return; const p = getActivePlayer(), e = getActiveEnemy(); const pStars = '★'.repeat(p.star || 1), eStars = '★'.repeat(e.star || 1);
@@ -3080,7 +3269,7 @@ function moveTeamMember(id,d){return lockedAction(()=>{const i=state.team.indexO
       renderBattleEnergy('player',p); renderBattleEnergy('enemy',e); syncBattleControls();
       if (logText) document.getElementById('battle-log').textContent = logText;
       const owned = state.owned[p.id]; if (owned) { const need = expForLevel(owned.lv), cur = owned.exp || 0; const pct = Math.min(100, Math.round((cur / need) * 100)); document.getElementById('player-exp-bar').style.width = pct + '%'; document.getElementById('player-exp-bar').classList.toggle('exp-fill-max', owned.lv >= 100); document.getElementById('player-exp-text').textContent = `EXP ${cur} / ${need}${owned.lv>=100?' (MAX)':''}`; }
-      document.getElementById('battle-skills').innerHTML = p.skills.map((sk, idx) => { const onCd = p.cds[idx] > 0; const noEn = sk.energy < 0 && p.energy + sk.energy < 0; const disabled = battleInputLocked() || switchPending() || !legalSkill(p,idx); let effectText = ''; if (sk.type === 'dmg') effectText = `威力${Math.round(sk.power*100)}%`; else if (sk.type === 'heal') effectText = `回復${Math.round(sk.power*100)}%`; else if (sk.type === 'buff') effectText = `強化${sk.buff==='atk'?'攻擊':'速度'}`; else if (sk.type === 'debuff') effectText = `弱化${sk.debuff==='atk'?'攻擊':'速度'}`; const statusTag = sk.status ? `・${({poison:'中毒',burn:'燒傷',paralysis:'麻痺',sleep:'睡眠'})[sk.status]}` : ''; const accTag = sk.accuracy !== undefined && sk.accuracy < 100 ? `・命中${sk.accuracy}%` : ''; const priTag = sk.priority && sk.priority > 0 ? '・先制' : ''; return `<button ${disabled?'disabled':`onclick="playerUseSkill(${idx})"`} class="px-2 py-2 rounded-lg text-left border transition ${disabled?'bg-slate-900/60 border-slate-700 text-slate-500 cursor-not-allowed':'glass-card border-indigo-400/40 hover:border-amber-300/70 text-white active:scale-95'} ${battle.busy?'skill-btn-locked':''}"><div class="text-[10px] font-black flex justify-between items-center"><span>${sk.name}</span>${onCd?`<span class="text-rose-400 text-[9px]">CD ${p.cds[idx]}</span>`:''}</div><div class="text-[9px] text-slate-300 mt-0.5">${effectText}${statusTag}${accTag}${priTag}・${sk.energy>0?`+${sk.energy}`:`${sk.energy}`}能量</div><div class="battle-skill-reason">${onCd?'冷卻 '+p.cds[idx]+' 回合':''}${onCd&&noEn?' / ':''}${noEn?'能量不足':''}${!onCd&&!noEn?(disabled?'等待':'可使用'):''}</div></button>`; }).join('');
+      document.getElementById('battle-skills').innerHTML = p.skills.map((sk,idx)=>renderA2SkillCard(p,sk,idx)).join('');
     }
     function spawnDamagePopup(side, text, colorClass = 'text-white', isSuper = false) { const anchor = document.getElementById(side === 'enemy' ? 'enemy-dmg-anchor' : 'player-dmg-anchor'); const div = document.createElement('div'); div.className = `dmg-popup text-base sm:text-xl ${colorClass} ${isSuper?'dmg-popup-super':''}`; if (isSuper) div.style.fontSize = '1.5rem'; div.textContent = text; anchor.appendChild(div); scheduleEffectCleanup(div,1200); }
     function spawnParticles(layer, color, count, targetSide) { const baseLeft = targetSide === 'enemy' ? 55 : 25; const baseTop = targetSide === 'enemy' ? 20 : 60; for (let i = 0; i < count; i++) { const p = document.createElement('div'); p.className = 'fx-particle'; p.style.background = color; p.style.boxShadow = `0 0 8px 2px ${color}`; p.style.left = (baseLeft + (Math.random() - 0.5) * 30) + '%'; p.style.top = (baseTop + (Math.random() - 0.5) * 30) + '%'; const angle = Math.random() * Math.PI * 2; const dist = 30 + Math.random() * 60; const dx = Math.cos(angle) * dist, dy = Math.sin(angle) * dist; const animation=p.animate([{ transform: 'translate(0,0) scale(1)', opacity: 1 }, { transform: `translate(${dx}px, ${dy}px) scale(0.2)`, opacity: 0 }], { duration: 500 + Math.random() * 300, easing: 'cubic-bezier(0.2,0.8,0.3,1)', fill: 'forwards' }); layer.appendChild(p); scheduleEffectCleanup(p,900,animation); } }
@@ -3091,7 +3280,7 @@ function moveTeamMember(id,d){return lockedAction(()=>{const i=state.team.indexO
     function invalidateBattle(){clearSwitch();resetTouch();stopActiveTones();lifecycleGeneration++;cancelAutoTurn();if(battle)battle.ended=true;if(battleWait){const w=battleWait;battleWait=null;clearTimeout(w.id);w.resolve();}clearBattleEffects();}
     function armBattleWait(w){clearTimeout(w.id);const token={};w.token=token;w.id=setTimeout(()=>{if(battleWait!==w||w.token!==token||battleHidden)return;battleWait=null;w.resolve();},w.delay);}
     function sleep(ms){return new Promise(resolve=>{const w={resolve,delay:ms/battleSpeed,id:null};battleWait=w;if(!battleHidden)armBattleWait(w);});}
-    function battleVisibility(){resetTouch();battleHidden=!!document.hidden;if(battleHidden){clearBattleEffects();clearSwitch();stopActiveTones();cancelAutoTurn();if(battleWait){clearTimeout(battleWait.id);battleWait.token=null;}stopBGM();}else{if(battleWait)armBattleWait(battleWait);if(battle&&!battle.ended){startBGM('battle');if(isAuto)scheduleAutoTurn();}else startBGM('title');}}
+    function battleVisibility(){if(document.hidden)a4Finish(true,true);resetTouch();battleHidden=!!document.hidden;if(battleHidden){clearBattleEffects();clearSwitch();stopActiveTones();cancelAutoTurn();if(battleWait){clearTimeout(battleWait.id);battleWait.token=null;}stopBGM();}else{if(battleWait)armBattleWait(battleWait);if(battle&&!battle.ended){startBGM('battle');if(isAuto)scheduleAutoTurn();}else startBGM('title');}}
     document.addEventListener('visibilitychange',battleVisibility);
 
     function getEffectiveSpd(m) { let spd = m.spd; if (m.status === 'paralysis') spd *= 0.5; spd *= (1 + m.spdMod * 0.15); return spd; }
@@ -3189,7 +3378,12 @@ function canSwitch(i){return Number.isInteger(i)&&i!==battle.pIdx&&!!battle.play
     function exitBattle() { invalidateBattle(); stopBGM(); switchTab('story'); startBGM('title'); }
 
     function renderHome(){renderMissions();
-      document.getElementById('home-progress').textContent=Object.keys(state.owned).length+' / '+MONSTERS.length;
+      const collected=missionView().collectedIds.length;
+      document.getElementById('home-progress').textContent=collected+' / '+MONSTERS.length;
+      const meter=document.getElementById('home-collection-meter');meter.max=MONSTERS.length;meter.value=collected;
+      const lead=state.team.find(id=>state.owned[id]&&MONSTER_INDEX.has(id));
+      const m=lead?getMonsterStats(lead):null;
+      updateMarkup('home-lead',m?`<div class="lead-art">${renderMonsterSVG(lead)}</div><strong>${m.name}</strong><span>Lv.${m.lv} · ${m.star} ★ · ${m.rarity}</span>`:'<strong>尚未編隊</strong><span>前往隊伍選擇夥伴</span>');
       document.getElementById('home-cleared').textContent=CHAPTERS.filter(c=>state.cleared.includes(c.id)).length+' / '+CHAPTERS.length;
       document.getElementById('home-next').textContent=(CHAPTERS.find(c=>!state.cleared.includes(c.id))||CHAPTERS[CHAPTERS.length-1]).title;
       document.getElementById('home-team').innerHTML=[0,1,2].map(i=>{const id=state.team[i];if(!id)return '<div class="home-member">空位</div>';const m=getMonsterStats(id);return `<div class="home-member"><div class="home-sprite">${renderMonsterSVG(id)}</div><strong>${m.name}</strong><span>Lv.${m.lv} · ${m.rarity}</span></div>`;}).join('');
@@ -3218,7 +3412,7 @@ async function toggleImmersive(){
  finally{fullscreenPending=false;syncImmersive();}
  return immersiveMode;
 }
-function fullscreenChanged(){resetTouch();if(!document.fullscreenElement&&!fullscreenPending){immersiveMode=false;}syncImmersive();}
+function fullscreenChanged(){if(a4Scene)a4Finish(true);resetTouch();if(!document.fullscreenElement&&!fullscreenPending){immersiveMode=false;}syncImmersive();}
 function fullscreenVisibility(){if(document.hidden&&(immersiveMode||fullscreenPending||document.fullscreenElement))void leaveImmersive();}
 document.addEventListener('fullscreenchange',fullscreenChanged);
 document.addEventListener('visibilitychange',fullscreenVisibility);
