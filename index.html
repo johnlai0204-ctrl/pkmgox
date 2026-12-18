@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>星塵紀元：精靈對決 | 速度・狀態・命中率</title>
+  <title>星塵紀元：精靈對決 | 場景背景版</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
   <style>
@@ -84,38 +84,10 @@
     .fx-beam.dark { background:linear-gradient(90deg, transparent, #a855f7, #3b0764, #a855f7, transparent); color:#a855f7; }
     .fx-beam.dragon { background:linear-gradient(90deg, transparent, #fb7185, #fff, #fb7185, transparent); color:#fb7185; }
 
-    .stage-bg { position: absolute; inset: 0; z-index: 0; overflow: hidden; border-radius: 0.5rem; }
-    .stage-bg .layer { position: absolute; inset: 0; }
-    .bg-ch1 { background: linear-gradient(180deg, #0a1f0a 0%, #143d14 35%, #1e5a1e 60%, #0d2b0d 100%); }
-    .bg-ch1 .layer-1 { background: radial-gradient(ellipse at 50% 0%, rgba(134,239,172,0.18), transparent 70%); }
-    .bg-ch1 .layer-2 { background-image: radial-gradient(2px 2px at 15% 30%, rgba(167,243,208,0.5), transparent), radial-gradient(3px 3px at 45% 20%, rgba(167,243,208,0.4), transparent), radial-gradient(2px 2px at 75% 40%, rgba(167,243,208,0.5), transparent), radial-gradient(4px 4px at 85% 70%, rgba(167,243,208,0.3), transparent); animation: twinkle 6s linear infinite; }
-    .bg-ch1 .layer-3 { background: radial-gradient(ellipse 120px 220px at 10% 90%, rgba(20,61,20,0.9), transparent), radial-gradient(ellipse 100px 180px at 90% 88%, rgba(20,61,20,0.9), transparent), radial-gradient(ellipse 80px 150px at 30% 95%, rgba(13,43,13,0.95), transparent), radial-gradient(ellipse 90px 170px at 70% 92%, rgba(13,43,13,0.95), transparent); }
-    .bg-ch1 .fog { background: linear-gradient(180deg, transparent 40%, rgba(167,243,208,0.12) 70%, rgba(167,243,208,0.22) 100%); animation: fogMove 8s ease-in-out infinite alternate; }
-    @keyframes fogMove { 0% { transform: translateX(-8px); } 100% { transform: translateX(8px); } }
-    .bg-ch2 { background: linear-gradient(180deg, #1a0505 0%, #3b0a0a 30%, #7c2d12 60%, #f97316 100%); }
-    .bg-ch2 .layer-1 { background: radial-gradient(ellipse at 50% 100%, rgba(253,224,71,0.35), transparent 65%); }
-    .bg-ch2 .layer-2 { background: radial-gradient(3px 3px at 20% 35%, rgba(253,224,71,0.7), transparent), radial-gradient(2px 2px at 65% 25%, rgba(251,146,60,0.7), transparent), radial-gradient(4px 4px at 80% 55%, rgba(253,224,71,0.5), transparent); animation: emberFloat 5s ease-in-out infinite alternate; }
-    @keyframes emberFloat { 0% { transform: translateY(0); } 100% { transform: translateY(-12px); } }
-    .bg-ch2 .layer-3 { background: linear-gradient(160deg, transparent 40%, rgba(0,0,0,0.5) 60%), linear-gradient(20deg, transparent 45%, rgba(0,0,0,0.45) 65%); }
-    .bg-ch2 .lava { background: linear-gradient(0deg, #f97316 0%, #fbbf24 8%, transparent 25%); animation: lavaGlow 2.5s ease-in-out infinite alternate; }
-    @keyframes lavaGlow { 0% { opacity: 0.75; } 100% { opacity: 1; } }
-    .bg-ch3 { background: linear-gradient(180deg, #042f4a 0%, #0369a1 40%, #0c4a6e 75%, #082f49 100%); }
-    .bg-ch3 .layer-1 { background: radial-gradient(ellipse at 50% 0%, rgba(125,211,252,0.25), transparent 70%); }
-    .bg-ch3 .layer-2 { background-image: radial-gradient(4px 4px at 20% 60%, rgba(186,230,253,0.4), transparent), radial-gradient(3px 3px at 55% 45%, rgba(186,230,253,0.35), transparent), radial-gradient(5px 5px at 80% 70%, rgba(186,230,253,0.3), transparent); animation: bubbleRise 6s linear infinite; }
-    @keyframes bubbleRise { 0% { transform: translateY(20px); } 100% { transform: translateY(-30px); } }
-    .bg-ch3 .layer-3 { background: radial-gradient(ellipse 150px 300px at 50% 100%, rgba(8,47,73,0.95), transparent), linear-gradient(180deg, transparent 60%, rgba(8,47,73,0.8) 100%); }
-    .bg-ch3 .waves { background: repeating-linear-gradient(180deg, transparent 0 40px, rgba(125,211,252,0.06) 40px 42px); animation: waveShift 4s linear infinite; }
-    @keyframes waveShift { 0% { transform: translateY(0); } 100% { transform: translateY(42px); } }
-    .bg-ch4 { background: linear-gradient(180deg, #0f0524 0%, #1e1b4b 35%, #312e81 65%, #4c1d95 100%); }
-    .bg-ch4 .layer-1 { background: radial-gradient(ellipse at 50% 20%, rgba(253,224,71,0.25), transparent 65%); }
-    .bg-ch4 .layer-2 { background-image: radial-gradient(2px 2px at 10% 15%, rgba(255,255,255,0.9), transparent), radial-gradient(2px 2px at 35% 30%, rgba(253,224,71,0.8), transparent), radial-gradient(3px 3px at 60% 10%, rgba(199,210,254,0.9), transparent), radial-gradient(2px 2px at 80% 40%, rgba(244,114,182,0.7), transparent), radial-gradient(1.5px 1.5px at 90% 20%, rgba(255,255,255,0.8), transparent); animation: twinkle 4s linear infinite; }
-    .bg-ch4 .layer-3 { background: linear-gradient(180deg, transparent 50%, rgba(15,5,36,0.9) 100%), radial-gradient(ellipse 100px 400px at 50% 50%, rgba(139,92,246,0.15), transparent 70%); }
-    .bg-ch4 .pillar { background: linear-gradient(180deg, transparent, rgba(168,85,247,0.25), transparent); animation: pillarPulse 3s ease-in-out infinite alternate; }
-    @keyframes pillarPulse { 0% { opacity: 0.4; } 100% { opacity: 0.9; } }
-    .bg-arena { background: linear-gradient(180deg, #1e1b4b 0%, #312e81 35%, #581c87 65%, #831843 100%); }
-    .bg-arena .layer-1 { background: radial-gradient(ellipse at 50% 100%, rgba(251,113,133,0.3), transparent 65%); }
-    .bg-arena .layer-2 { background-image: repeating-linear-gradient(90deg, transparent 0 60px, rgba(255,255,255,0.04) 60px 62px), repeating-linear-gradient(0deg, transparent 0 60px, rgba(255,255,255,0.04) 60px 62px); }
-    .bg-arena .layer-3 { background: radial-gradient(ellipse at 50% 0%, rgba(251,191,36,0.2), transparent 60%); }
+    /* 場景背景（使用 bg/bgX.png） */
+    .stage-bg { position: absolute; inset: 0; z-index: 0; overflow: hidden; border-radius: 0.5rem; background-size: cover; background-position: center; background-repeat: no-repeat; }
+    .stage-bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(2,6,23,0.1) 0%, rgba(2,6,23,0.35) 100%); pointer-events: none; }
+    .stage-bg .bg-fallback { position: absolute; inset: 0; background: linear-gradient(180deg, #1e1b4b 0%, #0f172a 100%); z-index: -1; }
 
     .skill-btn-locked { opacity: 0.35; pointer-events: none; filter: grayscale(0.6); }
     .busy-indicator { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); z-index:45; pointer-events:none; }
@@ -181,6 +153,10 @@
     .help-tab { transition: all 0.2s; }
     .help-tab.active { background: linear-gradient(135deg, #6366f1, #8b5cf6); color: #fff; box-shadow: 0 2px 10px rgba(99,102,241,0.5); }
     .help-tab:not(.active) { background: rgba(30,41,59,0.8); color: #94a3b8; }
+
+    .bg-card { position: relative; aspect-ratio: 4 / 3; border-radius: 10px; overflow: hidden; border: 2px solid rgba(148,163,184,0.25); background-size: cover; background-position: center; transition: transform 0.15s; }
+    .bg-card:active { transform: scale(0.96); }
+    .bg-card .bg-label { position: absolute; bottom: 0; left: 0; right: 0; padding: 4px 6px; background: linear-gradient(180deg, transparent, rgba(0,0,0,0.85)); font-size: 10px; font-weight: 800; color: #fff; }
   </style>
 </head>
 <body>
@@ -225,10 +201,11 @@
           <div class="glass rounded-xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 border border-indigo-400/30 shrink-0">
             <div>
               <h2 class="text-sm sm:text-base font-black text-white">翠羽地區冒險地圖</h2>
-              <p class="text-[11px] text-slate-400">速度順序・狀態結算・命中率！</p>
+              <p class="text-[11px] text-slate-400">17 張場景背景・一階寶可夢・依設定進化！</p>
             </div>
             <div class="flex gap-1.5">
               <button id="btn-checkin" onclick="dailyCheckIn()" class="btn-gold px-3 py-1.5 rounded-lg text-[11px] font-black">🎁 簽到 +300</button>
+              <button onclick="openBgGallery()" class="hw-btn px-2.5 py-1.5 rounded-lg text-[11px] font-bold text-emerald-300">🖼️ 背景圖庫</button>
               <button onclick="playPrologue()" class="hw-btn px-2.5 py-1.5 rounded-lg text-[11px] font-bold text-indigo-200">序章</button>
             </div>
           </div>
@@ -440,6 +417,19 @@
     </div>
   </div>
 
+  <!-- 背景圖庫 Modal -->
+  <div id="bg-modal" class="hidden fixed inset-0 z-[70] bg-black/85 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4" onclick="closeModal('bg-modal')">
+    <div class="glass w-full max-w-3xl rounded-2xl border border-emerald-400/50 shadow-2xl max-h-[92vh] flex flex-col" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between px-4 pt-3 pb-2 shrink-0">
+        <h3 class="text-base sm:text-lg font-black text-emerald-300">🖼️ 背景圖庫（17 張）</h3>
+        <button onclick="closeModal('bg-modal')" class="hw-btn px-2.5 py-1 rounded-lg text-[11px] font-bold text-slate-300">關閉 ✕</button>
+      </div>
+      <div class="scroll-area flex-1 min-h-0 px-4 pb-4">
+        <div id="bg-gallery" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
+      </div>
+    </div>
+  </div>
+
   <script>
     // ========== 工具 ==========
     let masterVolume = 0.7;
@@ -450,6 +440,73 @@
     function screenFlash(type) { const el = document.getElementById('screen-flash'); el.classList.remove('flash-super','flash-hit','flash-win'); void el.offsetWidth; el.classList.add('flash-' + type); }
     function spawnConfetti(count = 40) { const layer = document.getElementById('confetti-layer'); const colors = ['#fbbf24','#f97316','#a855f7','#38bdf8','#34d399','#fb7185','#fde047']; for (let i = 0; i < count; i++) { const c = document.createElement('div'); c.className = 'confetti'; c.style.left = Math.random() * 100 + 'vw'; c.style.background = colors[Math.floor(Math.random() * colors.length)]; c.style.animationDuration = (1.8 + Math.random() * 1.5) + 's'; c.style.animationDelay = (Math.random() * 0.4) + 's'; c.style.width = (6 + Math.random() * 8) + 'px'; c.style.height = (10 + Math.random() * 10) + 'px'; layer.appendChild(c); setTimeout(() => c.remove(), 3800); } }
     document.addEventListener('pointerdown', (e) => { const btn = e.target.closest('button, .ripple-target'); if (!btn) return; const rect = btn.getBoundingClientRect(); const ripple = document.createElement('span'); ripple.className = 'ripple'; const size = Math.max(rect.width, rect.height) * 0.6; ripple.style.width = ripple.style.height = size + 'px'; ripple.style.left = (e.clientX - rect.left - size/2) + 'px'; ripple.style.top = (e.clientY - rect.top - size/2) + 'px'; if (getComputedStyle(btn).position === 'static') btn.style.position = 'relative'; btn.style.overflow = 'hidden'; btn.appendChild(ripple); setTimeout(() => ripple.remove(), 600); });
+
+    // ========== 場景背景資料（17 張） ==========
+    const BG_LIST = [
+      { file:'bg1.png',  name:'草地主場',   scene:'森林' },
+      { file:'bg2.png',  name:'紫光機台',   scene:'星穹塔' },
+      { file:'bg3.png',  name:'星空銀河',   scene:'星穹塔' },
+      { file:'bg4.png',  name:'紅光機台',   scene:'星穹塔' },
+      { file:'bg5.png',  name:'熔岩洞窟',   scene:'火山' },
+      { file:'bg6.png',  name:'熱帶海灘',   scene:'海洋' },
+      { file:'bg7.png',  name:'海底沙地',   scene:'海洋' },
+      { file:'bg8.png',  name:'城市街道',   scene:'都市' },
+      { file:'bg9.png',  name:'深海暗處',   scene:'海洋' },
+      { file:'bg10.png', name:'深海氣泡',   scene:'海洋' },
+      { file:'bg11.png', name:'沙漠沙丘',   scene:'沙漠' },
+      { file:'bg12.png', name:'沙地洞窟',   scene:'沙漠' },
+      { file:'bg13.png', name:'森林深處',   scene:'森林' },
+      { file:'bg14.png', name:'森林草地',   scene:'森林' },
+      { file:'bg15.png', name:'冰封雪地',   scene:'冰雪' },
+      { file:'bg16.png', name:'雪山',       scene:'冰雪' },
+      { file:'bg17.png', name:'農場圍欄',   scene:'牧場' }
+    ];
+    const BG_BY_FILE = Object.fromEntries(BG_LIST.map(b => [b.file, b]));
+
+    // 章節對應背景（多張輪替）
+    const CHAPTER_BGS = {
+      ch1: ['bg1.png','bg13.png','bg14.png'],
+      ch2: ['bg5.png','bg12.png','bg11.png'],
+      ch3: ['bg6.png','bg7.png','bg9.png','bg10.png'],
+      ch4: ['bg3.png','bg2.png','bg4.png']
+    };
+    const ARENA_BGS = ['bg2.png','bg4.png','bg8.png','bg15.png','bg16.png','bg17.png'];
+
+    // 背景圖 HTML
+    function getStageBgHTML(bgFile) {
+      const f = bgFile || 'bg1.png';
+      return `<div class="bg-fallback"></div>
+        <img src="bg/${f}" alt="" class="absolute inset-0 w-full h-full object-cover" onerror="this.style.display='none'">`;
+    }
+    function applyStageBg(bgFile) {
+      const el = document.getElementById('stage-bg');
+      if (!el) return;
+      el.innerHTML = getStageBgHTML(bgFile);
+    }
+
+    // 背景圖庫
+    function openBgGallery() {
+      SFX.click();
+      const gal = document.getElementById('bg-gallery');
+      gal.innerHTML = BG_LIST.map(b => `
+        <button onclick="previewBg('${b.file}')" class="bg-card" style="background-image:url('bg/${b.file}')">
+          <span class="bg-label">${b.name}・${b.scene}</span>
+        </button>
+      `).join('');
+      document.getElementById('bg-modal').classList.remove('hidden');
+    }
+    function previewBg(file) {
+      SFX.click();
+      const b = BG_BY_FILE[file];
+      document.getElementById('toast-icon').textContent = '🖼️';
+      document.getElementById('toast-title').textContent = b ? b.name : file;
+      document.getElementById('toast-msg').textContent = `場景：${b?.scene || '未知'}\n檔案：bg/${file}`;
+      document.getElementById('toast-actions').innerHTML = `
+        <button onclick="closeModal('toast-modal'); closeModal('bg-modal')" class="px-4 py-2 rounded-xl bg-slate-700 text-sm font-bold text-slate-200">關閉</button>
+        <button onclick="closeModal('toast-modal'); closeModal('bg-modal'); switchTab('story')" class="btn-primary px-4 py-2 rounded-xl text-sm font-bold">知道了</button>
+      `;
+      document.getElementById('toast-modal').classList.remove('hidden');
+    }
 
     // ========== 音效 + BGM ==========
     let audioCtx = null, isMuted = false;
@@ -503,7 +560,7 @@
     function renderBattlePlayer(id, useBack = false) { const m = MONSTERS.find(x => x.id === id) || MONSTERS[0]; const aniUrl = useBack ? showdownBackUrl(id) : showdownAniUrl(id); const fallbackAni = showdownAniUrl(id); const fallbackStatic = pokeStaticUrl(m.dexNo); return `<img src="${aniUrl}" alt="${m.name}" referrerpolicy="no-referrer" loading="lazy" class="w-full h-full object-contain monster-img" onerror="this.onerror=null;this.src='${fallbackAni}';this.onerror=function(){this.onerror=null;this.src='${fallbackStatic}';}">`; }
     function renderBattleEnemy(id) { const m = MONSTERS.find(x => x.id === id) || MONSTERS[0]; const aniUrl = showdownAniUrl(id); const fallbackStatic = pokeStaticUrl(m.dexNo); return `<img src="${aniUrl}" alt="${m.name}" referrerpolicy="no-referrer" loading="lazy" class="w-full h-full object-contain monster-img" onerror="this.onerror=null;this.src='${fallbackStatic}'">`; }
 
-    // ========== 全部寶可夢（每招加入 accuracy 與 priority 欄位） ==========
+    // ========== 全部寶可夢 ==========
     const MONSTERS = [
       // SSR 一階
       { id:'charmander', name:'小火龍', types:['fire'], rarity:'SSR', dexNo:4, hp:118, atk:38, spd:42, base:true, skills:[{ name:'抓', power:1.0, cd:0, energy:1, type:'dmg', fxKey:'normal', fxEmoji:'🔥', category:'normal', accuracy:100, priority:0 },{ name:'火花', power:1.45, cd:2, energy:-1, type:'dmg', fxKey:'fire', fxEmoji:'💥', category:'fire', accuracy:100, priority:0, status:'burn', chance:0.15 },{ name:'火焰旋渦', power:0.35, cd:3, energy:-1, type:'debuff', debuff:'spd', fxKey:'fire', fxEmoji:'🌱', category:'fire', accuracy:85, priority:0 }] },
@@ -591,7 +648,7 @@
 
     // ========== 玩法說明 ==========
     const HELP_TABS = {
-      basic: `<div class="space-y-3"><div class="p-3 rounded-xl bg-indigo-900/40 border border-indigo-400/40"><h4 class="font-black text-indigo-200 mb-1.5">🎮 遊戲目標</h4><p class="text-[12px] text-slate-200 leading-relaxed">收集寶可夢、培育隊伍、挑戰道館館主與競技場，揭開星塵流星雨背後的真相！</p></div><div class="p-3 rounded-xl bg-slate-900/70 border border-slate-700"><h4 class="font-black text-amber-200 mb-1.5">🗺️ 四個主要頁面</h4><ul class="text-[12px] space-y-1.5 text-slate-200"><li><strong class="text-indigo-300">冒險</strong>：主線章節，擊敗館主可獲得鑽石與 EXP。</li><li><strong class="text-amber-300">抽卡</strong>：花費鑽石召喚一階寶可夢，重複抽到會升星。</li><li><strong class="text-emerald-300">編隊</strong>：從圖鑑選擇最多 3 隻寶可夢出戰。</li><li><strong class="text-rose-300">競技</strong>：4 個難度可重複挑戰，賺取鑽石與 EXP。</li></ul></div></div>`,
+      basic: `<div class="space-y-3"><div class="p-3 rounded-xl bg-indigo-900/40 border border-indigo-400/40"><h4 class="font-black text-indigo-200 mb-1.5">🎮 遊戲目標</h4><p class="text-[12px] text-slate-200 leading-relaxed">收集寶可夢、培育隊伍、挑戰道館館主與競技場，揭開星塵流星雨背後的真相！</p></div><div class="p-3 rounded-xl bg-slate-900/70 border border-slate-700"><h4 class="font-black text-amber-200 mb-1.5">🗺️ 四個主要頁面</h4><ul class="text-[12px] space-y-1.5 text-slate-200"><li><strong class="text-indigo-300">冒險</strong>：主線章節，擊敗館主可獲得鑽石與 EXP。</li><li><strong class="text-amber-300">抽卡</strong>：花費鑽石召喚一階寶可夢，重複抽到會升星。</li><li><strong class="text-emerald-300">編隊</strong>：從圖鑑選擇最多 3 隻寶可夢出戰。</li><li><strong class="text-rose-300">競技</strong>：4 個難度可重複挑戰，賺取鑽石與 EXP。</li></ul></div><div class="p-3 rounded-xl bg-slate-900/70 border border-slate-700"><h4 class="font-black text-emerald-200 mb-1.5">🖼️ 場景背景</h4><p class="text-[12px] text-slate-200 leading-relaxed">共 17 張場景背景，依章節自動對應（森林、火山、海洋、星穹塔），也可在「背景圖庫」預覽所有背景圖。</p></div></div>`,
       type: `<div class="space-y-3"><div class="p-3 rounded-xl bg-orange-900/30 border border-orange-400/40"><h4 class="font-black text-orange-200 mb-1.5">🔥 屬性相剋</h4><p class="text-[12px] text-slate-200 leading-relaxed">攻擊方屬性對防禦方屬性有倍率加成：<strong class="text-amber-300">2x 效果絕佳</strong>、<strong class="text-slate-400">0.5x 效果不好</strong>、<strong class="text-slate-500">0x 無效</strong>。</p></div><div class="p-3 rounded-xl bg-slate-900/70 border border-slate-700"><h4 class="font-black text-amber-200 mb-1.5">🛡️ 雙屬性防禦</h4><p class="text-[12px] text-slate-200 leading-relaxed">寶可夢有兩個屬性時，防禦倍率<strong class="text-amber-300">相乘</strong>。例如噴火龍（火/飛行）被岩石打中：2x × 2x = <strong class="text-rose-400">4x</strong>。</p></div></div>`,
       evo: `<div class="space-y-3"><div class="p-3 rounded-xl bg-emerald-900/30 border border-emerald-400/40"><h4 class="font-black text-emerald-200 mb-1.5">🧬 一階寶可夢</h4><p class="text-[12px] text-slate-200 leading-relaxed">抽卡池只包含<strong class="text-emerald-300">一階（基礎形態）</strong>寶可夢，進化型只能透過進化獲得。</p></div><div class="p-3 rounded-xl bg-slate-900/70 border border-slate-700"><h4 class="font-black text-sky-200 mb-1.5">🔄 進化鏈（依本家設定）</h4><ul class="text-[11px] space-y-1 text-slate-200"><li>🔥 小火龍 → 火恐龍 Lv.16 → 噴火龍 Lv.36</li><li>💧 傑尼龜 → 卡咪龜 Lv.16 → 水箭龜 Lv.36</li><li>🌿 妙蛙種子 → 妙蛙草 Lv.16 → 妙蛙花 Lv.32</li><li>⚡ 皮卡丘 → 雷丘 Lv.30</li><li>🐉 迷你龍 → 哈克龍 Lv.30 → 快龍 Lv.55</li><li>🔮 凱西 → 勇基拉 Lv.16 → 胡地 Lv.36</li><li>💧 鯉魚王 → 暴鯉龍 Lv.20</li><li>🐰 伊布 → 水伊布 / 雷伊布 / 火伊布 Lv.25</li></ul></div></div>`,
       battle: `<div class="space-y-3"><div class="p-3 rounded-xl bg-rose-900/30 border border-rose-400/40"><h4 class="font-black text-rose-200 mb-1.5">⚔️ 速度決定行動順序</h4><p class="text-[12px] text-slate-200 leading-relaxed">每回合開始比較我方與敵方 <strong class="text-amber-300">spd</strong>，速度高的先出手。招式可設「先制」（優先度 +1），例如電光一閃必定先手。</p></div><div class="p-3 rounded-xl bg-slate-900/70 border border-slate-700"><h4 class="font-black text-amber-200 mb-1.5">🎯 命中率</h4><p class="text-[12px] text-slate-200 leading-relaxed">每個招式有命中率（大文字爆炎 85%、十萬伏特 100%、催眠術 60%）。命中判定失敗顯示「MISS」，低命中高威力招式有風險。</p></div><div class="p-3 rounded-xl bg-slate-900/70 border border-slate-700"><h4 class="font-black text-purple-200 mb-1.5">☠️ 異常狀態每回合結算</h4><ul class="text-[12px] space-y-1 text-slate-200"><li><strong class="text-purple-300">中毒</strong>：每回合扣 1/8 HP。</li><li><strong class="text-orange-300">燒傷</strong>：每回合扣 1/16 HP、攻擊降低 50%。</li><li><strong class="text-yellow-300">麻痺</strong>：25% 機率無法行動、速度降低 50%。</li><li><strong class="text-slate-300">睡眠</strong>：2~3 回合無法行動。</li></ul></div></div>`,
@@ -601,22 +658,21 @@
     function switchHelpTab(tab) { SFX.click(); document.querySelectorAll('[data-helptab]').forEach(btn => { btn.classList.toggle('active', btn.dataset.helptab === tab); }); document.getElementById('help-content').innerHTML = HELP_TABS[tab] || ''; }
 
     // ========== 章節 / 競技場 / 存檔 ==========
-    function getStageBgHTML(bgKey) { switch (bgKey) { case 'ch1': return `<div class="layer bg-ch1"><div class="layer layer-1"></div><div class="layer layer-2"></div><div class="layer layer-3"></div><div class="layer fog"></div></div>`; case 'ch2': return `<div class="layer bg-ch2"><div class="layer layer-1"></div><div class="layer layer-2"></div><div class="layer layer-3"></div><div class="layer lava"></div></div>`; case 'ch3': return `<div class="layer bg-ch3"><div class="layer layer-1"></div><div class="layer layer-2"></div><div class="layer layer-3"></div><div class="layer waves"></div></div>`; case 'ch4': return `<div class="layer bg-ch4"><div class="layer layer-1"></div><div class="layer layer-2"></div><div class="layer layer-3"></div><div class="layer pillar"></div></div>`; case 'arena': return `<div class="layer bg-arena"><div class="layer layer-1"></div><div class="layer layer-2"></div><div class="layer layer-3"></div></div>`; default: return `<div class="layer bg-arena"><div class="layer layer-1"></div></div>`; } }
     const PROLOGUE = [{ speaker:'星靈導師・莉亞', avatar:'🔮', text:'和平的「翠羽地區」某日降下神秘流星雨，帶來了蘊含神秘力量的「星塵結晶」……' },{ speaker:'星靈導師・莉亞', avatar:'🔮', text:'受星塵影響，各地的道館館主與精靈變得狂暴。年輕的訓練家，請帶著你的夥伴踏上淨化之旅吧！' }];
     const CHAPTERS = [
-      { id:'ch1', title:'第一章：迷霧森林的試煉', boss:'森林守衛・艾莉', reward:350, exp:60, desc:'迷霧籠罩的古老森林，守衛艾莉正被星塵結晶迷惑。', bgKey:'ch1', enemies:[{id:'bulbasaur',lv:1},{id:'ivysaur',lv:2},{id:'oddish',lv:2}], preStory:[{ speaker:'森林守衛・艾莉', avatar:'🌿', text:'別再前進了……森林的星塵在咆哮！只有擊敗我，你才有資格通過！' }], postStory:[{ speaker:'森林守衛・艾莉', avatar:'🌿', text:'啊……意識終於清醒了。謝謝你，快前往熔岩洞窟幫助炎格吧！' }] },
-      { id:'ch2', title:'第二章：熔岩洞窟的怒火', boss:'鍛造大師・炎格', reward:500, exp:100, desc:'熾熱的火山深處，狂暴的炎龍正在摧毀鍛造爐。', bgKey:'ch2', enemies:[{id:'charmander',lv:2},{id:'charmeleon',lv:3},{id:'charizard',lv:4}], preStory:[{ speaker:'鍛造大師・炎格', avatar:'🔥', text:'哈哈哈！感受星塵火焰的炙熱吧！沒有人能擋得住我的炎龍！' }], postStory:[{ speaker:'鍛造大師・炎格', avatar:'🔥', text:'痛快！星塵的狂躁被你的信念熄滅了，接下來去深海神殿吧。' }] },
-      { id:'ch3', title:'第三章：深海神殿的迴響', boss:'海潮巫女・澪', reward:650, exp:150, desc:'沉睡於蔚藍海溝的古老神殿，潮汐失控洶湧。', bgKey:'ch3', enemies:[{id:'squirtle',lv:3},{id:'wartortle',lv:4},{id:'blastoise',lv:5}], preStory:[{ speaker:'海潮巫女・澪', avatar:'💧', text:'海神在悲鳴……星穹塔的力量正在吞噬整片海洋！' }], postStory:[{ speaker:'海潮巫女・澪', avatar:'💧', text:'謝謝你平息了海潮。最終的真相，就在「星穹塔」之上……' }] },
-      { id:'ch4', title:'最終章：星穹塔的真相', boss:'星辰執政官・阿斯特拉', reward:1200, exp:250, desc:'高聳入雲的星辰之塔，與執政官展開決定世界命運的對決！', bgKey:'ch4', enemies:[{id:'gengar',lv:5},{id:'raichu',lv:5},{id:'alakazam',lv:5},{id:'dragonite',lv:6},{id:'mewtwo',lv:6}], preStory:[{ speaker:'星辰執政官・阿斯特拉', avatar:'✨', text:'為了讓精靈獲得永恆的進化，我召喚了流星雨。證明你的羈絆比星塵更強大吧！' }], postStory:[{ speaker:'星辰執政官・阿斯特拉', avatar:'✨', text:'我明白了……真正的奇蹟不是星塵，而是訓練家與精靈之間的心靈共鳴。翠羽地區重歸和平了！' }] }
+      { id:'ch1', title:'第一章：迷霧森林的試煉', boss:'森林守衛・艾莉', reward:350, exp:60, desc:'迷霧籠罩的古老森林，守衛艾莉正被星塵結晶迷惑。', enemies:[{id:'bulbasaur',lv:1},{id:'ivysaur',lv:2},{id:'oddish',lv:2}], preStory:[{ speaker:'森林守衛・艾莉', avatar:'🌿', text:'別再前進了……森林的星塵在咆哮！只有擊敗我，你才有資格通過！' }], postStory:[{ speaker:'森林守衛・艾莉', avatar:'🌿', text:'啊……意識終於清醒了。謝謝你，快前往熔岩洞窟幫助炎格吧！' }] },
+      { id:'ch2', title:'第二章：熔岩洞窟的怒火', boss:'鍛造大師・炎格', reward:500, exp:100, desc:'熾熱的火山深處，狂暴的炎龍正在摧毀鍛造爐。', enemies:[{id:'charmander',lv:2},{id:'charmeleon',lv:3},{id:'charizard',lv:4}], preStory:[{ speaker:'鍛造大師・炎格', avatar:'🔥', text:'哈哈哈！感受星塵火焰的炙熱吧！沒有人能擋得住我的炎龍！' }], postStory:[{ speaker:'鍛造大師・炎格', avatar:'🔥', text:'痛快！星塵的狂躁被你的信念熄滅了，接下來去深海神殿吧。' }] },
+      { id:'ch3', title:'第三章：深海神殿的迴響', boss:'海潮巫女・澪', reward:650, exp:150, desc:'沉睡於蔚藍海溝的古老神殿，潮汐失控洶湧。', enemies:[{id:'squirtle',lv:3},{id:'wartortle',lv:4},{id:'blastoise',lv:5}], preStory:[{ speaker:'海潮巫女・澪', avatar:'💧', text:'海神在悲鳴……星穹塔的力量正在吞噬整片海洋！' }], postStory:[{ speaker:'海潮巫女・澪', avatar:'💧', text:'謝謝你平息了海潮。最終的真相，就在「星穹塔」之上……' }] },
+      { id:'ch4', title:'最終章：星穹塔的真相', boss:'星辰執政官・阿斯特拉', reward:1200, exp:250, desc:'高聳入雲的星辰之塔，與執政官展開決定世界命運的對決！', enemies:[{id:'gengar',lv:5},{id:'raichu',lv:5},{id:'alakazam',lv:5},{id:'dragonite',lv:6},{id:'mewtwo',lv:6}], preStory:[{ speaker:'星辰執政官・阿斯特拉', avatar:'✨', text:'為了讓精靈獲得永恆的進化，我召喚了流星雨。證明你的羈絆比星塵更強大吧！' }], postStory:[{ speaker:'星辰執政官・阿斯特拉', avatar:'✨', text:'我明白了……真正的奇蹟不是星塵，而是訓練家與精靈之間的心靈共鳴。翠羽地區重歸和平了！' }] }
     ];
     const ARENA_TIERS = [
-      { id:'ar1', name:'新星組・試煉者', reward:180, exp:40, bgKey:'arena', enemies:[{id:'pikachu',lv:2},{id:'charmander',lv:2},{id:'squirtle',lv:2}] },
-      { id:'ar2', name:'進階組・菁英訓練家', reward:320, exp:80, bgKey:'arena', enemies:[{id:'raichu',lv:3},{id:'gengar',lv:3},{id:'pidgeot',lv:4}] },
-      { id:'ar3', name:'大師組・星輝冠軍', reward:600, exp:140, bgKey:'arena', enemies:[{id:'charizard',lv:5},{id:'blastoise',lv:5},{id:'venusaur',lv:5},{id:'gyarados',lv:6}] },
-      { id:'ar4', name:'傳說組・星神試煉', reward:1000, exp:220, bgKey:'arena', enemies:[{id:'dragonite',lv:6},{id:'mewtwo',lv:6},{id:'pikachu',lv:7}] }
+      { id:'ar1', name:'新星組・試煉者', reward:180, exp:40, enemies:[{id:'pikachu',lv:2},{id:'charmander',lv:2},{id:'squirtle',lv:2}] },
+      { id:'ar2', name:'進階組・菁英訓練家', reward:320, exp:80, enemies:[{id:'raichu',lv:3},{id:'gengar',lv:3},{id:'pidgeot',lv:4}] },
+      { id:'ar3', name:'大師組・星輝冠軍', reward:600, exp:140, enemies:[{id:'charizard',lv:5},{id:'blastoise',lv:5},{id:'venusaur',lv:5},{id:'gyarados',lv:6}] },
+      { id:'ar4', name:'傳說組・星神試煉', reward:1000, exp:220, enemies:[{id:'dragonite',lv:6},{id:'mewtwo',lv:6},{id:'pikachu',lv:7}] }
     ];
 
-    const SAVE_KEY = 'stardust_era_duel_save_pokemon_30_speed';
+    const SAVE_KEY = 'stardust_era_duel_save_pokemon_30_bg';
     const DEFAULT_SAVE = { diamonds: 2000, owned: { charmander:{lv:2,star:1,exp:0}, squirtle:{lv:1,star:1,exp:0}, bulbasaur:{lv:1,star:1,exp:0}, pikachu:{lv:1,star:1,exp:0}, pidgey:{lv:1,star:1,exp:0} }, team: ['charmander','squirtle','bulbasaur'], cleared: [], lastCheckIn: '', helpSeen: true };
     let state = loadSave();
     function loadSave() { try { const raw = localStorage.getItem(SAVE_KEY); if (raw) { const parsed = JSON.parse(raw); Object.keys(parsed.owned || {}).forEach(id => { if (parsed.owned[id].star === undefined) parsed.owned[id].star = 1; if (parsed.owned[id].exp === undefined) parsed.owned[id].exp = 0; }); return { ...DEFAULT_SAVE, ...parsed }; } } catch (e) {} return JSON.parse(JSON.stringify(DEFAULT_SAVE)); }
@@ -644,8 +700,34 @@
     function skipStory() { if (typingTimer) { clearInterval(typingTimer); typingTimer = null; } storyQueue = []; nextStoryLine(); }
     function playPrologue() { SFX.click(); playStory(PROLOGUE); }
 
-    function renderChapters() { document.getElementById('chapter-list').innerHTML = CHAPTERS.map((ch, idx) => { const cleared = state.cleared.includes(ch.id); const locked = idx > 0 && !state.cleared.includes(CHAPTERS[idx-1].id); return `<div class="glass-card rounded-xl p-3 flex flex-col justify-between gap-2 border ${cleared?'border-emerald-400/40':locked?'border-slate-700/60 opacity-65':'border-indigo-400/45'}"><div><div class="flex items-center justify-between gap-2 mb-1"><span class="text-[10px] font-bold ${cleared?'text-emerald-300':locked?'text-slate-400':'text-amber-300'}">${cleared?'✅ 已淨化':locked?'🔒 未解鎖':'✨ 可挑戰'}</span><span class="text-[10px] font-bold text-amber-300">💎 ${ch.reward} ・ EXP ${ch.exp}</span></div><h3 class="text-xs sm:text-sm font-black text-white">${ch.title}</h3><p class="text-[10px] text-slate-300 mt-0.5">${ch.desc}</p><div class="mt-1 text-[10px] text-indigo-200">對手：${ch.boss}（${ch.enemies.length}隻）</div></div><button ${locked?'disabled':`onclick="startChapter('${ch.id}')"`} class="w-full py-1.5 rounded-lg font-black text-[11px] ${locked?'bg-slate-800 text-slate-500 cursor-not-allowed':'btn-primary text-white'}">${locked?'需先通關前一章':cleared?'再次挑戰':'開始冒險'}</button></div>`; }).join(''); }
-    function renderArena() { document.getElementById('arena-list').innerHTML = ARENA_TIERS.map(t => `<div class="glass-card rounded-xl p-3 flex flex-col justify-between gap-2 border border-rose-400/35"><div><div class="text-[10px] font-bold text-amber-300 mb-1">💎 ${t.reward} ・ EXP ${t.exp}</div><h3 class="text-xs sm:text-sm font-black text-white">${t.name}</h3><p class="text-[10px] text-slate-400 mt-0.5">敵方：${t.enemies.map(e => (MONSTERS.find(m=>m.id===e.id)||{}).name||e.id).join('、')}</p></div><button onclick="startArena('${t.id}')" class="w-full py-1.5 rounded-lg btn-gold font-black text-[11px]">挑戰</button></div>`).join(''); }
+    function renderChapters() {
+      document.getElementById('chapter-list').innerHTML = CHAPTERS.map((ch, idx) => {
+        const cleared = state.cleared.includes(ch.id); const locked = idx > 0 && !state.cleared.includes(CHAPTERS[idx-1].id);
+        const bg = CHAPTER_BGS[ch.id]?.[0] || 'bg1.png';
+        return `<div class="glass-card rounded-xl p-3 flex flex-col justify-between gap-2 border ${cleared?'border-emerald-400/40':locked?'border-slate-700/60 opacity-65':'border-indigo-400/45'}">
+          <div class="flex gap-2">
+            <div class="w-20 h-16 rounded-lg bg-cover bg-center border border-slate-600 shrink-0" style="background-image:url('bg/${bg}')"></div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-2 mb-1"><span class="text-[10px] font-bold ${cleared?'text-emerald-300':locked?'text-slate-400':'text-amber-300'}">${cleared?'✅ 已淨化':locked?'🔒 未解鎖':'✨ 可挑戰'}</span><span class="text-[10px] font-bold text-amber-300">💎 ${ch.reward} ・ EXP ${ch.exp}</span></div>
+              <h3 class="text-xs sm:text-sm font-black text-white truncate">${ch.title}</h3>
+              <p class="text-[10px] text-slate-300 mt-0.5 line-clamp-1">${ch.desc}</p>
+            </div>
+          </div>
+          <div class="text-[10px] text-indigo-200">對手：${ch.boss}（${ch.enemies.length}隻）</div>
+          <button ${locked?'disabled':`onclick="startChapter('${ch.id}')"`} class="w-full py-1.5 rounded-lg font-black text-[11px] ${locked?'bg-slate-800 text-slate-500 cursor-not-allowed':'btn-primary text-white'}">${locked?'需先通關前一章':cleared?'再次挑戰':'開始冒險'}</button>
+        </div>`;
+      }).join('');
+    }
+    function renderArena() {
+      document.getElementById('arena-list').innerHTML = ARENA_TIERS.map((t, i) => {
+        const bg = ARENA_BGS[i % ARENA_BGS.length];
+        return `<div class="glass-card rounded-xl p-3 flex flex-col justify-between gap-2 border border-rose-400/35">
+          <div class="w-full h-20 rounded-lg bg-cover bg-center border border-slate-600" style="background-image:url('bg/${bg}')"></div>
+          <div><div class="text-[10px] font-bold text-amber-300 mb-1">💎 ${t.reward} ・ EXP ${t.exp}</div><h3 class="text-xs sm:text-sm font-black text-white">${t.name}</h3><p class="text-[10px] text-slate-400 mt-0.5">敵方：${t.enemies.map(e => (MONSTERS.find(m=>m.id===e.id)||{}).name||e.id).join('、')}</p></div>
+          <button onclick="startArena('${t.id}')" class="w-full py-1.5 rounded-lg btn-gold font-black text-[11px]">挑戰</button>
+        </div>`;
+      }).join('');
+    }
     function renderStars(star) { return '★'.repeat(star) + '☆'.repeat(5 - star); }
     function renderExpBar(id, compact = false) { const m = state.owned[id]; if (!m) return ''; const need = expForLevel(m.lv), cur = m.exp || 0; const pct = Math.min(100, Math.round((cur / need) * 100)); return `<div class="exp-bar ${compact?'mt-1':''}"><div class="exp-fill ${m.lv>=100?'exp-fill-max':''}" style="width:${pct}%"></div></div><div class="text-[8px] text-slate-400 ${compact?'':'mt-0.5'}">EXP ${cur} / ${need}${m.lv>=100?' (MAX)':''}</div>`; }
     function renderTypeTags(types) { return types.map(t => { const tm = TYPE_META[t] || TYPE_META.normal; return `<span class="text-[9px] px-1 py-0.5 rounded border ${tm.color}">${tm.emoji} ${tm.label}</span>`; }).join(''); }
@@ -667,16 +749,16 @@
     function doGacha(count) { const cost = count === 10 ? 900 : 100; if (state.diamonds < cost) { showToast('💎','星塵鑽石不足','可以前往主線冒險、競技場或每日簽到獲取更多鑽石！'); return; } state.diamonds -= cost; persistSave(); document.getElementById('gacha-overlay').classList.remove('hidden'); SFX.gachaGold(); VIB.heavy(); setTimeout(() => { document.getElementById('gacha-overlay').classList.add('hidden'); const results = []; let hasSR = false; for (let i = 0; i < count; i++) { const isLastGuarantee = (count === 10 && i === 9 && !hasSR); const m = rollOne(isLastGuarantee); if (m.rarity === 'SR' || m.rarity === 'SSR') hasSR = true; let isDup = false, starUp = false; if (state.owned[m.id]) { isDup = true; if (state.owned[m.id].star < 5) { state.owned[m.id].star += 1; starUp = true; } else { grantExp(m.id, 100); } } else { state.owned[m.id] = { lv:1, star:1, exp:0 }; } results.push({ ...m, isDup, starUp }); } persistSave(); renderGachaResults(results); if (results.some(r => r.rarity === 'SSR')) { spawnConfetti(25); VIB.super(); } }, 1050); }
     function renderGachaResults(results) { document.getElementById('gacha-results-wrap').classList.remove('hidden'); document.getElementById('gacha-results').innerHTML = results.map((m,i) => `<div class="rounded-lg p-2 text-center rarity-${m.rarity} card-reveal" style="animation-delay:${i*0.08}s"><div class="flex justify-between items-center text-[8px] font-black mb-0.5"><span class="${m.rarity==='SSR'?'text-amber-300':m.rarity==='SR'?'text-purple-300':'text-sky-300'}">${m.rarity}</span><span class="px-1 rounded bg-black/40 text-emerald-300">${m.starUp?'升星+1':m.isDup?'EXP+100':'NEW'}</span></div><div class="w-12 h-12 mx-auto">${renderMonsterSVG(m.id)}</div><div class="text-[10px] font-black text-white truncate mt-0.5">${m.name}</div></div>`).join(''); }
 
-    // ========== 戰鬥系統（速度・狀態・命中率） ==========
+    // ========== 戰鬥系統 ==========
     let battle = null, isAuto = false, battleSpeed = 1;
-    function startChapter(chId) { const ch = CHAPTERS.find(x => x.id === chId); if (!ch) return; playStory(ch.preStory, () => initBattle({ title:ch.title, mode:'story', ref:ch, enemies:ch.enemies, reward:ch.reward, expReward:ch.exp, bgKey:ch.bgKey })); }
-    function startArena(arId) { const ar = ARENA_TIERS.find(x => x.id === arId); if (!ar) return; initBattle({ title:`競技場・${ar.name}`, mode:'arena', ref:ar, enemies:ar.enemies, reward:ar.reward, expReward:ar.exp, bgKey:ar.bgKey }); }
+    function startChapter(chId) { const ch = CHAPTERS.find(x => x.id === chId); if (!ch) return; const bgList = CHAPTER_BGS[chId] || ['bg1.png']; const bg = bgList[Math.floor(Math.random() * bgList.length)]; playStory(ch.preStory, () => initBattle({ title:ch.title, mode:'story', ref:ch, enemies:ch.enemies, reward:ch.reward, expReward:ch.exp, bgFile:bg })); }
+    function startArena(arId) { const ar = ARENA_TIERS.find(x => x.id === arId); if (!ar) return; const bg = ARENA_BGS[Math.floor(Math.random() * ARENA_BGS.length)]; initBattle({ title:`競技場・${ar.name}`, mode:'arena', ref:ar, enemies:ar.enemies, reward:ar.reward, expReward:ar.exp, bgFile:bg }); }
     function initBattle(config) {
       const playerTeam = state.team.map(id => { const s = getMonsterStats(id); return { ...s, hp:s.maxHp, maxHp:s.maxHp, energy:2, cds:[0,0,0], status:null, statusTurns:0, atkMod:0, spdMod:0, dmgBoost: s.dmgBoost||0, dmgReduce: s.dmgReduce||0 }; });
       const enemyTeam = config.enemies.map(e => { const s = getMonsterStats(e.id, e.lv, 1); return { ...s, hp:s.maxHp, maxHp:s.maxHp, energy:2, cds:[0,0,0], status:null, statusTurns:0, atkMod:0, spdMod:0, dmgBoost:0, dmgReduce:0 }; });
       battle = { ...config, playerTeam, enemyTeam, pIdx:0, eIdx:0, potions:3, busy:false, ended:false, turnCount:0 };
       switchTab('battle'); document.getElementById('battle-title').textContent = config.title;
-      document.getElementById('stage-bg').innerHTML = getStageBgHTML(config.bgKey || 'arena');
+      applyStageBg(config.bgFile || 'bg1.png');
       updateBattleUI('戰鬥開始！請選擇你的指令。'); startBGM('battle'); if (isAuto) scheduleAutoTurn();
     }
     function getActivePlayer() { return battle.playerTeam[battle.pIdx]; }
@@ -704,46 +786,23 @@
     function triggerAnim(elId, cls) { const el = document.getElementById(elId); el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
     function sleep(ms) { return new Promise(r => setTimeout(r, ms / battleSpeed)); }
 
-    // 計算實際速度（含狀態與 buff/debuff）
     function getEffectiveSpd(m) { let spd = m.spd; if (m.status === 'paralysis') spd *= 0.5; spd *= (1 + m.spdMod * 0.15); return spd; }
-    // 計算實際攻擊（含燒傷）
     function getEffectiveAtk(m) { let atk = m.atk; if (m.status === 'burn') atk *= 0.5; atk *= (1 + m.atkMod * 0.15); return atk; }
-
-    // 命中判定
     function rollHit(sk) { const acc = sk.accuracy !== undefined ? sk.accuracy : 100; return Math.random() * 100 < acc; }
 
-    // 回合開始：狀態結算 + 決定先後
     async function startTurn() {
       if (!battle || battle.ended) return;
       battle.turnCount = (battle.turnCount || 0) + 1;
       const p = getActivePlayer(), e = getActiveEnemy();
-      // 狀態結算
       for (const [mon, side, name] of [[p, 'player', p.name], [e, 'enemy', e.name]]) {
         if (mon.hp <= 0) continue;
-        if (mon.status === 'poison') {
-          const dmg = Math.max(1, Math.round(mon.maxHp / 8));
-          mon.hp = Math.max(0, mon.hp - dmg);
-          spawnDamagePopup(side, `-${dmg} 中毒`, 'text-purple-400');
-          updateBattleUI(`${name} 受到中毒傷害 ${dmg}！`);
-          await sleep(500);
-          if (mon.hp <= 0) { if (side === 'player') { const nextIdx = battle.playerTeam.findIndex(x => x.hp > 0); if (nextIdx === -1) { finishBattle(false); return; } battle.pIdx = nextIdx; updateBattleUI(`${battle.playerTeam[nextIdx].name} 登場支援！`); await sleep(500); } else { await handleEnemyDefeated(); return; } }
-        } else if (mon.status === 'burn') {
-          const dmg = Math.max(1, Math.round(mon.maxHp / 16));
-          mon.hp = Math.max(0, mon.hp - dmg);
-          spawnDamagePopup(side, `-${dmg} 燒傷`, 'text-orange-400');
-          updateBattleUI(`${name} 受到燒傷傷害 ${dmg}！`);
-          await sleep(500);
-          if (mon.hp <= 0) { if (side === 'player') { const nextIdx = battle.playerTeam.findIndex(x => x.hp > 0); if (nextIdx === -1) { finishBattle(false); return; } battle.pIdx = nextIdx; updateBattleUI(`${battle.playerTeam[nextIdx].name} 登場支援！`); await sleep(500); } else { await handleEnemyDefeated(); return; } }
-        } else if (mon.status === 'sleep') {
-          mon.statusTurns -= 1;
-          if (mon.statusTurns <= 0) { mon.status = null; updateBattleUI(`${name} 醒了！`); await sleep(400); }
-        }
+        if (mon.status === 'poison') { const dmg = Math.max(1, Math.round(mon.maxHp / 8)); mon.hp = Math.max(0, mon.hp - dmg); spawnDamagePopup(side, `-${dmg} 中毒`, 'text-purple-400'); updateBattleUI(`${name} 受到中毒傷害 ${dmg}！`); await sleep(500); if (mon.hp <= 0) { if (side === 'player') { const nextIdx = battle.playerTeam.findIndex(x => x.hp > 0); if (nextIdx === -1) { finishBattle(false); return; } battle.pIdx = nextIdx; updateBattleUI(`${battle.playerTeam[nextIdx].name} 登場支援！`); await sleep(500); } else { await handleEnemyDefeated(); return; } } }
+        else if (mon.status === 'burn') { const dmg = Math.max(1, Math.round(mon.maxHp / 16)); mon.hp = Math.max(0, mon.hp - dmg); spawnDamagePopup(side, `-${dmg} 燒傷`, 'text-orange-400'); updateBattleUI(`${name} 受到燒傷傷害 ${dmg}！`); await sleep(500); if (mon.hp <= 0) { if (side === 'player') { const nextIdx = battle.playerTeam.findIndex(x => x.hp > 0); if (nextIdx === -1) { finishBattle(false); return; } battle.pIdx = nextIdx; updateBattleUI(`${battle.playerTeam[nextIdx].name} 登場支援！`); await sleep(500); } else { await handleEnemyDefeated(); return; } } }
+        else if (mon.status === 'sleep') { mon.statusTurns -= 1; if (mon.statusTurns <= 0) { mon.status = null; updateBattleUI(`${name} 醒了！`); await sleep(400); } }
       }
-      // 更新 UI
       updateBattleUI();
     }
 
-    // 玩家出招（含命中判定、速度與先制）
     async function playerUseSkill(skillIdx) {
       if (!battle || battle.busy || battle.ended) return;
       const p = getActivePlayer();
@@ -752,17 +811,7 @@
       setBusy(true);
       const e = getActiveEnemy(), sk = p.skills[skillIdx];
       p.energy = Math.max(0, Math.min(5, p.energy + sk.energy)); if (sk.cd > 0) p.cds[skillIdx] = sk.cd;
-
-      // 命中判定（治療、增益、減益也有命中）
-      if (!rollHit(sk)) {
-        updateBattleUI(`${p.name} 使用了「${sk.name}」，但是 MISS 了！`);
-        spawnDamagePopup('enemy', 'MISS', 'text-slate-400');
-        await sleep(600);
-        p.cds = p.cds.map((c,i) => i === skillIdx ? c : Math.max(0, c-1));
-        await enemyTurn();
-        return;
-      }
-
+      if (!rollHit(sk)) { updateBattleUI(`${p.name} 使用了「${sk.name}」，但是 MISS 了！`); spawnDamagePopup('enemy', 'MISS', 'text-slate-400'); await sleep(600); p.cds = p.cds.map((c,i) => i === skillIdx ? c : Math.max(0, c-1)); await enemyTurn(); return; }
       if (sk.type === 'heal') { const heal = Math.round(p.maxHp * sk.power); p.hp = Math.min(p.maxHp, p.hp + heal); SFX.heal(); VIB.light(); updateBattleUI(`${p.name} 使用了「${sk.name}」，回復了 ${heal} HP！`); playElementSfx(sk.fxKey, 1); const fxDur = playSkillFx(sk.fxKey, sk.fxEmoji, 'player', { type:'heal' }); await sleep(fxDur * 0.6); spawnDamagePopup('player', `+${heal}`, 'text-emerald-300'); await sleep(fxDur * 0.4); }
       if (sk.type === 'buff') { if (sk.buff === 'atk') p.atkMod = Math.min(3, p.atkMod + 1); else p.spdMod = Math.min(3, p.spdMod + 1); SFX.heal(); VIB.light(); updateBattleUI(`${p.name} 使用了「${sk.name}」，${sk.buff==='atk'?'攻擊':'速度'}提升了！`); playElementSfx(sk.fxKey, 1); const fxDur = playSkillFx(sk.fxKey, sk.fxEmoji, 'player', { type:'buff' }); await sleep(fxDur * 0.6); spawnDamagePopup('player', `+${sk.buff==='atk'?'攻':'速'}`, 'text-amber-300'); await sleep(fxDur * 0.4); }
       if (sk.type === 'debuff') { if (sk.debuff === 'atk') e.atkMod = Math.max(-3, e.atkMod - 1); else e.spdMod = Math.max(-3, e.spdMod - 1); SFX.hit(); VIB.light(); updateBattleUI(`${p.name} 使用了「${sk.name}」，${e.name} 的${sk.debuff==='atk'?'攻擊':'速度'}下降了！`); playElementSfx(sk.fxKey, 1); const fxDur = playSkillFx(sk.fxKey, sk.fxEmoji, 'enemy', { type:'debuff', status: sk.status }); await sleep(fxDur * 0.6); spawnDamagePopup('enemy', `-${sk.debuff==='atk'?'攻':'速'}`, 'text-rose-400'); await sleep(fxDur * 0.4); if (sk.status && Math.random() < (sk.chance||0.5) && !e.status) { applyStatus(e, sk.status); updateBattleUI(`${e.name} 陷入${statusLabel(sk.status)}！`); } }
@@ -777,14 +826,7 @@
       if (e.status === 'sleep') { updateBattleUI(`${e.name} 正在沉睡！`); await sleep(500); setBusy(false); if (isAuto) scheduleAutoTurn(); return; }
       if (e.status === 'paralysis' && Math.random() < 0.25) { updateBattleUI(`${e.name} 麻痺了，無法行動！`); await sleep(500); setBusy(false); if (isAuto) scheduleAutoTurn(); return; }
       const sk = e.skills[Math.floor(Math.random() * e.skills.length)];
-      // 命中判定
-      if (!rollHit(sk)) {
-        updateBattleUI(`${e.name} 使用了「${sk.name}」，但是 MISS 了！`);
-        spawnDamagePopup('player', 'MISS', 'text-slate-400');
-        await sleep(600);
-        setBusy(false); if (isAuto) scheduleAutoTurn();
-        return;
-      }
+      if (!rollHit(sk)) { updateBattleUI(`${e.name} 使用了「${sk.name}」，但是 MISS 了！`); spawnDamagePopup('player', 'MISS', 'text-slate-400'); await sleep(600); setBusy(false); if (isAuto) scheduleAutoTurn(); return; }
       const mult = typeMultiplier(sk.category, p.types); const isSuper = mult > 1; const reduce = 1 - (p.dmgReduce || 0); const atk = getEffectiveAtk(e); const dmg = Math.max(6, Math.round(atk * sk.power * mult * reduce * (0.9 + Math.random()*0.2)));
       triggerAnim('enemy-sprite','anim-lunge-enemy'); const fxDur = playSkillFx(sk.fxKey, sk.fxEmoji, 'player', { type:'dmg', isSuper, status: sk.status }); playElementSfx(sk.fxKey, mult); await sleep(fxDur * 0.18);
       p.hp = Math.max(0, p.hp - dmg); hitStop(document.getElementById('battle-field'), 50); triggerAnim('player-sprite','anim-hit'); SFX.hit(); VIB.medium(); await sleep(fxDur * 0.42);
