@@ -4,10 +4,1984 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>星塵紀元：精靈對決 | 場景背景版</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style id="offline-tailwind">
+/*! tailwindcss v4.1.10 | MIT License | https://tailwindcss.com */
+@layer properties;
+@layer theme, base, components, utilities;
+@layer theme {
+  :root, :host {
+    --font-sans: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
+      "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
+      "Courier New", monospace;
+    --color-red-300: oklch(80.8% 0.114 19.571);
+    --color-red-400: oklch(70.4% 0.191 22.216);
+    --color-red-500: oklch(63.7% 0.237 25.331);
+    --color-orange-200: oklch(90.1% 0.076 70.697);
+    --color-orange-300: oklch(83.7% 0.128 66.29);
+    --color-orange-400: oklch(75% 0.183 55.934);
+    --color-orange-500: oklch(70.5% 0.213 47.604);
+    --color-orange-900: oklch(40.8% 0.123 38.172);
+    --color-amber-200: oklch(92.4% 0.12 95.746);
+    --color-amber-300: oklch(87.9% 0.169 91.605);
+    --color-amber-400: oklch(82.8% 0.189 84.429);
+    --color-amber-500: oklch(76.9% 0.188 70.08);
+    --color-amber-600: oklch(66.6% 0.179 58.318);
+    --color-yellow-100: oklch(97.3% 0.071 103.193);
+    --color-yellow-300: oklch(90.5% 0.182 98.111);
+    --color-yellow-400: oklch(85.2% 0.199 91.936);
+    --color-yellow-500: oklch(79.5% 0.184 86.047);
+    --color-lime-300: oklch(89.7% 0.196 126.665);
+    --color-lime-400: oklch(84.1% 0.238 128.85);
+    --color-lime-500: oklch(76.8% 0.233 130.85);
+    --color-emerald-200: oklch(90.5% 0.093 164.15);
+    --color-emerald-300: oklch(84.5% 0.143 164.978);
+    --color-emerald-400: oklch(76.5% 0.177 163.223);
+    --color-emerald-500: oklch(69.6% 0.17 162.48);
+    --color-emerald-900: oklch(37.8% 0.077 168.94);
+    --color-teal-300: oklch(85.5% 0.138 181.071);
+    --color-cyan-300: oklch(86.5% 0.127 207.078);
+    --color-cyan-400: oklch(78.9% 0.154 211.53);
+    --color-cyan-500: oklch(71.5% 0.143 215.221);
+    --color-sky-200: oklch(90.1% 0.058 230.902);
+    --color-sky-300: oklch(82.8% 0.111 230.318);
+    --color-sky-400: oklch(74.6% 0.16 232.661);
+    --color-sky-500: oklch(68.5% 0.169 237.323);
+    --color-sky-900: oklch(39.1% 0.09 240.876);
+    --color-indigo-100: oklch(93% 0.034 272.788);
+    --color-indigo-200: oklch(87% 0.065 274.039);
+    --color-indigo-300: oklch(78.5% 0.115 274.713);
+    --color-indigo-400: oklch(67.3% 0.182 276.935);
+    --color-indigo-500: oklch(58.5% 0.233 277.117);
+    --color-indigo-900: oklch(35.9% 0.144 278.697);
+    --color-violet-300: oklch(81.1% 0.111 293.571);
+    --color-violet-400: oklch(70.2% 0.183 293.541);
+    --color-violet-500: oklch(60.6% 0.25 292.717);
+    --color-purple-200: oklch(90.2% 0.063 306.703);
+    --color-purple-300: oklch(82.7% 0.119 306.383);
+    --color-purple-400: oklch(71.4% 0.203 305.504);
+    --color-purple-500: oklch(62.7% 0.265 303.9);
+    --color-fuchsia-200: oklch(90.3% 0.076 319.62);
+    --color-fuchsia-300: oklch(83.3% 0.145 321.434);
+    --color-fuchsia-400: oklch(74% 0.238 322.16);
+    --color-pink-300: oklch(82.3% 0.12 346.018);
+    --color-pink-400: oklch(71.8% 0.202 349.761);
+    --color-pink-500: oklch(65.6% 0.241 354.308);
+    --color-rose-200: oklch(89.2% 0.058 10.001);
+    --color-rose-300: oklch(81% 0.117 11.638);
+    --color-rose-400: oklch(71.2% 0.194 13.428);
+    --color-rose-500: oklch(64.5% 0.246 16.439);
+    --color-rose-600: oklch(58.6% 0.253 17.585);
+    --color-rose-800: oklch(45.5% 0.188 13.697);
+    --color-rose-900: oklch(41% 0.159 10.272);
+    --color-slate-100: oklch(96.8% 0.007 247.896);
+    --color-slate-200: oklch(92.9% 0.013 255.508);
+    --color-slate-300: oklch(86.9% 0.022 252.894);
+    --color-slate-400: oklch(70.4% 0.04 256.788);
+    --color-slate-500: oklch(55.4% 0.046 257.417);
+    --color-slate-600: oklch(44.6% 0.043 257.281);
+    --color-slate-700: oklch(37.2% 0.044 257.287);
+    --color-slate-800: oklch(27.9% 0.041 260.031);
+    --color-slate-900: oklch(20.8% 0.042 265.755);
+    --color-slate-950: oklch(12.9% 0.042 264.695);
+    --color-zinc-200: oklch(92% 0.004 286.32);
+    --color-zinc-300: oklch(87.1% 0.006 286.286);
+    --color-zinc-400: oklch(70.5% 0.015 286.067);
+    --color-stone-300: oklch(86.9% 0.005 56.366);
+    --color-stone-400: oklch(70.9% 0.01 56.259);
+    --color-stone-500: oklch(55.3% 0.013 58.071);
+    --color-black: #000;
+    --color-white: #fff;
+    --spacing: 0.25rem;
+    --container-sm: 24rem;
+    --container-md: 28rem;
+    --container-lg: 32rem;
+    --container-2xl: 42rem;
+    --container-3xl: 48rem;
+    --container-6xl: 72rem;
+    --text-xs: 0.75rem;
+    --text-xs--line-height: calc(1 / 0.75);
+    --text-sm: 0.875rem;
+    --text-sm--line-height: calc(1.25 / 0.875);
+    --text-base: 1rem;
+    --text-base--line-height: calc(1.5 / 1);
+    --text-lg: 1.125rem;
+    --text-lg--line-height: calc(1.75 / 1.125);
+    --text-xl: 1.25rem;
+    --text-xl--line-height: calc(1.75 / 1.25);
+    --text-3xl: 1.875rem;
+    --text-3xl--line-height: calc(2.25 / 1.875);
+    --text-4xl: 2.25rem;
+    --text-4xl--line-height: calc(2.5 / 2.25);
+    --text-5xl: 3rem;
+    --text-5xl--line-height: 1;
+    --font-weight-medium: 500;
+    --font-weight-bold: 700;
+    --font-weight-black: 900;
+    --tracking-wide: 0.025em;
+    --tracking-widest: 0.1em;
+    --leading-relaxed: 1.625;
+    --radius-md: 0.375rem;
+    --radius-lg: 0.5rem;
+    --radius-xl: 0.75rem;
+    --radius-2xl: 1rem;
+    --ease-out: cubic-bezier(0, 0, 0.2, 1);
+    --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+    --animate-pulse: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    --blur-sm: 8px;
+    --default-transition-duration: 150ms;
+    --default-transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    --default-font-family: var(--font-sans);
+    --default-mono-font-family: var(--font-mono);
+  }
+}
+@layer base {
+  *, ::after, ::before, ::backdrop, ::file-selector-button {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0 solid;
+  }
+  html, :host {
+    line-height: 1.5;
+    -webkit-text-size-adjust: 100%;
+    tab-size: 4;
+    font-family: var(--default-font-family, ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji");
+    font-feature-settings: var(--default-font-feature-settings, normal);
+    font-variation-settings: var(--default-font-variation-settings, normal);
+    -webkit-tap-highlight-color: transparent;
+  }
+  hr {
+    height: 0;
+    color: inherit;
+    border-top-width: 1px;
+  }
+  abbr:where([title]) {
+    -webkit-text-decoration: underline dotted;
+    text-decoration: underline dotted;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-size: inherit;
+    font-weight: inherit;
+  }
+  a {
+    color: inherit;
+    -webkit-text-decoration: inherit;
+    text-decoration: inherit;
+  }
+  b, strong {
+    font-weight: bolder;
+  }
+  code, kbd, samp, pre {
+    font-family: var(--default-mono-font-family, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace);
+    font-feature-settings: var(--default-mono-font-feature-settings, normal);
+    font-variation-settings: var(--default-mono-font-variation-settings, normal);
+    font-size: 1em;
+  }
+  small {
+    font-size: 80%;
+  }
+  sub, sup {
+    font-size: 75%;
+    line-height: 0;
+    position: relative;
+    vertical-align: baseline;
+  }
+  sub {
+    bottom: -0.25em;
+  }
+  sup {
+    top: -0.5em;
+  }
+  table {
+    text-indent: 0;
+    border-color: inherit;
+    border-collapse: collapse;
+  }
+  :-moz-focusring {
+    outline: auto;
+  }
+  progress {
+    vertical-align: baseline;
+  }
+  summary {
+    display: list-item;
+  }
+  ol, ul, menu {
+    list-style: none;
+  }
+  img, svg, video, canvas, audio, iframe, embed, object {
+    display: block;
+    vertical-align: middle;
+  }
+  img, video {
+    max-width: 100%;
+    height: auto;
+  }
+  button, input, select, optgroup, textarea, ::file-selector-button {
+    font: inherit;
+    font-feature-settings: inherit;
+    font-variation-settings: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+    border-radius: 0;
+    background-color: transparent;
+    opacity: 1;
+  }
+  :where(select:is([multiple], [size])) optgroup {
+    font-weight: bolder;
+  }
+  :where(select:is([multiple], [size])) optgroup option {
+    padding-inline-start: 20px;
+  }
+  ::file-selector-button {
+    margin-inline-end: 4px;
+  }
+  ::placeholder {
+    opacity: 1;
+  }
+  @supports (not (-webkit-appearance: -apple-pay-button))  or (contain-intrinsic-size: 1px) {
+    ::placeholder {
+      color: currentcolor;
+      @supports (color: color-mix(in lab, red, red)) {
+        color: color-mix(in oklab, currentcolor 50%, transparent);
+      }
+    }
+  }
+  textarea {
+    resize: vertical;
+  }
+  ::-webkit-search-decoration {
+    -webkit-appearance: none;
+  }
+  ::-webkit-date-and-time-value {
+    min-height: 1lh;
+    text-align: inherit;
+  }
+  ::-webkit-datetime-edit {
+    display: inline-flex;
+  }
+  ::-webkit-datetime-edit-fields-wrapper {
+    padding: 0;
+  }
+  ::-webkit-datetime-edit, ::-webkit-datetime-edit-year-field, ::-webkit-datetime-edit-month-field, ::-webkit-datetime-edit-day-field, ::-webkit-datetime-edit-hour-field, ::-webkit-datetime-edit-minute-field, ::-webkit-datetime-edit-second-field, ::-webkit-datetime-edit-millisecond-field, ::-webkit-datetime-edit-meridiem-field {
+    padding-block: 0;
+  }
+  :-moz-ui-invalid {
+    box-shadow: none;
+  }
+  button, input:where([type="button"], [type="reset"], [type="submit"]), ::file-selector-button {
+    appearance: button;
+  }
+  ::-webkit-inner-spin-button, ::-webkit-outer-spin-button {
+    height: auto;
+  }
+  [hidden]:where(:not([hidden="until-found"])) {
+    display: none !important;
+  }
+}
+@layer utilities {
+  .pointer-events-none {
+    pointer-events: none;
+  }
+  .absolute {
+    position: absolute;
+  }
+  .fixed {
+    position: fixed;
+  }
+  .relative {
+    position: relative;
+  }
+  .static {
+    position: static;
+  }
+  .inset-0 {
+    inset: calc(var(--spacing) * 0);
+  }
+  .top-1 {
+    top: calc(var(--spacing) * 1);
+  }
+  .right-1 {
+    right: calc(var(--spacing) * 1);
+  }
+  .z-10 {
+    z-index: 10;
+  }
+  .z-20 {
+    z-index: 20;
+  }
+  .z-30 {
+    z-index: 30;
+  }
+  .z-50 {
+    z-index: 50;
+  }
+  .z-\[56\] {
+    z-index: 56;
+  }
+  .z-\[60\] {
+    z-index: 60;
+  }
+  .z-\[65\] {
+    z-index: 65;
+  }
+  .z-\[70\] {
+    z-index: 70;
+  }
+  .mx-4 {
+    margin-inline: calc(var(--spacing) * 4);
+  }
+  .mx-auto {
+    margin-inline: auto;
+  }
+  .my-0\.5 {
+    margin-block: calc(var(--spacing) * 0.5);
+  }
+  .mt-0\.5 {
+    margin-top: calc(var(--spacing) * 0.5);
+  }
+  .mt-1 {
+    margin-top: calc(var(--spacing) * 1);
+  }
+  .mt-2 {
+    margin-top: calc(var(--spacing) * 2);
+  }
+  .mt-3 {
+    margin-top: calc(var(--spacing) * 3);
+  }
+  .mt-4 {
+    margin-top: calc(var(--spacing) * 4);
+  }
+  .mb-0\.5 {
+    margin-bottom: calc(var(--spacing) * 0.5);
+  }
+  .mb-1 {
+    margin-bottom: calc(var(--spacing) * 1);
+  }
+  .mb-1\.5 {
+    margin-bottom: calc(var(--spacing) * 1.5);
+  }
+  .mb-2 {
+    margin-bottom: calc(var(--spacing) * 2);
+  }
+  .mb-3 {
+    margin-bottom: calc(var(--spacing) * 3);
+  }
+  .mb-4 {
+    margin-bottom: calc(var(--spacing) * 4);
+  }
+  .line-clamp-1 {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 1;
+  }
+  .flex {
+    display: flex;
+  }
+  .grid {
+    display: grid;
+  }
+  .hidden {
+    display: none;
+  }
+  .h-2 {
+    height: calc(var(--spacing) * 2);
+  }
+  .h-3 {
+    height: calc(var(--spacing) * 3);
+  }
+  .h-3\.5 {
+    height: calc(var(--spacing) * 3.5);
+  }
+  .h-4 {
+    height: calc(var(--spacing) * 4);
+  }
+  .h-6 {
+    height: calc(var(--spacing) * 6);
+  }
+  .h-7 {
+    height: calc(var(--spacing) * 7);
+  }
+  .h-9 {
+    height: calc(var(--spacing) * 9);
+  }
+  .h-12 {
+    height: calc(var(--spacing) * 12);
+  }
+  .h-14 {
+    height: calc(var(--spacing) * 14);
+  }
+  .h-16 {
+    height: calc(var(--spacing) * 16);
+  }
+  .h-20 {
+    height: calc(var(--spacing) * 20);
+  }
+  .h-24 {
+    height: calc(var(--spacing) * 24);
+  }
+  .h-full {
+    height: 100%;
+  }
+  .max-h-\[85vh\] {
+    max-height: 85vh;
+  }
+  .max-h-\[92vh\] {
+    max-height: 92vh;
+  }
+  .min-h-0 {
+    min-height: calc(var(--spacing) * 0);
+  }
+  .min-h-\[34px\] {
+    min-height: 34px;
+  }
+  .min-h-\[68px\] {
+    min-height: 68px;
+  }
+  .min-h-\[72px\] {
+    min-height: 72px;
+  }
+  .w-1 {
+    width: calc(var(--spacing) * 1);
+  }
+  .w-3 {
+    width: calc(var(--spacing) * 3);
+  }
+  .w-3\.5 {
+    width: calc(var(--spacing) * 3.5);
+  }
+  .w-4 {
+    width: calc(var(--spacing) * 4);
+  }
+  .w-7 {
+    width: calc(var(--spacing) * 7);
+  }
+  .w-9 {
+    width: calc(var(--spacing) * 9);
+  }
+  .w-12 {
+    width: calc(var(--spacing) * 12);
+  }
+  .w-14 {
+    width: calc(var(--spacing) * 14);
+  }
+  .w-16 {
+    width: calc(var(--spacing) * 16);
+  }
+  .w-20 {
+    width: calc(var(--spacing) * 20);
+  }
+  .w-24 {
+    width: calc(var(--spacing) * 24);
+  }
+  .w-\[52\%\] {
+    width: 52%;
+  }
+  .w-full {
+    width: 100%;
+  }
+  .max-w-2xl {
+    max-width: var(--container-2xl);
+  }
+  .max-w-3xl {
+    max-width: var(--container-3xl);
+  }
+  .max-w-6xl {
+    max-width: var(--container-6xl);
+  }
+  .max-w-lg {
+    max-width: var(--container-lg);
+  }
+  .max-w-md {
+    max-width: var(--container-md);
+  }
+  .max-w-sm {
+    max-width: var(--container-sm);
+  }
+  .min-w-0 {
+    min-width: calc(var(--spacing) * 0);
+  }
+  .flex-1 {
+    flex: 1;
+  }
+  .shrink-0 {
+    flex-shrink: 0;
+  }
+  .grow {
+    flex-grow: 1;
+  }
+  .transform {
+    transform: var(--tw-rotate-x,) var(--tw-rotate-y,) var(--tw-rotate-z,) var(--tw-skew-x,) var(--tw-skew-y,);
+  }
+  .animate-pulse {
+    animation: var(--animate-pulse);
+  }
+  .cursor-not-allowed {
+    cursor: not-allowed;
+  }
+  .cursor-pointer {
+    cursor: pointer;
+  }
+  .grid-cols-1 {
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+  }
+  .grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .grid-cols-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .grid-cols-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .flex-col {
+    flex-direction: column;
+  }
+  .flex-wrap {
+    flex-wrap: wrap;
+  }
+  .items-center {
+    align-items: center;
+  }
+  .items-end {
+    align-items: flex-end;
+  }
+  .items-start {
+    align-items: flex-start;
+  }
+  .justify-between {
+    justify-content: space-between;
+  }
+  .justify-center {
+    justify-content: center;
+  }
+  .justify-end {
+    justify-content: flex-end;
+  }
+  .justify-start {
+    justify-content: flex-start;
+  }
+  .gap-0\.5 {
+    gap: calc(var(--spacing) * 0.5);
+  }
+  .gap-1 {
+    gap: calc(var(--spacing) * 1);
+  }
+  .gap-1\.5 {
+    gap: calc(var(--spacing) * 1.5);
+  }
+  .gap-2 {
+    gap: calc(var(--spacing) * 2);
+  }
+  .gap-3 {
+    gap: calc(var(--spacing) * 3);
+  }
+  .space-y-1 {
+    :where(& > :not(:last-child)) {
+      --tw-space-y-reverse: 0;
+      margin-block-start: calc(calc(var(--spacing) * 1) * var(--tw-space-y-reverse));
+      margin-block-end: calc(calc(var(--spacing) * 1) * calc(1 - var(--tw-space-y-reverse)));
+    }
+  }
+  .space-y-1\.5 {
+    :where(& > :not(:last-child)) {
+      --tw-space-y-reverse: 0;
+      margin-block-start: calc(calc(var(--spacing) * 1.5) * var(--tw-space-y-reverse));
+      margin-block-end: calc(calc(var(--spacing) * 1.5) * calc(1 - var(--tw-space-y-reverse)));
+    }
+  }
+  .space-y-2 {
+    :where(& > :not(:last-child)) {
+      --tw-space-y-reverse: 0;
+      margin-block-start: calc(calc(var(--spacing) * 2) * var(--tw-space-y-reverse));
+      margin-block-end: calc(calc(var(--spacing) * 2) * calc(1 - var(--tw-space-y-reverse)));
+    }
+  }
+  .space-y-3 {
+    :where(& > :not(:last-child)) {
+      --tw-space-y-reverse: 0;
+      margin-block-start: calc(calc(var(--spacing) * 3) * var(--tw-space-y-reverse));
+      margin-block-end: calc(calc(var(--spacing) * 3) * calc(1 - var(--tw-space-y-reverse)));
+    }
+  }
+  .self-start {
+    align-self: flex-start;
+  }
+  .truncate {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .overflow-hidden {
+    overflow: hidden;
+  }
+  .overflow-x-auto {
+    overflow-x: auto;
+  }
+  .overflow-y-auto {
+    overflow-y: auto;
+  }
+  .rounded {
+    border-radius: 0.25rem;
+  }
+  .rounded-2xl {
+    border-radius: var(--radius-2xl);
+  }
+  .rounded-full {
+    border-radius: calc(infinity * 1px);
+  }
+  .rounded-lg {
+    border-radius: var(--radius-lg);
+  }
+  .rounded-md {
+    border-radius: var(--radius-md);
+  }
+  .rounded-xl {
+    border-radius: var(--radius-xl);
+  }
+  .border {
+    border-style: var(--tw-border-style);
+    border-width: 1px;
+  }
+  .border-2 {
+    border-style: var(--tw-border-style);
+    border-width: 2px;
+  }
+  .border-t {
+    border-top-style: var(--tw-border-style);
+    border-top-width: 1px;
+  }
+  .border-b {
+    border-bottom-style: var(--tw-border-style);
+    border-bottom-width: 1px;
+  }
+  .border-dashed {
+    --tw-border-style: dashed;
+    border-style: dashed;
+  }
+  .border-amber-400\/30 {
+    border-color: color-mix(in srgb, oklch(82.8% 0.189 84.429) 30%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-amber-400) 30%, transparent);
+    }
+  }
+  .border-amber-400\/40 {
+    border-color: color-mix(in srgb, oklch(82.8% 0.189 84.429) 40%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-amber-400) 40%, transparent);
+    }
+  }
+  .border-amber-400\/50 {
+    border-color: color-mix(in srgb, oklch(82.8% 0.189 84.429) 50%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-amber-400) 50%, transparent);
+    }
+  }
+  .border-amber-500\/50 {
+    border-color: color-mix(in srgb, oklch(76.9% 0.188 70.08) 50%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-amber-500) 50%, transparent);
+    }
+  }
+  .border-cyan-400\/50 {
+    border-color: color-mix(in srgb, oklch(78.9% 0.154 211.53) 50%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-cyan-400) 50%, transparent);
+    }
+  }
+  .border-emerald-400\/40 {
+    border-color: color-mix(in srgb, oklch(76.5% 0.177 163.223) 40%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-emerald-400) 40%, transparent);
+    }
+  }
+  .border-emerald-400\/50 {
+    border-color: color-mix(in srgb, oklch(76.5% 0.177 163.223) 50%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-emerald-400) 50%, transparent);
+    }
+  }
+  .border-fuchsia-300\/50 {
+    border-color: color-mix(in srgb, oklch(83.3% 0.145 321.434) 50%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-fuchsia-300) 50%, transparent);
+    }
+  }
+  .border-indigo-300\/50 {
+    border-color: color-mix(in srgb, oklch(78.5% 0.115 274.713) 50%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-indigo-300) 50%, transparent);
+    }
+  }
+  .border-indigo-400\/25 {
+    border-color: color-mix(in srgb, oklch(67.3% 0.182 276.935) 25%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-indigo-400) 25%, transparent);
+    }
+  }
+  .border-indigo-400\/30 {
+    border-color: color-mix(in srgb, oklch(67.3% 0.182 276.935) 30%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-indigo-400) 30%, transparent);
+    }
+  }
+  .border-indigo-400\/40 {
+    border-color: color-mix(in srgb, oklch(67.3% 0.182 276.935) 40%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-indigo-400) 40%, transparent);
+    }
+  }
+  .border-indigo-400\/45 {
+    border-color: color-mix(in srgb, oklch(67.3% 0.182 276.935) 45%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-indigo-400) 45%, transparent);
+    }
+  }
+  .border-indigo-400\/50 {
+    border-color: color-mix(in srgb, oklch(67.3% 0.182 276.935) 50%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-indigo-400) 50%, transparent);
+    }
+  }
+  .border-lime-400\/50 {
+    border-color: color-mix(in srgb, oklch(84.1% 0.238 128.85) 50%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-lime-400) 50%, transparent);
+    }
+  }
+  .border-orange-400\/40 {
+    border-color: color-mix(in srgb, oklch(75% 0.183 55.934) 40%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-orange-400) 40%, transparent);
+    }
+  }
+  .border-orange-400\/50 {
+    border-color: color-mix(in srgb, oklch(75% 0.183 55.934) 50%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-orange-400) 50%, transparent);
+    }
+  }
+  .border-pink-400\/50 {
+    border-color: color-mix(in srgb, oklch(71.8% 0.202 349.761) 50%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-pink-400) 50%, transparent);
+    }
+  }
+  .border-purple-400\/50 {
+    border-color: color-mix(in srgb, oklch(71.4% 0.203 305.504) 50%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-purple-400) 50%, transparent);
+    }
+  }
+  .border-red-400\/50 {
+    border-color: color-mix(in srgb, oklch(70.4% 0.191 22.216) 50%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-red-400) 50%, transparent);
+    }
+  }
+  .border-rose-400\/30 {
+    border-color: color-mix(in srgb, oklch(71.2% 0.194 13.428) 30%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-rose-400) 30%, transparent);
+    }
+  }
+  .border-rose-400\/35 {
+    border-color: color-mix(in srgb, oklch(71.2% 0.194 13.428) 35%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-rose-400) 35%, transparent);
+    }
+  }
+  .border-rose-400\/40 {
+    border-color: color-mix(in srgb, oklch(71.2% 0.194 13.428) 40%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-rose-400) 40%, transparent);
+    }
+  }
+  .border-rose-400\/50 {
+    border-color: color-mix(in srgb, oklch(71.2% 0.194 13.428) 50%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-rose-400) 50%, transparent);
+    }
+  }
+  .border-sky-400\/40 {
+    border-color: color-mix(in srgb, oklch(74.6% 0.16 232.661) 40%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-sky-400) 40%, transparent);
+    }
+  }
+  .border-sky-400\/50 {
+    border-color: color-mix(in srgb, oklch(74.6% 0.16 232.661) 50%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-sky-400) 50%, transparent);
+    }
+  }
+  .border-slate-400\/50 {
+    border-color: color-mix(in srgb, oklch(70.4% 0.04 256.788) 50%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-slate-400) 50%, transparent);
+    }
+  }
+  .border-slate-500\/50 {
+    border-color: color-mix(in srgb, oklch(55.4% 0.046 257.417) 50%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-slate-500) 50%, transparent);
+    }
+  }
+  .border-slate-600 {
+    border-color: var(--color-slate-600);
+  }
+  .border-slate-700 {
+    border-color: var(--color-slate-700);
+  }
+  .border-slate-700\/60 {
+    border-color: color-mix(in srgb, oklch(37.2% 0.044 257.287) 60%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-slate-700) 60%, transparent);
+    }
+  }
+  .border-slate-800 {
+    border-color: var(--color-slate-800);
+  }
+  .border-stone-400\/50 {
+    border-color: color-mix(in srgb, oklch(70.9% 0.01 56.259) 50%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-stone-400) 50%, transparent);
+    }
+  }
+  .border-violet-400\/50 {
+    border-color: color-mix(in srgb, oklch(70.2% 0.183 293.541) 50%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-violet-400) 50%, transparent);
+    }
+  }
+  .border-yellow-400\/50 {
+    border-color: color-mix(in srgb, oklch(85.2% 0.199 91.936) 50%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-yellow-400) 50%, transparent);
+    }
+  }
+  .border-zinc-300\/50 {
+    border-color: color-mix(in srgb, oklch(87.1% 0.006 286.286) 50%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-zinc-300) 50%, transparent);
+    }
+  }
+  .bg-amber-600\/25 {
+    background-color: color-mix(in srgb, oklch(66.6% 0.179 58.318) 25%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-amber-600) 25%, transparent);
+    }
+  }
+  .bg-black\/40 {
+    background-color: color-mix(in srgb, #000 40%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-black) 40%, transparent);
+    }
+  }
+  .bg-black\/75 {
+    background-color: color-mix(in srgb, #000 75%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-black) 75%, transparent);
+    }
+  }
+  .bg-black\/80 {
+    background-color: color-mix(in srgb, #000 80%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-black) 80%, transparent);
+    }
+  }
+  .bg-black\/85 {
+    background-color: color-mix(in srgb, #000 85%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-black) 85%, transparent);
+    }
+  }
+  .bg-cyan-500\/25 {
+    background-color: color-mix(in srgb, oklch(71.5% 0.143 215.221) 25%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-cyan-500) 25%, transparent);
+    }
+  }
+  .bg-emerald-500 {
+    background-color: var(--color-emerald-500);
+  }
+  .bg-emerald-500\/25 {
+    background-color: color-mix(in srgb, oklch(69.6% 0.17 162.48) 25%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-emerald-500) 25%, transparent);
+    }
+  }
+  .bg-emerald-900\/30 {
+    background-color: color-mix(in srgb, oklch(37.8% 0.077 168.94) 30%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-emerald-900) 30%, transparent);
+    }
+  }
+  .bg-fuchsia-400\/25 {
+    background-color: color-mix(in srgb, oklch(74% 0.238 322.16) 25%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-fuchsia-400) 25%, transparent);
+    }
+  }
+  .bg-indigo-400\/25 {
+    background-color: color-mix(in srgb, oklch(67.3% 0.182 276.935) 25%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-indigo-400) 25%, transparent);
+    }
+  }
+  .bg-indigo-500\/20 {
+    background-color: color-mix(in srgb, oklch(58.5% 0.233 277.117) 20%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-indigo-500) 20%, transparent);
+    }
+  }
+  .bg-indigo-500\/25 {
+    background-color: color-mix(in srgb, oklch(58.5% 0.233 277.117) 25%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-indigo-500) 25%, transparent);
+    }
+  }
+  .bg-indigo-900\/40 {
+    background-color: color-mix(in srgb, oklch(35.9% 0.144 278.697) 40%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-indigo-900) 40%, transparent);
+    }
+  }
+  .bg-lime-500\/25 {
+    background-color: color-mix(in srgb, oklch(76.8% 0.233 130.85) 25%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-lime-500) 25%, transparent);
+    }
+  }
+  .bg-orange-500\/25 {
+    background-color: color-mix(in srgb, oklch(70.5% 0.213 47.604) 25%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-orange-500) 25%, transparent);
+    }
+  }
+  .bg-orange-900\/30 {
+    background-color: color-mix(in srgb, oklch(40.8% 0.123 38.172) 30%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-orange-900) 30%, transparent);
+    }
+  }
+  .bg-pink-500\/25 {
+    background-color: color-mix(in srgb, oklch(65.6% 0.241 354.308) 25%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-pink-500) 25%, transparent);
+    }
+  }
+  .bg-purple-500\/25 {
+    background-color: color-mix(in srgb, oklch(62.7% 0.265 303.9) 25%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-purple-500) 25%, transparent);
+    }
+  }
+  .bg-red-500\/25 {
+    background-color: color-mix(in srgb, oklch(63.7% 0.237 25.331) 25%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-red-500) 25%, transparent);
+    }
+  }
+  .bg-rose-500\/25 {
+    background-color: color-mix(in srgb, oklch(64.5% 0.246 16.439) 25%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-rose-500) 25%, transparent);
+    }
+  }
+  .bg-rose-600 {
+    background-color: var(--color-rose-600);
+  }
+  .bg-rose-900\/30 {
+    background-color: color-mix(in srgb, oklch(41% 0.159 10.272) 30%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-rose-900) 30%, transparent);
+    }
+  }
+  .bg-rose-900\/70 {
+    background-color: color-mix(in srgb, oklch(41% 0.159 10.272) 70%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-rose-900) 70%, transparent);
+    }
+  }
+  .bg-sky-500\/25 {
+    background-color: color-mix(in srgb, oklch(68.5% 0.169 237.323) 25%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-sky-500) 25%, transparent);
+    }
+  }
+  .bg-sky-900\/30 {
+    background-color: color-mix(in srgb, oklch(39.1% 0.09 240.876) 30%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-sky-900) 30%, transparent);
+    }
+  }
+  .bg-slate-500\/25 {
+    background-color: color-mix(in srgb, oklch(55.4% 0.046 257.417) 25%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-slate-500) 25%, transparent);
+    }
+  }
+  .bg-slate-700 {
+    background-color: var(--color-slate-700);
+  }
+  .bg-slate-700\/40 {
+    background-color: color-mix(in srgb, oklch(37.2% 0.044 257.287) 40%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-slate-700) 40%, transparent);
+    }
+  }
+  .bg-slate-800 {
+    background-color: var(--color-slate-800);
+  }
+  .bg-slate-900\/50 {
+    background-color: color-mix(in srgb, oklch(20.8% 0.042 265.755) 50%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-slate-900) 50%, transparent);
+    }
+  }
+  .bg-slate-900\/60 {
+    background-color: color-mix(in srgb, oklch(20.8% 0.042 265.755) 60%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-slate-900) 60%, transparent);
+    }
+  }
+  .bg-slate-900\/70 {
+    background-color: color-mix(in srgb, oklch(20.8% 0.042 265.755) 70%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-slate-900) 70%, transparent);
+    }
+  }
+  .bg-slate-900\/80 {
+    background-color: color-mix(in srgb, oklch(20.8% 0.042 265.755) 80%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-slate-900) 80%, transparent);
+    }
+  }
+  .bg-slate-900\/90 {
+    background-color: color-mix(in srgb, oklch(20.8% 0.042 265.755) 90%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-slate-900) 90%, transparent);
+    }
+  }
+  .bg-slate-950\/60 {
+    background-color: color-mix(in srgb, oklch(12.9% 0.042 264.695) 60%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-slate-950) 60%, transparent);
+    }
+  }
+  .bg-slate-950\/95 {
+    background-color: color-mix(in srgb, oklch(12.9% 0.042 264.695) 95%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-slate-950) 95%, transparent);
+    }
+  }
+  .bg-stone-500\/25 {
+    background-color: color-mix(in srgb, oklch(55.3% 0.013 58.071) 25%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-stone-500) 25%, transparent);
+    }
+  }
+  .bg-violet-500\/25 {
+    background-color: color-mix(in srgb, oklch(60.6% 0.25 292.717) 25%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-violet-500) 25%, transparent);
+    }
+  }
+  .bg-yellow-500\/25 {
+    background-color: color-mix(in srgb, oklch(79.5% 0.184 86.047) 25%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-yellow-500) 25%, transparent);
+    }
+  }
+  .bg-zinc-400\/25 {
+    background-color: color-mix(in srgb, oklch(70.5% 0.015 286.067) 25%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-zinc-400) 25%, transparent);
+    }
+  }
+  .bg-gradient-to-br {
+    --tw-gradient-position: to bottom right in oklab;
+    background-image: linear-gradient(var(--tw-gradient-stops));
+  }
+  .bg-gradient-to-r {
+    --tw-gradient-position: to right in oklab;
+    background-image: linear-gradient(var(--tw-gradient-stops));
+  }
+  .from-amber-200 {
+    --tw-gradient-from: var(--color-amber-200);
+    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+  }
+  .from-emerald-500 {
+    --tw-gradient-from: var(--color-emerald-500);
+    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+  }
+  .from-indigo-200 {
+    --tw-gradient-from: var(--color-indigo-200);
+    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+  }
+  .from-indigo-500 {
+    --tw-gradient-from: var(--color-indigo-500);
+    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+  }
+  .from-rose-500 {
+    --tw-gradient-from: var(--color-rose-500);
+    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+  }
+  .via-purple-500 {
+    --tw-gradient-via: var(--color-purple-500);
+    --tw-gradient-via-stops: var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-via) var(--tw-gradient-via-position), var(--tw-gradient-to) var(--tw-gradient-to-position);
+    --tw-gradient-stops: var(--tw-gradient-via-stops);
+  }
+  .via-white {
+    --tw-gradient-via: var(--color-white);
+    --tw-gradient-via-stops: var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-via) var(--tw-gradient-via-position), var(--tw-gradient-to) var(--tw-gradient-to-position);
+    --tw-gradient-stops: var(--tw-gradient-via-stops);
+  }
+  .via-yellow-100 {
+    --tw-gradient-via: var(--color-yellow-100);
+    --tw-gradient-via-stops: var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-via) var(--tw-gradient-via-position), var(--tw-gradient-to) var(--tw-gradient-to-position);
+    --tw-gradient-stops: var(--tw-gradient-via-stops);
+  }
+  .to-amber-200 {
+    --tw-gradient-to: var(--color-amber-200);
+    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+  }
+  .to-amber-400 {
+    --tw-gradient-to: var(--color-amber-400);
+    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+  }
+  .to-orange-400 {
+    --tw-gradient-to: var(--color-orange-400);
+    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+  }
+  .to-purple-200 {
+    --tw-gradient-to: var(--color-purple-200);
+    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+  }
+  .to-teal-300 {
+    --tw-gradient-to: var(--color-teal-300);
+    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+  }
+  .bg-cover {
+    background-size: cover;
+  }
+  .bg-clip-text {
+    background-clip: text;
+  }
+  .bg-center {
+    background-position: center;
+  }
+  .object-contain {
+    object-fit: contain;
+  }
+  .object-cover {
+    object-fit: cover;
+  }
+  .p-1\.5 {
+    padding: calc(var(--spacing) * 1.5);
+  }
+  .p-2 {
+    padding: calc(var(--spacing) * 2);
+  }
+  .p-3 {
+    padding: calc(var(--spacing) * 3);
+  }
+  .p-4 {
+    padding: calc(var(--spacing) * 4);
+  }
+  .p-5 {
+    padding: calc(var(--spacing) * 5);
+  }
+  .px-1 {
+    padding-inline: calc(var(--spacing) * 1);
+  }
+  .px-1\.5 {
+    padding-inline: calc(var(--spacing) * 1.5);
+  }
+  .px-2 {
+    padding-inline: calc(var(--spacing) * 2);
+  }
+  .px-2\.5 {
+    padding-inline: calc(var(--spacing) * 2.5);
+  }
+  .px-3 {
+    padding-inline: calc(var(--spacing) * 3);
+  }
+  .px-3\.5 {
+    padding-inline: calc(var(--spacing) * 3.5);
+  }
+  .px-4 {
+    padding-inline: calc(var(--spacing) * 4);
+  }
+  .px-5 {
+    padding-inline: calc(var(--spacing) * 5);
+  }
+  .px-6 {
+    padding-inline: calc(var(--spacing) * 6);
+  }
+  .py-0\.5 {
+    padding-block: calc(var(--spacing) * 0.5);
+  }
+  .py-1 {
+    padding-block: calc(var(--spacing) * 1);
+  }
+  .py-1\.5 {
+    padding-block: calc(var(--spacing) * 1.5);
+  }
+  .py-2 {
+    padding-block: calc(var(--spacing) * 2);
+  }
+  .py-2\.5 {
+    padding-block: calc(var(--spacing) * 2.5);
+  }
+  .pt-2 {
+    padding-top: calc(var(--spacing) * 2);
+  }
+  .pt-3 {
+    padding-top: calc(var(--spacing) * 3);
+  }
+  .pr-1 {
+    padding-right: calc(var(--spacing) * 1);
+  }
+  .pr-2 {
+    padding-right: calc(var(--spacing) * 2);
+  }
+  .pb-2 {
+    padding-bottom: calc(var(--spacing) * 2);
+  }
+  .pb-4 {
+    padding-bottom: calc(var(--spacing) * 4);
+  }
+  .pl-2 {
+    padding-left: calc(var(--spacing) * 2);
+  }
+  .text-center {
+    text-align: center;
+  }
+  .text-left {
+    text-align: left;
+  }
+  .text-3xl {
+    font-size: var(--text-3xl);
+    line-height: var(--tw-leading, var(--text-3xl--line-height));
+  }
+  .text-4xl {
+    font-size: var(--text-4xl);
+    line-height: var(--tw-leading, var(--text-4xl--line-height));
+  }
+  .text-5xl {
+    font-size: var(--text-5xl);
+    line-height: var(--tw-leading, var(--text-5xl--line-height));
+  }
+  .text-base {
+    font-size: var(--text-base);
+    line-height: var(--tw-leading, var(--text-base--line-height));
+  }
+  .text-lg {
+    font-size: var(--text-lg);
+    line-height: var(--tw-leading, var(--text-lg--line-height));
+  }
+  .text-sm {
+    font-size: var(--text-sm);
+    line-height: var(--tw-leading, var(--text-sm--line-height));
+  }
+  .text-xl {
+    font-size: var(--text-xl);
+    line-height: var(--tw-leading, var(--text-xl--line-height));
+  }
+  .text-xs {
+    font-size: var(--text-xs);
+    line-height: var(--tw-leading, var(--text-xs--line-height));
+  }
+  .text-\[8px\] {
+    font-size: 8px;
+  }
+  .text-\[9px\] {
+    font-size: 9px;
+  }
+  .text-\[10px\] {
+    font-size: 10px;
+  }
+  .text-\[11px\] {
+    font-size: 11px;
+  }
+  .text-\[12px\] {
+    font-size: 12px;
+  }
+  .leading-relaxed {
+    --tw-leading: var(--leading-relaxed);
+    line-height: var(--leading-relaxed);
+  }
+  .font-black {
+    --tw-font-weight: var(--font-weight-black);
+    font-weight: var(--font-weight-black);
+  }
+  .font-bold {
+    --tw-font-weight: var(--font-weight-bold);
+    font-weight: var(--font-weight-bold);
+  }
+  .font-medium {
+    --tw-font-weight: var(--font-weight-medium);
+    font-weight: var(--font-weight-medium);
+  }
+  .tracking-wide {
+    --tw-tracking: var(--tracking-wide);
+    letter-spacing: var(--tracking-wide);
+  }
+  .tracking-widest {
+    --tw-tracking: var(--tracking-widest);
+    letter-spacing: var(--tracking-widest);
+  }
+  .whitespace-nowrap {
+    white-space: nowrap;
+  }
+  .whitespace-pre-line {
+    white-space: pre-line;
+  }
+  .text-amber-200 {
+    color: var(--color-amber-200);
+  }
+  .text-amber-300 {
+    color: var(--color-amber-300);
+  }
+  .text-amber-400 {
+    color: var(--color-amber-400);
+  }
+  .text-cyan-300 {
+    color: var(--color-cyan-300);
+  }
+  .text-emerald-200 {
+    color: var(--color-emerald-200);
+  }
+  .text-emerald-300 {
+    color: var(--color-emerald-300);
+  }
+  .text-fuchsia-200 {
+    color: var(--color-fuchsia-200);
+  }
+  .text-indigo-100 {
+    color: var(--color-indigo-100);
+  }
+  .text-indigo-200 {
+    color: var(--color-indigo-200);
+  }
+  .text-indigo-300 {
+    color: var(--color-indigo-300);
+  }
+  .text-lime-300 {
+    color: var(--color-lime-300);
+  }
+  .text-orange-200 {
+    color: var(--color-orange-200);
+  }
+  .text-orange-300 {
+    color: var(--color-orange-300);
+  }
+  .text-pink-300 {
+    color: var(--color-pink-300);
+  }
+  .text-purple-200 {
+    color: var(--color-purple-200);
+  }
+  .text-purple-300 {
+    color: var(--color-purple-300);
+  }
+  .text-red-300 {
+    color: var(--color-red-300);
+  }
+  .text-rose-200 {
+    color: var(--color-rose-200);
+  }
+  .text-rose-300 {
+    color: var(--color-rose-300);
+  }
+  .text-rose-400 {
+    color: var(--color-rose-400);
+  }
+  .text-sky-200 {
+    color: var(--color-sky-200);
+  }
+  .text-sky-300 {
+    color: var(--color-sky-300);
+  }
+  .text-slate-100 {
+    color: var(--color-slate-100);
+  }
+  .text-slate-200 {
+    color: var(--color-slate-200);
+  }
+  .text-slate-300 {
+    color: var(--color-slate-300);
+  }
+  .text-slate-400 {
+    color: var(--color-slate-400);
+  }
+  .text-slate-500 {
+    color: var(--color-slate-500);
+  }
+  .text-slate-950 {
+    color: var(--color-slate-950);
+  }
+  .text-stone-300 {
+    color: var(--color-stone-300);
+  }
+  .text-transparent {
+    color: transparent;
+  }
+  .text-violet-300 {
+    color: var(--color-violet-300);
+  }
+  .text-white {
+    color: var(--color-white);
+  }
+  .text-yellow-300 {
+    color: var(--color-yellow-300);
+  }
+  .text-zinc-200 {
+    color: var(--color-zinc-200);
+  }
+  .opacity-65 {
+    opacity: 65%;
+  }
+  .shadow-2xl {
+    --tw-shadow: 0 25px 50px -12px var(--tw-shadow-color, rgb(0 0 0 / 0.25));
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  .shadow-lg {
+    --tw-shadow: 0 10px 15px -3px var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 4px 6px -4px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  .blur {
+    --tw-blur: blur(8px);
+    filter: var(--tw-blur,) var(--tw-brightness,) var(--tw-contrast,) var(--tw-grayscale,) var(--tw-hue-rotate,) var(--tw-invert,) var(--tw-saturate,) var(--tw-sepia,) var(--tw-drop-shadow,);
+  }
+  .drop-shadow {
+    --tw-drop-shadow-size: drop-shadow(0 1px 2px var(--tw-drop-shadow-color, rgb(0 0 0 / 0.1))) drop-shadow(0 1px 1px var(--tw-drop-shadow-color, rgb(0 0 0 / 0.06)));
+    --tw-drop-shadow: drop-shadow(0 1px 2px rgb(0 0 0 / 0.1)) drop-shadow( 0 1px 1px rgb(0 0 0 / 0.06));
+    filter: var(--tw-blur,) var(--tw-brightness,) var(--tw-contrast,) var(--tw-grayscale,) var(--tw-hue-rotate,) var(--tw-invert,) var(--tw-saturate,) var(--tw-sepia,) var(--tw-drop-shadow,);
+  }
+  .grayscale {
+    --tw-grayscale: grayscale(100%);
+    filter: var(--tw-blur,) var(--tw-brightness,) var(--tw-contrast,) var(--tw-grayscale,) var(--tw-hue-rotate,) var(--tw-invert,) var(--tw-saturate,) var(--tw-sepia,) var(--tw-drop-shadow,);
+  }
+  .filter {
+    filter: var(--tw-blur,) var(--tw-brightness,) var(--tw-contrast,) var(--tw-grayscale,) var(--tw-hue-rotate,) var(--tw-invert,) var(--tw-saturate,) var(--tw-sepia,) var(--tw-drop-shadow,);
+  }
+  .backdrop-blur-sm {
+    --tw-backdrop-blur: blur(var(--blur-sm));
+    -webkit-backdrop-filter: var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,);
+    backdrop-filter: var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,);
+  }
+  .transition {
+    transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, visibility, content-visibility, overlay, pointer-events;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
+  }
+  .ease-in-out {
+    --tw-ease: var(--ease-in-out);
+    transition-timing-function: var(--ease-in-out);
+  }
+  .ease-out {
+    --tw-ease: var(--ease-out);
+    transition-timing-function: var(--ease-out);
+  }
+  .hover\:border-amber-300\/70 {
+    &:hover {
+      @media (hover: hover) {
+        border-color: color-mix(in srgb, oklch(87.9% 0.169 91.605) 70%, transparent);
+        @supports (color: color-mix(in lab, red, red)) {
+          border-color: color-mix(in oklab, var(--color-amber-300) 70%, transparent);
+        }
+      }
+    }
+  }
+  .hover\:bg-rose-500 {
+    &:hover {
+      @media (hover: hover) {
+        background-color: var(--color-rose-500);
+      }
+    }
+  }
+  .hover\:bg-rose-800 {
+    &:hover {
+      @media (hover: hover) {
+        background-color: var(--color-rose-800);
+      }
+    }
+  }
+  .hover\:bg-slate-700 {
+    &:hover {
+      @media (hover: hover) {
+        background-color: var(--color-slate-700);
+      }
+    }
+  }
+  .active\:scale-95 {
+    &:active {
+      --tw-scale-x: 95%;
+      --tw-scale-y: 95%;
+      --tw-scale-z: 95%;
+      scale: var(--tw-scale-x) var(--tw-scale-y);
+    }
+  }
+  .sm\:h-20 {
+    @media (width >= 40rem) {
+      height: calc(var(--spacing) * 20);
+    }
+  }
+  .sm\:h-32 {
+    @media (width >= 40rem) {
+      height: calc(var(--spacing) * 32);
+    }
+  }
+  .sm\:w-20 {
+    @media (width >= 40rem) {
+      width: calc(var(--spacing) * 20);
+    }
+  }
+  .sm\:w-32 {
+    @media (width >= 40rem) {
+      width: calc(var(--spacing) * 32);
+    }
+  }
+  .sm\:w-\[200px\] {
+    @media (width >= 40rem) {
+      width: 200px;
+    }
+  }
+  .sm\:w-\[210px\] {
+    @media (width >= 40rem) {
+      width: 210px;
+    }
+  }
+  .sm\:grid-cols-3 {
+    @media (width >= 40rem) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  .sm\:grid-cols-5 {
+    @media (width >= 40rem) {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+  }
+  .sm\:flex-row {
+    @media (width >= 40rem) {
+      flex-direction: row;
+    }
+  }
+  .sm\:items-center {
+    @media (width >= 40rem) {
+      align-items: center;
+    }
+  }
+  .sm\:gap-4 {
+    @media (width >= 40rem) {
+      gap: calc(var(--spacing) * 4);
+    }
+  }
+  .sm\:p-4 {
+    @media (width >= 40rem) {
+      padding: calc(var(--spacing) * 4);
+    }
+  }
+  .sm\:p-6 {
+    @media (width >= 40rem) {
+      padding: calc(var(--spacing) * 6);
+    }
+  }
+  .sm\:text-4xl {
+    @media (width >= 40rem) {
+      font-size: var(--text-4xl);
+      line-height: var(--tw-leading, var(--text-4xl--line-height));
+    }
+  }
+  .sm\:text-base {
+    @media (width >= 40rem) {
+      font-size: var(--text-base);
+      line-height: var(--tw-leading, var(--text-base--line-height));
+    }
+  }
+  .sm\:text-lg {
+    @media (width >= 40rem) {
+      font-size: var(--text-lg);
+      line-height: var(--tw-leading, var(--text-lg--line-height));
+    }
+  }
+  .sm\:text-sm {
+    @media (width >= 40rem) {
+      font-size: var(--text-sm);
+      line-height: var(--tw-leading, var(--text-sm--line-height));
+    }
+  }
+  .sm\:text-xl {
+    @media (width >= 40rem) {
+      font-size: var(--text-xl);
+      line-height: var(--tw-leading, var(--text-xl--line-height));
+    }
+  }
+  .md\:col-span-3 {
+    @media (width >= 48rem) {
+      grid-column: span 3 / span 3;
+    }
+  }
+  .md\:grid-cols-1 {
+    @media (width >= 48rem) {
+      grid-template-columns: repeat(1, minmax(0, 1fr));
+    }
+  }
+  .md\:grid-cols-2 {
+    @media (width >= 48rem) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .md\:grid-cols-3 {
+    @media (width >= 48rem) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  .md\:grid-cols-4 {
+    @media (width >= 48rem) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+}
+@property --tw-rotate-x {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-rotate-y {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-rotate-z {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-skew-x {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-skew-y {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-space-y-reverse {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --tw-border-style {
+  syntax: "*";
+  inherits: false;
+  initial-value: solid;
+}
+@property --tw-gradient-position {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-gradient-from {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #0000;
+}
+@property --tw-gradient-via {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #0000;
+}
+@property --tw-gradient-to {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #0000;
+}
+@property --tw-gradient-stops {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-gradient-via-stops {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-gradient-from-position {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+@property --tw-gradient-via-position {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 50%;
+}
+@property --tw-gradient-to-position {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+@property --tw-leading {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-font-weight {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-tracking {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-shadow-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-shadow-alpha {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+@property --tw-inset-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-inset-shadow-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-inset-shadow-alpha {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+@property --tw-ring-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-ring-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-inset-ring-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-inset-ring-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-ring-inset {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-ring-offset-width {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@property --tw-ring-offset-color {
+  syntax: "*";
+  inherits: false;
+  initial-value: #fff;
+}
+@property --tw-ring-offset-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-blur {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-brightness {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-contrast {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-grayscale {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-hue-rotate {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-invert {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-opacity {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-saturate {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-sepia {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-drop-shadow {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-drop-shadow-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-drop-shadow-alpha {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+@property --tw-drop-shadow-size {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-blur {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-brightness {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-contrast {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-grayscale {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-hue-rotate {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-invert {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-opacity {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-saturate {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-sepia {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-ease {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-scale-x {
+  syntax: "*";
+  inherits: false;
+  initial-value: 1;
+}
+@property --tw-scale-y {
+  syntax: "*";
+  inherits: false;
+  initial-value: 1;
+}
+@property --tw-scale-z {
+  syntax: "*";
+  inherits: false;
+  initial-value: 1;
+}
+@keyframes pulse {
+  50% {
+    opacity: 0.5;
+  }
+}
+@layer properties {
+  @supports ((-webkit-hyphens: none) and (not (margin-trim: inline))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b)))) {
+    *, ::before, ::after, ::backdrop {
+      --tw-rotate-x: initial;
+      --tw-rotate-y: initial;
+      --tw-rotate-z: initial;
+      --tw-skew-x: initial;
+      --tw-skew-y: initial;
+      --tw-space-y-reverse: 0;
+      --tw-border-style: solid;
+      --tw-gradient-position: initial;
+      --tw-gradient-from: #0000;
+      --tw-gradient-via: #0000;
+      --tw-gradient-to: #0000;
+      --tw-gradient-stops: initial;
+      --tw-gradient-via-stops: initial;
+      --tw-gradient-from-position: 0%;
+      --tw-gradient-via-position: 50%;
+      --tw-gradient-to-position: 100%;
+      --tw-leading: initial;
+      --tw-font-weight: initial;
+      --tw-tracking: initial;
+      --tw-shadow: 0 0 #0000;
+      --tw-shadow-color: initial;
+      --tw-shadow-alpha: 100%;
+      --tw-inset-shadow: 0 0 #0000;
+      --tw-inset-shadow-color: initial;
+      --tw-inset-shadow-alpha: 100%;
+      --tw-ring-color: initial;
+      --tw-ring-shadow: 0 0 #0000;
+      --tw-inset-ring-color: initial;
+      --tw-inset-ring-shadow: 0 0 #0000;
+      --tw-ring-inset: initial;
+      --tw-ring-offset-width: 0px;
+      --tw-ring-offset-color: #fff;
+      --tw-ring-offset-shadow: 0 0 #0000;
+      --tw-blur: initial;
+      --tw-brightness: initial;
+      --tw-contrast: initial;
+      --tw-grayscale: initial;
+      --tw-hue-rotate: initial;
+      --tw-invert: initial;
+      --tw-opacity: initial;
+      --tw-saturate: initial;
+      --tw-sepia: initial;
+      --tw-drop-shadow: initial;
+      --tw-drop-shadow-color: initial;
+      --tw-drop-shadow-alpha: 100%;
+      --tw-drop-shadow-size: initial;
+      --tw-backdrop-blur: initial;
+      --tw-backdrop-brightness: initial;
+      --tw-backdrop-contrast: initial;
+      --tw-backdrop-grayscale: initial;
+      --tw-backdrop-hue-rotate: initial;
+      --tw-backdrop-invert: initial;
+      --tw-backdrop-opacity: initial;
+      --tw-backdrop-saturate: initial;
+      --tw-backdrop-sepia: initial;
+      --tw-ease: initial;
+      --tw-scale-x: 1;
+      --tw-scale-y: 1;
+      --tw-scale-z: 1;
+    }
+  }
+}
+
+/* Compatibility with the original utility visibility contract. */
+.hidden { display: none !important; }
+
+</style>
   <style>
-    * { box-sizing: border-box; font-family: 'Noto Sans TC', system-ui, -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, 'Microsoft JhengHei', 'PingFang TC', sans-serif; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
     html, body { height: 100%; margin: 0; overflow: hidden; }
     body { background: #0a0e1a; color: #f8fafc; }
 
@@ -158,8 +2132,123 @@
     .bg-card:active { transform: scale(0.96); }
     .bg-card .bg-label { position: absolute; bottom: 0; left: 0; right: 0; padding: 4px 6px; background: linear-gradient(180deg, transparent, rgba(0,0,0,0.85)); font-size: 10px; font-weight: 800; color: #fff; }
   </style>
-</head>
+<style id="home-ui">.console-shell{box-sizing:border-box;padding: max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));}
+.console-screen{background:radial-gradient(ellipse at 20% 0%,#29234d,#101b35 45%,#080f20);}
+#view-home{overflow-y:auto;overscroll-behavior:contain;padding:12px;gap:10px;}
+.home-panel{border:1px solid #65547d;border-radius:14px;padding:12px;background:linear-gradient(145deg,#202b49,#151d35);min-width:0;}
+.home-panel h2{color:#f2d69b;font-size:16px;font-weight:800;margin:0 0 6px;}
+.home-panel p,.home-member span{color:#b7c6e2;font-size:12px;}
+.home-hero{background:radial-gradient(ellipse at 85% 15%,#59417b,#192743 65%);}
+.home-grid,.home-team{display:grid;gap:8px;grid-template-columns:repeat(3,minmax(0,1fr));}
+.home-member{background:#101b31;border-radius:10px;padding:6px;text-align:center;display:flex;flex-direction:column;align-items:center;min-width:0;font-size:12px;}
+.home-sprite{width:56px;height:56px;}
+.home-sprite img,.home-sprite svg{width:100%;height:100%;object-fit:contain;}
+.home-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
+.home-action{background:#293858;color:#f5e5bd;border:1px solid #76618f;border-radius:10px;padding:8px;font-size:13px;font-weight:700;min-height:44px;min-width:44px;}
+.home-nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding:6px;max-width:640px;margin:auto;}
+.home-nav button{min-height:44px;min-width:44px;}
+.home-nav button[aria-current="page"]{color:#f5d58c;background:#43345f;}
+#view-home button,.console-screen header button{min-height:44px;min-width:44px;}
+.home-action:focus-visible,.home-nav button:focus-visible{outline:2px solid #f5d58c;outline-offset:-3px;}
+@media(min-width:700px){#view-home{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;}#view-home.hidden{display:none!important;}.home-hero{grid-column:1/-1;}}
+@media(max-width:480px){.console-shell{border-radius:0;box-shadow:none;}.console-screen{border-radius:10px;}.console-shell>div:first-child,.console-shell>div:last-child{display:none;}.console-screen header>div{flex-wrap:wrap;}.console-screen header>div>div:last-child{flex-wrap:wrap;}.home-panel{padding:10px;}}
+</style>
+<style id="responsive-b32">/* B3.2: viewport layout only */
+.console-shell{width:100%;height:100vh;height:100dvh;min-width:0;overflow:hidden;}
+.console-screen,.console-screen main{min-width:0;min-height:0;}
+.console-screen header{min-width:0;padding:6px 8px;}
+.console-screen header>div,.console-screen header>div>div{min-width:0;flex-wrap:wrap;}
+.console-screen header h1{min-width:0;overflow-wrap:anywhere;}
+.console-screen header button{flex-shrink:0;min-width:44px;min-height:44px;}
+#ui-diamonds{min-width:0;max-width:100%;overflow-wrap:anywhere;white-space:normal;font-variant-numeric:tabular-nums;}
+.console-screen header>div>div:last-child>div{min-width:0;max-width:100%;}
+.console-screen header svg{flex-shrink:0;}
+#view-home{min-height:0;min-width:0;overflow-x:hidden;overflow-y:auto;align-content:start;scroll-padding:12px;}
+#view-home>.home-panel{flex-shrink:0;min-width:0;overflow-wrap:anywhere;}
+.home-grid>*,.home-team>*,.home-actions>*{min-width:0;overflow-wrap:anywhere;}
+.home-member{max-width:100%;}
+.home-sprite{max-width:100%;flex-shrink:0;}
+.home-action{max-width:100%;white-space:normal;overflow-wrap:anywhere;}
+.home-nav{width:100%;box-sizing:border-box;grid-template-columns:repeat(5,minmax(44px,1fr));}
+.home-nav button{min-height:44px;min-width:44px;white-space:normal;overflow-wrap:anywhere;}
+.console-screen>div:has(>.home-nav){flex:0 0 auto;min-width:0;}
+@media(max-width:480px){
+ .console-shell{padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);}
+ .console-screen{border-width:1px;border-radius:0;}
+ .console-screen header>div{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;}
+ .console-screen header>div>div:last-child{justify-content:space-between;}
+ #view-home{padding:8px;gap:8px;}
+ .home-panel{padding:10px;}
+ .home-nav{gap:3px;padding:4px;}
+}
+@media(orientation:landscape) and (max-height:500px){
+ .console-shell{border-radius:0;box-shadow:none;padding:max(2px,env(safe-area-inset-top)) max(2px,env(safe-area-inset-right)) max(2px,env(safe-area-inset-bottom)) max(2px,env(safe-area-inset-left));}
+ .console-shell>div:first-child,.console-shell>div:last-child{display:none;}
+ .console-screen{border-width:1px;border-radius:0;}
+ #view-home:not(.hidden){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:8px;gap:8px;align-content:start;}
+ .home-hero{grid-column:1/-1;}
+ .home-nav{padding:3px;}
+}
+@media(min-width:1000px) and (min-height:501px){
+ .console-shell{max-width:1152px;}
+ #view-home:not(.hidden){grid-template-columns:repeat(2,minmax(0,1fr));padding:16px;gap:12px;}
+ .home-panel{padding:14px;}
+}
+</style>
+<style id="battle-ui-33">
+/* B3.3 battle-only layout */
+#view-battle{overflow:auto;min-width:0;overscroll-behavior:contain;}
+#battle-stage{flex:1 0 auto;min-width:0;padding:12px;background:linear-gradient(145deg,#19243e,#10182c);box-shadow:inset 0 0 0 1px #665782;border-radius:14px;}
+#battle-stage .arcade-top-logo,#battle-stage .arcade-side-btn,#battle-stage .arcade-rivet-bl,#battle-stage .arcade-rivet-br,#battle-stage .arcade-control-bar,#battle-stage::before,#battle-stage::after{display:none;}
+#battle-toolbar{flex-wrap:wrap;min-width:0;}
+#battle-toolbar>div:last-child{display:flex;flex-wrap:wrap;gap:4px;}
+#battle-title{white-space:normal;overflow-wrap:anywhere;color:#f2d69b;font-size:13px;}
+#battle-stage button{min-height:44px;min-width:44px;white-space:normal;overflow-wrap:anywhere;}
+#battle-field{flex:1 0 auto;min-height:250px;gap:8px;}
+#battle-field .glass-card{width:55%;min-width:0;background:#101a30e8;border:1px solid #665782;}
+#battle-field .glass-card>div{flex-wrap:wrap;min-width:0;gap:3px;}
+#player-name,#enemy-name,#player-type,#enemy-type,#player-hp-text,#enemy-hp-text,#player-exp-text{white-space:normal;overflow-wrap:anywhere;min-width:0;}
+#player-type,#enemy-type{flex-wrap:wrap;}
+#player-sprite,#enemy-sprite{width:clamp(64px,20vw,128px);height:clamp(64px,20vw,128px);max-width:100%;}
+.battle-energy-track{height:5px;background:#273650;border-radius:6px;overflow:hidden;margin-top:3px;}
+.battle-energy-fill{height:100%;background:#67baff;}
+#battle-log{height:54px;min-height:54px;max-height:54px;overflow:auto;display:block;overflow-wrap:anywhere;}
+#battle-skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));}
+#battle-skills button{min-width:0;min-height:76px;overflow-wrap:anywhere;}
+#battle-skills button>div:first-child{flex-wrap:wrap;gap:2px;}
+#battle-skills button>div{font-size:11px;line-height:1.35;}
+.battle-skill-reason{color:#f4c48a;font-size:11px;}
+#btn-auto[aria-pressed=true],#btn-speed[aria-pressed=true]{border-color:#e6c47c;color:#f2d69b;}
+@media(max-width:480px){#view-battle{padding:4px;}#battle-stage{padding:6px;}#battle-field{padding:6px;min-height:220px;}#battle-skills button{padding:5px;}}
+@media(orientation:landscape) and (max-height:500px){#battle-stage{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:6px;align-items:start;}#battle-toolbar{grid-column:1/-1;margin:0;}#battle-field{grid-column:1;grid-row:2/4;min-height:220px;}#battle-log{grid-column:2;margin:0;}#battle-commands{grid-column:2;margin:0;grid-template-columns:minmax(0,1fr);}#battle-skills{grid-column:1/-1;}#battle-commands>div:last-child{grid-template-columns:repeat(2,minmax(0,1fr));}#player-sprite,#enemy-sprite{width:80px;height:80px;}}
+</style>
+<style id="touch-b41">
+/* B4.1 native button targets; no synthetic click or timer */
+button, #battle-stage button, #battle-skills button, #switch-list button {min-width:44px;min-height:44px;touch-action:manipulation;}
+button:focus-visible {outline:2px solid #f2d69b;outline-offset:2px;}
+button:disabled {cursor:not-allowed;}
+</style>
+<style id="commands-b42">
+#switch-list button,#switch-modal button{min-height:44px;min-width:44px;overflow-wrap:anywhere;touch-action:manipulation}
+#switch-list button:disabled{opacity:.55;cursor:not-allowed}
+</style>
+<style id="b5-fullscreen">
+/* B5: layout only; no orientation lock */
+#btn-fullscreen,#btn-battle-fullscreen{min-width:44px;min-height:44px;white-space:normal;overflow-wrap:anywhere;flex-shrink:0;}
+#fullscreen-notice{font-size:11px;color:#f2d69b;overflow-wrap:anywhere;}
+.stardust-immersive .console-shell{max-width:none;width:100%;height:100vh;height:100dvh;border-radius:0;box-shadow:none;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);}
+.stardust-immersive .console-shell>div:first-child,.stardust-immersive .console-shell>div:last-child{display:none;}
+.stardust-immersive .console-screen{border-radius:0;min-height:0;}
+.stardust-immersive .console-screen:has(#view-battle:not(.hidden))>header,.stardust-immersive .console-screen:has(#view-battle:not(.hidden))>div:has(>.home-nav){display:none;}
+#battle-toolbar{flex-wrap:wrap;}
+#battle-toolbar>div:last-child{flex-wrap:wrap;min-width:0;}
+</style>
+<style id="dex-c3">#view-team{overflow:auto}#view-team>div{flex-shrink:0}#view-team>div:last-child{flex:1 0 auto}#monster-dex{overflow:visible;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));align-items:start}.dex-card{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px;border-radius:10px;min-width:0;overflow-wrap:anywhere}.dex-sprite{width:56px;height:56px}.dex-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.dex-controls input,.dex-controls select,#view-team button{min-height:44px;min-width:44px}.dex-controls input,.dex-controls select,#view-team button{background:#263550;color:#e2e8f0;border:1px solid #64748b;border-radius:6px;padding:5px}#view-team button:disabled{opacity:.45}#dex-detail{padding:8px;overflow-wrap:anywhere}#dex-detail[hidden]{display:none}
+</style>
+<style>#mission-list{display:grid;gap:6px}#mission-list article{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px;border:1px solid #64748b;border-radius:8px}#mission-list article span{flex:1}#mission-list button{min-width:44px;min-height:44px;padding:8px;background:#403452;color:white;border-radius:8px}#mission-list button:disabled{opacity:.5}
+</style></head>
 <body>
+<div id="save-safety-warning" role="alert" hidden style="position:fixed;top:0;left:0;right:0;z-index:99999;background:#7f1d1d;color:white;padding:8px;text-align:center"></div>
   <div class="stars-bg"></div>
   <div id="screen-flash" class="screen-flash"></div>
   <div id="confetti-layer" class="fixed inset-0 pointer-events-none z-[56]"></div>
@@ -187,7 +2276,7 @@
               <span id="ui-diamonds">0</span>
             </div>
             <button onclick="openTypeChart()" class="hw-btn p-1.5 rounded-lg text-sky-300 text-[10px] font-bold" title="屬性表">屬性表</button>
-            <button id="btn-mute" onclick="toggleMute()" class="hw-btn p-1.5 rounded-lg text-slate-200" title="音效">
+            <button id="btn-fullscreen" class="hw-btn" onclick="toggleImmersive()" aria-pressed="false">全螢幕</button><span id="fullscreen-notice" role="status"></span><button id="btn-mute" onclick="toggleMute()" class="hw-btn p-1.5 rounded-lg text-slate-200" title="音效">
               <svg id="icon-sound-on" viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
               <svg id="icon-sound-off" viewBox="0 0 24 24" class="w-3.5 h-3.5 hidden text-rose-400" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5L6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
             </button>
@@ -197,7 +2286,15 @@
 
       <main class="relative z-10 flex-1 min-h-0 flex flex-col">
 
-        <section id="view-story" class="flex-1 min-h-0 flex flex-col p-3 gap-3">
+        <section id="view-home" class="flex-1 min-h-0 flex flex-col">
+<div class="home-panel home-hero"><h2>星塵紀元 · 星輝旅程</h2><p>集結夥伴，探索翠羽地區。</p></div>
+<div class="home-panel"><h2>任務及成就</h2><div id="mission-list"></div></div><div class="home-panel"><h2>冒險者進度</h2><div class="home-grid"><div>精靈<br><strong id="home-progress">—</strong></div><div>章節<br><strong id="home-cleared">—</strong></div><div>隊伍<br><strong>最多 3 隻</strong></div></div></div>
+<div class="home-panel"><h2>出戰隊伍</h2><div id="home-team" class="home-team"></div><button class="home-action" onclick="switchTab('team')">編輯隊伍</button></div>
+<div class="home-panel"><h2>主線冒險</h2><p id="home-next">—</p><button class="home-action" onclick="switchTab('story')">前往冒險</button></div>
+<div class="home-panel"><h2>快捷功能</h2><div class="home-actions"><button class="home-action" onclick="switchTab('arena')">競技場</button><button class="home-action" onclick="switchTab('gacha')">精靈召喚</button><button class="home-action" onclick="switchTab('team')">精靈圖鑑</button><button class="home-action" onclick="dailyCheckIn();">每日簽到</button></div></div>
+<div class="home-panel"><h2>旅程工具</h2><div class="home-actions"><button class="home-action" onclick="openHelp()">玩法說明</button><button class="home-action" onclick="switchTab('story')">存檔與背景</button></div></div>
+</section>
+<section id="view-story" class="hidden flex-1 min-h-0 flex-col p-3 gap-3">
           <div class="glass rounded-xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 border border-indigo-400/30 shrink-0">
             <div>
               <h2 class="text-sm sm:text-base font-black text-white">翠羽地區冒險地圖</h2>
@@ -245,7 +2342,7 @@
           </div>
           <div class="glass rounded-xl p-3 flex-1 min-h-0 flex flex-col">
             <h3 class="text-xs font-black text-white mb-2 shrink-0">精靈圖鑑（<span id="owned-count">0</span> / <span id="total-count">0</span>）</h3>
-            <div id="monster-dex" class="scroll-area flex-1 min-h-0 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2 pr-1"></div>
+            <div class="dex-controls"><input id="dex-query" aria-label="搜尋精靈" placeholder="搜尋精靈" oninput="dexFilter()"><select id="dex-owned" aria-label="收集狀態" onchange="dexFilter()"><option value="">全部</option><option value="owned">已收集</option><option value="missing">未解鎖</option></select><select id="dex-type" aria-label="屬性" onchange="dexFilter()"><option value="">全部屬性</option></select><select id="dex-rarity" aria-label="稀有度" onchange="dexFilter()"><option value="">全部稀有度</option><option>R</option><option>SR</option><option>SSR</option></select></div><div><button id="dex-prev" onclick="dexMove(-1)">上一頁</button> <span id="dex-page"></span> <button id="dex-next" onclick="dexMove(1)">下一頁</button></div><div id="dex-detail" hidden></div><div id="monster-dex" class="scroll-area flex-1 min-h-0 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2 pr-1"></div>
           </div>
         </section>
 
@@ -265,10 +2362,10 @@
             <div class="arcade-rivet-bl"></div>
             <div class="arcade-rivet-br"></div>
 
-            <div class="flex items-center justify-between gap-2 mb-2 relative z-20 shrink-0">
+            <div id="battle-toolbar" class="flex items-center justify-between gap-2 mb-2 relative z-20 shrink-0">
               <div class="text-[11px] font-black text-indigo-200 truncate" id="battle-title">戰鬥中</div>
               <div class="flex items-center gap-1">
-                <button id="btn-auto" onclick="toggleAutoBattle()" class="hw-btn px-2 py-0.5 rounded-md text-[10px] font-bold text-slate-300">自動：關</button>
+                <button id="btn-battle-fullscreen" class="hw-btn" onclick="toggleImmersive()" aria-pressed="false">全螢幕</button><button id="btn-auto" onclick="toggleAutoBattle()" class="hw-btn px-2 py-0.5 rounded-md text-[10px] font-bold text-slate-300">自動：關</button>
                 <button id="btn-speed" onclick="toggleSpeed()" class="hw-btn px-2 py-0.5 rounded-md text-[10px] font-bold text-slate-300">速度：1x</button>
                 <button onclick="exitBattle()" class="hw-btn px-2 py-0.5 rounded-md text-[10px] font-bold text-rose-300">撤退</button>
               </div>
@@ -288,7 +2385,7 @@
                     <span id="enemy-type" class="text-[9px] px-1 py-0.5 rounded font-bold">火</span>
                   </div>
                   <div class="mt-1 w-full h-2 bg-slate-800 rounded-full overflow-hidden border border-slate-700"><div id="enemy-hp-bar" class="h-full bg-gradient-to-r from-rose-500 to-orange-400 hp-bar-transition" style="width: 100%"></div></div>
-                  <div class="flex justify-between text-[9px] text-slate-300 mt-0.5"><span id="enemy-team-left">剩餘: 1</span><span id="enemy-hp-text">100 / 100</span></div>
+                  <div class="flex justify-between text-[9px] text-slate-300 mt-0.5"><span id="enemy-team-left">剩餘: 1</span><span id="enemy-hp-text">100 / 100</span></div><div id="enemy-energy" class="text-[10px]">&#33021;&#37327;: 0 / 5</div><div class="battle-energy-track"><div id="enemy-energy-fill" class="battle-energy-fill" style="width:0%"></div></div>
                 </div>
                 <div class="relative flex-1 flex justify-end items-center pr-2">
                   <div id="enemy-sprite" class="w-24 h-24 sm:w-32 sm:h-32 monster-float-enemy relative flex items-center justify-center"></div>
@@ -307,7 +2404,7 @@
                     <span id="player-type" class="text-[9px] px-1 py-0.5 rounded font-bold">火</span>
                   </div>
                   <div class="mt-1 w-full h-2 bg-slate-800 rounded-full overflow-hidden border border-slate-700"><div id="player-hp-bar" class="h-full bg-gradient-to-r from-emerald-500 to-teal-300 hp-bar-transition" style="width: 100%"></div></div>
-                  <div class="flex justify-between text-[9px] text-slate-300 mt-0.5"><span id="player-energy">能量: 0</span><span id="player-hp-text">100 / 100</span></div>
+                  <div class="flex justify-between text-[9px] text-slate-300 mt-0.5"><span id="player-energy">能量: 0</span><span id="player-hp-text">100 / 100</span></div><div class="battle-energy-track"><div id="player-energy-fill" class="battle-energy-fill" style="width:0%"></div></div>
                   <div class="exp-bar mt-1"><div id="player-exp-bar" class="exp-fill" style="width: 0%"></div></div>
                   <div class="text-[8px] text-slate-400 mt-0.5" id="player-exp-text">EXP 0 / 50</div>
                 </div>
@@ -318,11 +2415,11 @@
 
             <div id="battle-log" class="mt-2 px-2.5 py-1.5 rounded-lg bg-slate-900/90 border border-indigo-400/25 text-[11px] text-indigo-100 font-medium min-h-[34px] flex items-center shrink-0">戰鬥開始！請選擇你的指令。</div>
 
-            <div class="mt-2 grid grid-cols-1 md:grid-cols-4 gap-1.5 shrink-0">
+            <div id="battle-commands" class="mt-2 grid grid-cols-1 md:grid-cols-4 gap-1.5 shrink-0">
               <div id="battle-skills" class="md:col-span-3 grid grid-cols-1 sm:grid-cols-3 gap-1.5"></div>
               <div class="grid grid-cols-2 md:grid-cols-1 gap-1.5">
                 <button id="btn-potion" onclick="usePotion()" class="hw-btn px-2 py-2 rounded-lg text-[10px] font-bold text-emerald-200">💊 傷藥 (<span id="potion-count">3</span>)</button>
-                <button onclick="openSwitchModal()" class="hw-btn px-2 py-2 rounded-lg text-[10px] font-bold text-sky-200">🔄 更換</button>
+                <button id="btn-switch" onclick="openSwitchModal()" class="hw-btn px-2 py-2 rounded-lg text-[10px] font-bold text-sky-200">🔄 更換</button>
               </div>
             </div>
           </div>
@@ -330,7 +2427,8 @@
       </main>
 
       <div class="shrink-0 border-t border-slate-700/60 bg-slate-950/60">
-        <div class="max-w-lg mx-auto grid grid-cols-4 gap-1 px-2 py-1.5">
+        <div class="home-nav">
+<button onclick="switchTab('home')" data-tab="home" aria-current="page" class="nav-btn hw-btn rounded-lg flex flex-col items-center justify-center text-xs font-bold"><span>✦</span><span>首頁</span></button>
           <button onclick="switchTab('story')" data-tab="story" class="nav-btn hw-btn py-1.5 rounded-lg flex flex-col items-center gap-0.5 text-[10px] font-bold transition text-indigo-300"><span class="text-sm">🗺️</span><span>冒險</span></button>
           <button onclick="switchTab('gacha')" data-tab="gacha" class="nav-btn hw-btn py-1.5 rounded-lg flex flex-col items-center gap-0.5 text-[10px] font-bold transition text-slate-400"><span class="text-sm">🌠</span><span>抽卡</span></button>
           <button onclick="switchTab('team')" data-tab="team" class="nav-btn hw-btn py-1.5 rounded-lg flex flex-col items-center gap-0.5 text-[10px] font-bold transition text-slate-400"><span class="text-sm">📖</span><span>編隊</span></button>
@@ -510,15 +2608,18 @@
 
     // ========== 音效 + BGM ==========
     let audioCtx = null, isMuted = false;
+const activeTones=new Set();
+function stopActiveTones(){for(const osc of activeTones){try{osc.stop();}catch(e){} }activeTones.clear();}
+
     function getAudioCtx() { if (!audioCtx) { const AC = window.AudioContext || window.webkitAudioContext; if (AC) audioCtx = new AC(); } if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume(); return audioCtx; }
-    function playTone(freq, duration = 0.12, type = 'sine', vol = 0.12, delay = 0) { if (isMuted) return; const ctx = getAudioCtx(); if (!ctx) return; const osc = ctx.createOscillator(), gain = ctx.createGain(); osc.type = type; osc.frequency.setValueAtTime(freq, ctx.currentTime + delay); gain.gain.setValueAtTime(0.001, ctx.currentTime + delay); gain.gain.exponentialRampToValueAtTime(vol * masterVolume, ctx.currentTime + delay + 0.015); gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + duration); osc.connect(gain); gain.connect(ctx.destination); osc.start(ctx.currentTime + delay); osc.stop(ctx.currentTime + delay + duration + 0.02); }
+    function playTone(freq, duration = 0.12, type = 'sine', vol = 0.12, delay = 0) { if (isMuted || battleHidden) return; const ctx = getAudioCtx(); if (!ctx) return; const osc = ctx.createOscillator(), gain = ctx.createGain(); osc.type = type; osc.frequency.setValueAtTime(freq, ctx.currentTime + delay); gain.gain.setValueAtTime(0.001, ctx.currentTime + delay); gain.gain.exponentialRampToValueAtTime(vol * masterVolume, ctx.currentTime + delay + 0.015); gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + duration); osc.connect(gain); gain.connect(ctx.destination); activeTones.add(osc); osc.onended=()=>{activeTones.delete(osc);osc.disconnect();gain.disconnect();}; osc.start(ctx.currentTime + delay); osc.stop(ctx.currentTime + delay + duration + 0.02); }
     function playElementSfx(fxKey, power = 1) { const base = power > 1 ? 1.25 : 1; if (fxKey === 'fire') { playTone(180 * base, 0.08, 'sawtooth', 0.16); playTone(90 * base, 0.14, 'sawtooth', 0.12, 0.03); playTone(260 * base, 0.1, 'triangle', 0.1, 0.06); } else if (fxKey === 'water') { playTone(320 * base, 0.1, 'sine', 0.12); playTone(240 * base, 0.12, 'sine', 0.1, 0.04); playTone(180 * base, 0.16, 'sine', 0.1, 0.08); } else if (fxKey === 'elec') { playTone(880 * base, 0.05, 'square', 0.12); playTone(660 * base, 0.07, 'square', 0.1, 0.03); playTone(1200 * base, 0.06, 'sawtooth', 0.12, 0.06); } else if (fxKey === 'grass') { playTone(440 * base, 0.08, 'triangle', 0.11); playTone(520 * base, 0.08, 'triangle', 0.1, 0.05); playTone(620 * base, 0.12, 'triangle', 0.1, 0.1); } else if (fxKey === 'light') { playTone(660 * base, 0.1, 'sine', 0.1); playTone(880 * base, 0.1, 'sine', 0.1, 0.05); playTone(1100 * base, 0.14, 'sine', 0.12, 0.1); } else if (fxKey === 'dark') { playTone(140 * base, 0.12, 'sawtooth', 0.14); playTone(100 * base, 0.16, 'sawtooth', 0.12, 0.04); playTone(180 * base, 0.1, 'sine', 0.1, 0.08); } else if (fxKey === 'dragon') { playTone(300 * base, 0.08, 'sawtooth', 0.13); playTone(450 * base, 0.1, 'triangle', 0.12, 0.05); playTone(600 * base, 0.14, 'sine', 0.12, 0.1); } else { playTone(240 * base, 0.1, 'triangle', 0.12); } }
     const SFX = { click: () => playTone(520, 0.06, 'triangle', 0.08), hit: () => { playTone(160, 0.12, 'sawtooth', 0.15); playTone(95, 0.16, 'square', 0.1, 0.04); }, superHit: () => { playTone(220, 0.1, 'sawtooth', 0.14); playTone(440, 0.12, 'triangle', 0.12, 0.05); playTone(660, 0.18, 'sine', 0.14, 0.1); }, heal: () => { playTone(523, 0.14, 'sine', 0.1); playTone(659, 0.14, 'sine', 0.1, 0.08); playTone(784, 0.22, 'sine', 0.12, 0.16); }, gachaGold: () => { [523, 659, 784, 1046, 1318].forEach((f, i) => playTone(f, 0.28, 'triangle', 0.12, i * 0.07)); }, win: () => { [523, 659, 784, 1046].forEach((f, i) => playTone(f, 0.25, 'triangle', 0.14, i * 0.12)); }, lose: () => { [330, 294, 262, 196].forEach((f, i) => playTone(f, 0.25, 'sawtooth', 0.09, i * 0.14)); }, evolve: () => { [392, 523, 659, 784, 1046].forEach((f, i) => playTone(f, 0.3, 'triangle', 0.13, i * 0.09)); }, levelUp: () => { [523, 659, 784, 1046, 1318].forEach((f, i) => playTone(f, 0.22, 'triangle', 0.13, i * 0.08)); } };
     function toggleMute() { isMuted = !isMuted; document.getElementById('icon-sound-on').classList.toggle('hidden', isMuted); document.getElementById('icon-sound-off').classList.toggle('hidden', !isMuted); if (isMuted) stopBGM(); else startBGM(currentBgmType || 'title'); }
     let bgmTimer = null, currentBgmType = null;
     const BGM_PATTERNS = { title: { notes:[523,659,784,659,523,440,523,659], duration:0.28, type:'sine', vol:0.06, bass:[131,131,165,165,147,147,131,131], bassVol:0.05 }, battle: { notes:[440,523,659,523,440,392,440,523,659,784,659,523,440,392,349,392], duration:0.13, type:'square', vol:0.055, bass:[110,110,146,146,131,131,98,98,110,110,146,146,131,131,98,98], bassVol:0.06 }, win: { notes:[523,659,784,1046,784,1046,1318], duration:0.16, type:'triangle', vol:0.08, bass:[131,165,196,262,196,262,330], bassVol:0.05 }, lose: { notes:[392,349,330,294,262,233], duration:0.22, type:'sawtooth', vol:0.06, bass:[98,87,82,73,65,58], bassVol:0.04 } };
-    function startBGM(type) { stopBGM(); currentBgmType = type; if (isMuted) return; const pat = BGM_PATTERNS[type]; if (!pat) return; let idx = 0; const playStep = () => { if (isMuted || currentBgmType !== type) return; const ctx = getAudioCtx(); if (!ctx) return; playTone(pat.notes[idx % pat.notes.length], pat.duration, pat.type, pat.vol); playTone(pat.bass[idx % pat.bass.length], pat.duration * 1.2, 'triangle', pat.bassVol); idx++; bgmTimer = setTimeout(playStep, pat.duration * 1000 * 1.05); }; bgmTimer = setTimeout(playStep, 100); }
-    function stopBGM() { if (bgmTimer) { clearTimeout(bgmTimer); bgmTimer = null; } }
+    let bgmGeneration=0; function startBGM(type) { stopBGM();const generation=bgmGeneration; if(battleHidden)return; currentBgmType = type; if (isMuted) return; const pat = BGM_PATTERNS[type]; if (!pat) return; let idx = 0; const playStep = () => { if (generation!==bgmGeneration||isMuted || currentBgmType !== type) return; const ctx = getAudioCtx(); if (!ctx) return; playTone(pat.notes[idx % pat.notes.length], pat.duration, pat.type, pat.vol); playTone(pat.bass[idx % pat.bass.length], pat.duration * 1.2, 'triangle', pat.bassVol); idx++; bgmTimer = setTimeout(playStep, pat.duration * 1000 * 1.05); }; bgmTimer = setTimeout(playStep, 100); }
+    function stopBGM() { bgmGeneration++; if (bgmTimer) { clearTimeout(bgmTimer); bgmTimer = null; } }
 
     // ========== 屬性與招式 ==========
     const TYPE_META = { normal: { label:'一般', emoji:'⬜', color:'bg-slate-500/25 text-slate-300 border-slate-400/50', hex:'#94a3b8' }, fire: { label:'火', emoji:'🔥', color:'bg-orange-500/25 text-orange-300 border-orange-400/50', hex:'#f97316' }, water: { label:'水', emoji:'💧', color:'bg-sky-500/25 text-sky-300 border-sky-400/50', hex:'#38bdf8' }, grass: { label:'草', emoji:'🌿', color:'bg-emerald-500/25 text-emerald-300 border-emerald-400/50', hex:'#34d399' }, elec: { label:'電', emoji:'⚡', color:'bg-yellow-500/25 text-yellow-300 border-yellow-400/50', hex:'#facc15' }, ice: { label:'冰', emoji:'🧊', color:'bg-cyan-500/25 text-cyan-300 border-cyan-400/50', hex:'#22d3ee' }, fighting:{ label:'格鬥', emoji:'🥊', color:'bg-red-500/25 text-red-300 border-red-400/50', hex:'#ef4444' }, poison: { label:'毒', emoji:'☠️', color:'bg-purple-500/25 text-purple-300 border-purple-400/50', hex:'#a855f7' }, ground: { label:'地面', emoji:'⛰️', color:'bg-amber-600/25 text-amber-300 border-amber-500/50', hex:'#d97706' }, flying: { label:'飛行', emoji:'🕊️', color:'bg-indigo-400/25 text-indigo-200 border-indigo-300/50', hex:'#818cf8' }, psychic: { label:'超能力', emoji:'🔮', color:'bg-pink-500/25 text-pink-300 border-pink-400/50', hex:'#ec4899' }, bug: { label:'蟲', emoji:'🐛', color:'bg-lime-500/25 text-lime-300 border-lime-400/50', hex:'#84cc16' }, rock: { label:'岩石', emoji:'🪨', color:'bg-stone-500/25 text-stone-300 border-stone-400/50', hex:'#a8a29e' }, ghost: { label:'幽靈', emoji:'👻', color:'bg-violet-500/25 text-violet-300 border-violet-400/50', hex:'#8b5cf6' }, dragon: { label:'龍', emoji:'🐉', color:'bg-rose-500/25 text-rose-300 border-rose-400/50', hex:'#fb7185' }, dark: { label:'惡', emoji:'🌑', color:'bg-slate-700/40 text-slate-300 border-slate-500/50', hex:'#475569' }, steel: { label:'鋼', emoji:'⚙️', color:'bg-zinc-400/25 text-zinc-200 border-zinc-300/50', hex:'#a1a1aa' }, fairy: { label:'妖精', emoji:'🧚', color:'bg-fuchsia-400/25 text-fuchsia-200 border-fuchsia-300/50', hex:'#e879f9' } };
@@ -556,9 +2657,9 @@
     function showdownAniUrl(id) { return `https://play.pokemonshowdown.com/sprites/ani/${id}.gif`; }
     function showdownBackUrl(id) { return `https://play.pokemonshowdown.com/sprites/ani-back/${id}.gif`; }
     function pokeStaticUrl(dexNo) { return `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${dexNo}.png`; }
-    function renderMonsterSVG(id, flip = false) { const m = MONSTERS.find(x => x.id === id) || MONSTERS[0]; const src = pokeStaticUrl(m.dexNo); const flipStyle = flip ? 'transform: scaleX(-1);' : ''; return `<img src="${src}" alt="${m.name}" referrerpolicy="no-referrer" loading="lazy" class="w-full h-full object-contain monster-img" style="${flipStyle}" onerror="this.style.opacity=0.3">`; }
-    function renderBattlePlayer(id, useBack = false) { const m = MONSTERS.find(x => x.id === id) || MONSTERS[0]; const aniUrl = useBack ? showdownBackUrl(id) : showdownAniUrl(id); const fallbackAni = showdownAniUrl(id); const fallbackStatic = pokeStaticUrl(m.dexNo); return `<img src="${aniUrl}" alt="${m.name}" referrerpolicy="no-referrer" loading="lazy" class="w-full h-full object-contain monster-img" onerror="this.onerror=null;this.src='${fallbackAni}';this.onerror=function(){this.onerror=null;this.src='${fallbackStatic}';}">`; }
-    function renderBattleEnemy(id) { const m = MONSTERS.find(x => x.id === id) || MONSTERS[0]; const aniUrl = showdownAniUrl(id); const fallbackStatic = pokeStaticUrl(m.dexNo); return `<img src="${aniUrl}" alt="${m.name}" referrerpolicy="no-referrer" loading="lazy" class="w-full h-full object-contain monster-img" onerror="this.onerror=null;this.src='${fallbackStatic}'">`; }
+    function renderMonsterSVG(id, flip = false) { const m = MONSTER_INDEX.get(id) || MONSTERS[0]; const src = pokeStaticUrl(m.dexNo); const flipStyle = flip ? 'transform: scaleX(-1);' : ''; return `<img src="${src}" alt="${m.name}" referrerpolicy="no-referrer" loading="lazy" class="w-full h-full object-contain monster-img" style="${flipStyle}" onerror="this.style.opacity=0.3">`; }
+    function renderBattlePlayer(id, useBack = false) { const m = MONSTER_INDEX.get(id) || MONSTERS[0]; const aniUrl = useBack ? showdownBackUrl(id) : showdownAniUrl(id); const fallbackAni = showdownAniUrl(id); const fallbackStatic = pokeStaticUrl(m.dexNo); return `<img src="${aniUrl}" alt="${m.name}" referrerpolicy="no-referrer" loading="lazy" class="w-full h-full object-contain monster-img" onerror="this.onerror=null;this.src='${fallbackAni}';this.onerror=function(){this.onerror=null;this.src='${fallbackStatic}';}">`; }
+    function renderBattleEnemy(id) { const m = MONSTER_INDEX.get(id) || MONSTERS[0]; const aniUrl = showdownAniUrl(id); const fallbackStatic = pokeStaticUrl(m.dexNo); return `<img src="${aniUrl}" alt="${m.name}" referrerpolicy="no-referrer" loading="lazy" class="w-full h-full object-contain monster-img" onerror="this.onerror=null;this.src='${fallbackStatic}'">`; }
 
     // ========== 全部寶可夢 ==========
     const MONSTERS = [
@@ -644,6 +2745,16 @@
       { id:'flareon', name:'火伊布', types:['fire'], rarity:'SR', dexNo:136, hp:150, atk:56, spd:48, skills:[{ name:'火焰牙', power:1.0, cd:0, energy:1, type:'dmg', fxKey:'fire', fxEmoji:'🔥', category:'fire', accuracy:100, priority:0, status:'burn', chance:0.2 },{ name:'大字爆炎', power:1.62, cd:2, energy:-1, type:'dmg', fxKey:'fire', fxEmoji:'💥', category:'fire', accuracy:85, priority:0 },{ name:'鬼火', power:0.4, cd:3, energy:-2, type:'debuff', debuff:'atk', fxKey:'fire', fxEmoji:'🦁', category:'fire', accuracy:85, priority:0, status:'burn', chance:0.6 }] }
     ];
 
+const MONSTER_INDEX=new Map(MONSTERS.map(m=>[m.id,m]));
+const effectTimers=new Map();
+function scheduleEffectCleanup(node,delay,animation=null){
+ const id=setTimeout(()=>{if(!effectTimers.has(id))return;effectTimers.delete(id);if(animation)animation.cancel();node.remove();},delay);
+ effectTimers.set(id,{node,animation});
+}
+function clearEffectTimers(){for(const [id,{node,animation}] of effectTimers){clearTimeout(id);if(animation)animation.cancel();node.remove();}effectTimers.clear();}
+const renderedMarkup=new WeakMap();
+function updateMarkup(id,html){const el=document.getElementById(id);if(renderedMarkup.get(el)===html)return;el.innerHTML=html;renderedMarkup.set(el,html);}
+
     const BASE_MONSTERS = MONSTERS.filter(m => m.base);
 
     // ========== 玩法說明 ==========
@@ -663,36 +2774,196 @@
       { id:'ch1', title:'第一章：迷霧森林的試煉', boss:'森林守衛・艾莉', reward:350, exp:60, desc:'迷霧籠罩的古老森林，守衛艾莉正被星塵結晶迷惑。', enemies:[{id:'bulbasaur',lv:1},{id:'ivysaur',lv:2},{id:'oddish',lv:2}], preStory:[{ speaker:'森林守衛・艾莉', avatar:'🌿', text:'別再前進了……森林的星塵在咆哮！只有擊敗我，你才有資格通過！' }], postStory:[{ speaker:'森林守衛・艾莉', avatar:'🌿', text:'啊……意識終於清醒了。謝謝你，快前往熔岩洞窟幫助炎格吧！' }] },
       { id:'ch2', title:'第二章：熔岩洞窟的怒火', boss:'鍛造大師・炎格', reward:500, exp:100, desc:'熾熱的火山深處，狂暴的炎龍正在摧毀鍛造爐。', enemies:[{id:'charmander',lv:2},{id:'charmeleon',lv:3},{id:'charizard',lv:4}], preStory:[{ speaker:'鍛造大師・炎格', avatar:'🔥', text:'哈哈哈！感受星塵火焰的炙熱吧！沒有人能擋得住我的炎龍！' }], postStory:[{ speaker:'鍛造大師・炎格', avatar:'🔥', text:'痛快！星塵的狂躁被你的信念熄滅了，接下來去深海神殿吧。' }] },
       { id:'ch3', title:'第三章：深海神殿的迴響', boss:'海潮巫女・澪', reward:650, exp:150, desc:'沉睡於蔚藍海溝的古老神殿，潮汐失控洶湧。', enemies:[{id:'squirtle',lv:3},{id:'wartortle',lv:4},{id:'blastoise',lv:5}], preStory:[{ speaker:'海潮巫女・澪', avatar:'💧', text:'海神在悲鳴……星穹塔的力量正在吞噬整片海洋！' }], postStory:[{ speaker:'海潮巫女・澪', avatar:'💧', text:'謝謝你平息了海潮。最終的真相，就在「星穹塔」之上……' }] },
-      { id:'ch4', title:'最終章：星穹塔的真相', boss:'星辰執政官・阿斯特拉', reward:1200, exp:250, desc:'高聳入雲的星辰之塔，與執政官展開決定世界命運的對決！', enemies:[{id:'gengar',lv:5},{id:'raichu',lv:5},{id:'alakazam',lv:5},{id:'dragonite',lv:6},{id:'mewtwo',lv:6}], preStory:[{ speaker:'星辰執政官・阿斯特拉', avatar:'✨', text:'為了讓精靈獲得永恆的進化，我召喚了流星雨。證明你的羈絆比星塵更強大吧！' }], postStory:[{ speaker:'星辰執政官・阿斯特拉', avatar:'✨', text:'我明白了……真正的奇蹟不是星塵，而是訓練家與精靈之間的心靈共鳴。翠羽地區重歸和平了！' }] }
+      { id:'ch4', title:'最終章：星穹塔的真相', boss:'星辰執政官・阿斯特拉', reward:1200, exp:250, desc:'高聳入雲的星辰之塔，與執政官展開決定世界命運的對決！', enemies:[{id:'golbat',lv:5},{id:'raichu',lv:5},{id:'alakazam',lv:5},{id:'dragonite',lv:6},{id:'mewtwo',lv:6}], preStory:[{ speaker:'星辰執政官・阿斯特拉', avatar:'✨', text:'為了讓精靈獲得永恆的進化，我召喚了流星雨。證明你的羈絆比星塵更強大吧！' }], postStory:[{ speaker:'星辰執政官・阿斯特拉', avatar:'✨', text:'我明白了……真正的奇蹟不是星塵，而是訓練家與精靈之間的心靈共鳴。翠羽地區重歸和平了！' }] }
     ];
     const ARENA_TIERS = [
       { id:'ar1', name:'新星組・試煉者', reward:180, exp:40, enemies:[{id:'pikachu',lv:2},{id:'charmander',lv:2},{id:'squirtle',lv:2}] },
-      { id:'ar2', name:'進階組・菁英訓練家', reward:320, exp:80, enemies:[{id:'raichu',lv:3},{id:'gengar',lv:3},{id:'pidgeot',lv:4}] },
+      { id:'ar2', name:'進階組・菁英訓練家', reward:320, exp:80, enemies:[{id:'raichu',lv:3},{id:'golbat',lv:3},{id:'pidgeot',lv:4}] },
       { id:'ar3', name:'大師組・星輝冠軍', reward:600, exp:140, enemies:[{id:'charizard',lv:5},{id:'blastoise',lv:5},{id:'venusaur',lv:5},{id:'gyarados',lv:6}] },
       { id:'ar4', name:'傳說組・星神試煉', reward:1000, exp:220, enemies:[{id:'dragonite',lv:6},{id:'mewtwo',lv:6},{id:'pikachu',lv:7}] }
     ];
 
     const SAVE_KEY = 'stardust_era_duel_save_pokemon_30_bg';
     const DEFAULT_SAVE = { diamonds: 2000, owned: { charmander:{lv:2,star:1,exp:0}, squirtle:{lv:1,star:1,exp:0}, bulbasaur:{lv:1,star:1,exp:0}, pikachu:{lv:1,star:1,exp:0}, pidgey:{lv:1,star:1,exp:0} }, team: ['charmander','squirtle','bulbasaur'], cleared: [], lastCheckIn: '', helpSeen: true };
-    let state = loadSave();
-    function loadSave() { try { const raw = localStorage.getItem(SAVE_KEY); if (raw) { const parsed = JSON.parse(raw); Object.keys(parsed.owned || {}).forEach(id => { if (parsed.owned[id].star === undefined) parsed.owned[id].star = 1; if (parsed.owned[id].exp === undefined) parsed.owned[id].exp = 0; }); return { ...DEFAULT_SAVE, ...parsed }; } } catch (e) {} return JSON.parse(JSON.stringify(DEFAULT_SAVE)); }
-    function persistSave() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(state)); } catch (e) {} document.getElementById('ui-diamonds').textContent = state.diamonds; }
+    const BACKUP_KEYS = [1,2,3].map(n=>SAVE_KEY+'_backup_'+n);
+    let saveBlocked=false, saveNotice='', committedRaw=null;
+const MISSION_DEFS=[['daily','win',3,100],['daily','draw',3,100],['daily','evolve',1,200],['weekly','win',15,500],['weekly','draw',10,300],['weekly','evolve',3,400],['forever','collect',10,500],['forever','collect',25,1000],['forever','collect',75,2000],['forever','win',50,1000]].map(([period,event,target,reward])=>({id:period+'_'+event+'_'+target,period,event,target,reward}));
+function missionDates(now=new Date()){
+ const key=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+ const monday=new Date(now.getFullYear(),now.getMonth(),now.getDate());monday.setDate(monday.getDate()-(monday.getDay()+6)%7);return {daily:key(now),weekly:key(monday),forever:'all'};
+}
+function normalizeMissions(raw,owned){
+ const out={};for(const p of ['daily','weekly','forever']){const v=raw?.[p];const key=v?.key??'';if(typeof key!=='string'||(key!==''&&key!=='all'&&!/^\d{4}-\d{2}-\d{2}$/.test(key)))throw Error('mission date');const counts={};for(const e of ['win','draw','evolve','collect']){const n=v?.counts?.[e]??0;if(!Number.isSafeInteger(n)||n<0)throw Error('mission count');counts[e]=n;}const claimed=v?.claimed??[];if(!Array.isArray(claimed)||new Set(claimed).size!==claimed.length||claimed.some(id=>!MISSION_DEFS.some(d=>d.id===id&&d.period===p)))throw Error('mission claim');out[p]={key,counts,claimed:[...claimed]};}const ids=raw?.collectedIds??[];if(!Array.isArray(ids)||ids.some(id=>typeof id!=='string'||!MONSTER_INDEX.has(id)))throw Error('collection ids');out.collectedIds=[...new Set([...ids,...Object.keys(owned)])].sort();out.forever.counts.collect=Math.max(out.forever.counts.collect,out.collectedIds.length);return out;
+}
+function missionView(now=new Date()){
+ const m=normalizeMissions(state.missions,state.owned),dates=missionDates(now);for(const p of ['daily','weekly','forever']){if(m[p].key<dates[p]&&p!=='forever')m[p]={key:dates[p],counts:{win:0,draw:0,evolve:0,collect:0},claimed:[]};if(p==='forever')m[p].key='all';}return m;
+}
+function missionEvent(event,n=1){const m=missionView();for(const p of ['daily','weekly','forever'])if(p==='forever'||m[p].key===missionDates()[p])m[p].counts[event]=Math.min(Number.MAX_SAFE_INTEGER,m[p].counts[event]+n);state.missions=m;}
+function claimMission(id){return lockedAction(()=>{const d=MISSION_DEFS.find(x=>x.id===id);if(!d)return false;const m=missionView(),p=m[d.period];if((d.period!=='forever'&&p.key!==missionDates()[d.period])||p.claimed.includes(id)||p.counts[d.event]<d.target)return false;if(!transact(()=>{state.missions=m;state.missions[d.period].claimed.push(id);state.diamonds+=d.reward;})){transactionFailed();return false;}document.getElementById('ui-diamonds').textContent=state.diamonds;renderMissions();return true;});}
+function renderMissions(){const el=document.getElementById('mission-list');if(!el)return;const m=missionView(),labels={daily:'每日',weekly:'每週',forever:'永久'},events={win:'戰鬥勝利',draw:'召喚次數',evolve:'進化次數',collect:'收集種類'};updateMarkup('mission-list',MISSION_DEFS.map(d=>{const p=m[d.period],n=Math.min(d.target,p.counts[d.event]),done=p.claimed.includes(d.id);return `<article><strong>${labels[d.period]} · ${events[d.event]}</strong><span>${n}/${d.target} · 💎${d.reward}</span><button onclick="claimMission('${d.id}')" ${done||n<d.target?'disabled':''}>${done?'已領取':'領取'}</button></article>`;}).join(''));}
 
+    function normalizeSave(input) {
+      const obj=x=>x!==null && typeof x==='object' && !Array.isArray(x);
+      const int=(x,min,max=Number.MAX_SAFE_INTEGER)=>Number.isSafeInteger(x)&&x>=min&&x<=max;
+      if(!obj(input)||!int(input.diamonds,0)||!obj(input.owned)||!Array.isArray(input.team)) throw Error('format');
+      const data={...DEFAULT_SAVE,...JSON.parse(JSON.stringify(input))};
+      const ids=new Set(MONSTERS.map(m=>m.id));
+      for(const [id,m] of Object.entries(data.owned)) {
+        if(!ids.has(id)||!obj(m)||!int(m.lv,1,100)) throw Error('monster');
+        if(m.star===undefined)m.star=1;if(m.exp===undefined)m.exp=0;
+        if(!int(m.star,1,5)||!int(m.exp,0))throw Error('growth');
+      }
+      if(data.team.length<1||data.team.length>3||new Set(data.team).size!==data.team.length||data.team.some(id=>typeof id!=='string'||!Object.hasOwn(data.owned,id)))throw Error('team');
+      const stages=new Set([...CHAPTERS,...ARENA_TIERS].map(x=>x.id));
+      if(!Array.isArray(data.cleared)||data.cleared.some(id=>!stages.has(id))||typeof data.helpSeen!=='boolean'||typeof data.lastCheckIn!=='string'||!(/^(|\d{4}-\d{2}-\d{2})$/).test(data.lastCheckIn))throw Error('metadata');
+      data.missions=normalizeMissions(data.missions,data.owned);return data;
+    }
+    function decodeSave(raw){return normalizeSave(JSON.parse(raw));}
+    function saveWarning(message){saveNotice=message;const el=document.getElementById?.('save-safety-warning');if(el){el.textContent=message;el.hidden=!message;}}
+    let journalBlocked=false;
+    const JOURNAL_KEYS=[SAVE_KEY+'_journal',SAVE_KEY+'_journal_mirror'];
+    const SAVE_KEYS=[SAVE_KEY,...BACKUP_KEYS];
+    function snapshot(){return SAVE_KEYS.map(k=>localStorage.getItem(k));}
+    function journalChecksum(j){let h=2166136261;const s=JSON.stringify([j.v,j.id,j.seq,j.phase,j.before,j.after]);for(let i=0;i<s.length;i++)h=Math.imul(h^s.charCodeAt(i),16777619);return (h>>>0).toString(16).padStart(8,'0');}
+    function sealJournal(j){j.v=2;j.checksum=journalChecksum(j);return JSON.stringify(j);}
+    function readJournal(raw){if(raw===null)return null;const j=JSON.parse(raw);if(![1,2].includes(j.v)||typeof j.id!=='string'||!['prepared','committed','aborted'].includes(j.phase)||![j.before,j.after].every(a=>Array.isArray(a)&&a.length===4&&a.every(x=>x===null||typeof x==='string')))throw Error('journal format');decodeSave(j.after[0]);if(j.v===2){if(!Number.isSafeInteger(j.seq)||j.seq<1||j.checksum!==journalChecksum(j))throw Error('journal checksum');}else j.seq=0;return j;}
+    function applySnapshot(a){a.forEach((v,i)=>{if(localStorage.getItem(SAVE_KEYS[i])===v)return;if(v===null)localStorage.removeItem(SAVE_KEYS[i]);else localStorage.setItem(SAVE_KEYS[i],v);});}
+    function selectJournal(raws){const entries=raws.map(r=>{try{return readJournal(r);}catch(e){return null;}});const [a,b]=entries;if(!a&&!b){if(raws.some(r=>r!==null))throw Error('journal damaged');return null;}if(!a||!b)return a||b;if(a.seq!==b.seq)return a.seq>b.seq?a:b;if(a.id!==b.id){if(a.v===1&&b.v===1)return a;throw Error('journal conflict');}if(JSON.stringify([a.before,a.after])!==JSON.stringify([b.before,b.after]))throw Error('journal snapshot conflict');if(a.phase===b.phase)return a;if(a.phase==='prepared')return b;if(b.phase==='prepared')return a;throw Error('journal phase conflict');}
+    function recoverJournal(){if(!held)return false;
+      try{const raws=JOURNAL_KEYS.map(k=>localStorage.getItem(k));const j=selectJournal(raws);if(!j)return;
+      if(j.phase==='prepared'){applySnapshot(j.before);j.phase='aborted';}
+      else if(raws[0]!==raws[1])applySnapshot(j.phase==='committed'?j.after:j.before);
+      if(j.seq===0)j.seq=1;const raw=sealJournal(j);for(const k of JOURNAL_KEYS)if(localStorage.getItem(k)!==raw)localStorage.setItem(k,raw);
+      }catch(e){journalBlocked=true;saveBlocked=true;throw e;}
+    }
+    function commitSnapshot(before,after,id,explicitImport=false){if(!held)return false;
+      if(journalBlocked||(saveBlocked&&!explicitImport))return false;
+      let old;try{old=selectJournal(JOURNAL_KEYS.map(k=>localStorage.getItem(k)));}catch(e){journalBlocked=true;saveBlocked=true;throw e;}
+      if(old&&old.id===id)return false;
+      const seq=(old?.seq||0)+1;if(!Number.isSafeInteger(seq))return false;
+      const j={v:2,id,seq,phase:'prepared',before,after};const prepared=sealJournal(j);
+      try{localStorage.setItem(JOURNAL_KEYS[0],prepared);localStorage.setItem(JOURNAL_KEYS[1],prepared);applySnapshot(after);j.phase='committed';localStorage.setItem(JOURNAL_KEYS[0],sealJournal(j));}
+      catch(e){try{recoverJournal();}catch(e2){saveBlocked=true;journalBlocked=true;}throw e;}
+      try{localStorage.setItem(JOURNAL_KEYS[1],sealJournal(j));}catch(e){journalBlocked=true;saveBlocked=true;saveWarning('Journal mirror pending');}
+      return true;
+    }
+    function loadSave(){if(!held)throw Error("lock required");
+      try {
+        try{recoverJournal();}catch(e){journalBlocked=true;throw e;} const keys=[SAVE_KEY,...BACKUP_KEYS], raws=keys.map(k=>localStorage.getItem(k));
+        for(let i=0;i<raws.length;i++){
+          if(raws[i]===null)continue;
+          let data;try{data=decodeSave(raws[i]);}catch(e){continue;}
+          committedRaw=JSON.stringify(data);
+          if(i>0){try{localStorage.setItem(SAVE_KEY,committedRaw);saveNotice='已從備份 '+i+' 恢復存檔。';}catch(e){saveBlocked=true;saveNotice='備份可讀取，但主存檔恢復失敗；已停止寫入。';}}
+          return data;
+        }
+        if(raws.some(x=>x!==null)){saveBlocked=true;saveNotice='所有可用存檔均損壞；已停止寫入，請匯入有效存檔。';}
+      }catch(e){saveBlocked=true;journalBlocked=true;saveNotice='無法讀取儲存空間；已停止寫入。';}
+      return JSON.parse(JSON.stringify(DEFAULT_SAVE));
+    }
+    function writeSave(candidate, explicitImport=false){if(!held)return false;
+      if(journalBlocked||(saveBlocked&&!explicitImport)){saveWarning(saveNotice||'存檔已鎖定。');return false;}
+      try{
+        const raw=JSON.stringify(normalizeSave(candidate));
+        const previous=localStorage.getItem(SAVE_KEY);
+        let validPrevious=false;try{if(previous!==null){decodeSave(previous);validPrevious=true;}}catch(e){}
+        if(validPrevious&&previous===raw){committedRaw=raw;saveBlocked=false;return true;}
+        const before=snapshot(), after=before.slice();
+        if(validPrevious){for(let i=3;i>=2;i--){try{if(before[i-1]!==null){decodeSave(before[i-1]);after[i]=before[i-1];}}catch(e){}}after[1]=previous;}
+        after[0]=raw;
+        const id=globalThis.crypto?.randomUUID?.() || Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);
+        if(!commitSnapshot(before,after,id,explicitImport))return false;
+        committedRaw=raw;if(!journalBlocked){saveBlocked=false;saveWarning('');}return true;
+      }catch(e){saveWarning('存檔失敗：資料未確認保存，請勿關閉頁面。');return false;}
+    }
+    let state=JSON.parse(JSON.stringify(DEFAULT_SAVE));
+    function persistSave(){return lockedAction(()=>persistSaveInside());}
+    function persistSaveInside(){if(!held)return false;const ok=writeSave(state);const el=document.getElementById('ui-diamonds');if(el)el.textContent=state.diamonds;return ok;}
+    function acceptImportedSave(input){return lockedAction(()=>acceptImportedSaveInside(input));}
+    function acceptImportedSaveInside(input){if(!held)return false;if(journalBlocked||transactionBusy)return false;const next=normalizeSave(input);if(!writeSave(next,true))return false;state=next;return true;}
+
+    let transactionBusy=false, gachaBusy=false;
+    function transact(mutator){if(!held)return false;
+      if(transactionBusy||saveBlocked||journalBlocked)return false;
+      transactionBusy=true; const before=state;
+      try { state=JSON.parse(JSON.stringify(before)); state.missions=missionView(); mutator();
+        state.missions=missionView();
+        if(!writeSave(state)){state=before;return false;} return true;
+      } catch(e){state=before;saveWarning('交易失敗，未提交。');return false;}
+      finally{transactionBusy=false;}
+    }
+    // Opt-in module: legacy synchronous entry points are not migrated in A4.4-A.
+    const TRANSACTION_LOCK_NAME=SAVE_KEY+'_exclusive_transaction';
+    let lockQueue=Promise.resolve();
+    function captureLockToken(){
+      const saves=snapshot(), journals=JOURNAL_KEYS.map(k=>localStorage.getItem(k));
+      const j=selectJournal(journals);
+      return JSON.stringify({saves,journals,seq:j?.seq||0});
+    }
+    function queueLockedTransaction(expected,mutator){
+      const task=async()=>{
+        const locks=globalThis.navigator?.locks;
+        if(typeof locks?.request!=='function')return {ok:false,reason:'unsupported'};
+        try{return await locks.request(TRANSACTION_LOCK_NAME,{mode:'exclusive'},lock=>{
+          if(!lock)return {ok:false,reason:'lock-unavailable'};
+          held=true;try{
+          if(saveBlocked||journalBlocked||transactionBusy)return {ok:false,reason:'blocked'};
+          try{
+            if(typeof expected!=='string'||captureLockToken()!==expected)return {ok:false,reason:'stale'};
+            recoverJournal();
+            if(captureLockToken()!==expected)return {ok:false,reason:'recovered-retry'};
+            const raw=localStorage.getItem(SAVE_KEY);
+            state=raw===null?JSON.parse(JSON.stringify(DEFAULT_SAVE)):decodeSave(raw);
+            if(typeof mutator!=='function')return {ok:false,reason:'invalid'};
+            const ok=transact(()=>{const result=mutator();if(result&&typeof result.then==='function')throw Error('async mutator');});
+            return {ok,reason:ok?'committed':'transaction-failed'};
+          }catch(e){return {ok:false,reason:'storage-or-journal'};}
+          }finally{held=false;}
+        });}catch(e){return {ok:false,reason:'lock-failed'};}
+      };
+      const pending=lockQueue.then(task);lockQueue=pending.then(()=>{},()=>{});return pending;
+    }
+    let held=false, pendingAction=false, viewToken=null;
+    async function lockedAction(fn, startup=false, expected=viewToken){
+      if(pendingAction)return false;
+      pendingAction=true;
+      try{
+        const locks=globalThis.navigator?.locks;
+        if(typeof locks?.request!=='function')throw Error('unsupported');
+        return await locks.request(TRANSACTION_LOCK_NAME,{mode:'exclusive'},lock=>{
+          if(!lock)throw Error('lock unavailable');
+          held=true;
+          try{
+            if(startup){state=loadSave();if(journalBlocked)return false;viewToken=captureLockToken();return fn();}
+            const actual=captureLockToken();
+            if(!startup&&actual!==expected){state=loadSave();if(journalBlocked){transactionFailed();return false;}viewToken=captureLockToken();renderAll();transactionFailed();return false;}
+            state=loadSave();if(journalBlocked){transactionFailed();return false;}viewToken=captureLockToken();
+            if(!startup&&viewToken!==actual){renderAll();transactionFailed();return false;}
+            const result=fn();try{viewToken=captureLockToken();}catch(e){journalBlocked=true;saveBlocked=true;saveWarning("Storage refresh failed");}return result;
+          }finally{held=false;}
+        });
+      }catch(e){saveWarning('Storage lock unavailable: '+e.message);if(!startup)transactionFailed();return false;}
+      finally{pendingAction=false;}
+    }
+    function initializeLocked(){return lockedAction(()=>true,true);}
+    function transactionFailed(){showToast('⚠️','交易未完成','資源未提交，請確認存檔狀態。');}
     function expForLevel(lv) { return 50 + (lv - 1) * 25; }
     function grantExp(id, amount) { const owned = state.owned[id]; if (!owned || owned.lv >= 100) return 0; owned.exp = (owned.exp || 0) + amount; let levelUps = 0; while (owned.lv < 100 && owned.exp >= expForLevel(owned.lv)) { owned.exp -= expForLevel(owned.lv); owned.lv += 1; levelUps += 1; } return levelUps; }
-    function grantBattleExp(baseExp) { const results = []; const uniqueIds = [...new Set(battle.playerTeam.map(m => m.id))]; uniqueIds.forEach((id, idx) => { const amount = idx === 0 ? baseExp : Math.round(baseExp * 0.6); const owned = state.owned[id]; if (owned) { const before = owned.lv; const ups = grantExp(id, amount); results.push({ id, name: (MONSTERS.find(m => m.id === id) || {}).name || id, amount, levelUps: ups, toLv: owned.lv }); if (ups > 0) { SFX.levelUp(); VIB.medium(); } } }); return results; }
-    function getMonsterStats(id, customLv = null, customStar = null) { const m = MONSTERS.find(x => x.id === id) || MONSTERS[0]; const owned = state.owned[id]; const lv = customLv !== null ? customLv : (owned?.lv || 1); const star = customStar !== null ? customStar : (owned?.star || 1); const lvScale = 1 + (lv - 1) * 0.14, starScale = 1 + (star - 1) * 0.08; const stats = { ...m, lv, star, maxHp: Math.round(m.hp * lvScale * starScale), atk: Math.round(m.atk * lvScale * starScale), spd: Math.round(m.spd * lvScale) }; stats.dmgReduce = 0; stats.dmgBoost = 0; if (star >= 3) stats.dmgReduce = 0.08; if (star >= 5) stats.dmgBoost = 0.12; return stats; }
+    function grantBattleExp(baseExp) { const results = []; const uniqueIds = [...new Set(battle.playerTeam.map(m => m.id))]; uniqueIds.forEach((id, idx) => { const amount = idx === 0 ? baseExp : Math.round(baseExp * 0.6); const owned = state.owned[id]; if (owned) { const before = owned.lv; const ups = grantExp(id, amount); results.push({ id, name: (MONSTER_INDEX.get(id) || {}).name || id, amount, levelUps: ups, toLv: owned.lv });  } }); return results; }
+    function getMonsterStats(id, customLv = null, customStar = null) { const m = MONSTER_INDEX.get(id) || MONSTERS[0]; const owned = state.owned[id]; const lv = customLv !== null ? customLv : (owned?.lv || 1); const star = customStar !== null ? customStar : (owned?.star || 1); const lvScale = 1 + (lv - 1) * 0.14, starScale = 1 + (star - 1) * 0.08; const stats = { ...m, lv, star, maxHp: Math.round(m.hp * lvScale * starScale), atk: Math.round(m.atk * lvScale * starScale), spd: Math.round(m.spd * lvScale) }; stats.dmgReduce = 0; stats.dmgBoost = 0; if (star >= 3) stats.dmgReduce = 0.08; if (star >= 5) stats.dmgBoost = 0.12; return stats; }
 
     function exportSave() { const blob = new Blob([JSON.stringify(state, null, 2)], { type:'application/json' }); const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = `stardust_duel_save_${new Date().toISOString().slice(0,10)}.json`; a.click(); URL.revokeObjectURL(url); showToast('📦','匯出成功','已將遊戲存檔下載為 JSON 檔案。'); }
-    function importSave(event) { const file = event.target.files[0]; if (!file) return; const reader = new FileReader(); reader.onload = (e) => { try { const data = JSON.parse(e.target.result); if (!data.owned || !Array.isArray(data.team)) throw new Error('Invalid'); Object.keys(data.owned).forEach(id => { if (data.owned[id].star === undefined) data.owned[id].star = 1; if (data.owned[id].exp === undefined) data.owned[id].exp = 0; }); state = { ...DEFAULT_SAVE, ...data }; persistSave(); renderAll(); showToast('✅','匯入成功','存檔已成功載入！'); } catch { showToast('⚠️','匯入失敗','檔案格式不正確。'); } }; reader.readAsText(file); event.target.value = ''; }
+    function importSave(event) { const file=event.target.files[0]; if(!file)return; const reader=new FileReader(); reader.onload=async e=>{try{if(!await acceptImportedSave(JSON.parse(e.target.result)))throw Error('write');renderAll();showToast('OK','匯入成功','存檔已成功載入！');}catch(e){showToast('!','匯入失敗','格式不正確或儲存失敗。');}};reader.onerror=()=>showToast('!','匯入失敗','無法讀取檔案。');reader.readAsText(file);event.target.value=''; }
     function openResetConfirm() { document.getElementById('toast-icon').textContent = '⚠️'; document.getElementById('toast-title').textContent = '確定要重置進度嗎？'; document.getElementById('toast-msg').textContent = '此動作將清除所有精靈、鑽石與通關紀錄，無法復原。'; document.getElementById('toast-actions').innerHTML = `<button onclick="closeModal('toast-modal')" class="px-5 py-2 rounded-xl bg-slate-700 text-sm font-bold text-slate-200">取消</button><button onclick="confirmReset()" class="px-5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-sm font-bold text-white">確定重置</button>`; document.getElementById('toast-modal').classList.remove('hidden'); }
-    function confirmReset() { state = JSON.parse(JSON.stringify(DEFAULT_SAVE)); persistSave(); renderAll(); closeModal('toast-modal'); showToast('🔄','已重置','進度已恢復為初始狀態。'); }
+    function confirmReset(){return lockedAction(()=>confirmResetInside());}
+    function confirmResetInside(){if(!held)return false; if(saveBlocked||journalBlocked||transactionBusy||!writeSave(DEFAULT_SAVE)){transactionFailed();return false;} state = JSON.parse(JSON.stringify(DEFAULT_SAVE)); renderAll(); closeModal('toast-modal'); showToast('🔄','已重置','進度已恢復為初始狀態。'); }
 
-    function switchTab(tab) { SFX.click(); ['story','gacha','team','arena','battle'].forEach(id => { const el = document.getElementById(`view-${id}`); el.classList.toggle('hidden', id !== tab); el.classList.toggle('flex', id === tab); el.classList.toggle('flex-col', id === tab); }); document.querySelectorAll('.nav-btn').forEach(btn => { const active = btn.dataset.tab === tab; btn.classList.toggle('text-indigo-300', active); btn.classList.toggle('bg-indigo-500/20', active); btn.classList.toggle('text-slate-400', !active); }); if (tab === 'team') renderTeamView(); if (tab === 'story') renderChapters(); if (tab === 'arena') renderArena(); }
+    function switchTab(tab) { if(tab!=="battle"&&battle&&!battle.ended)invalidateBattle(); SFX.click(); ['home','story','gacha','team','arena','battle'].forEach(id => { const el = document.getElementById(`view-${id}`); el.classList.toggle('hidden', id !== tab); el.classList.toggle('flex', id === tab); el.classList.toggle('flex-col', id === tab); }); document.querySelectorAll('.nav-btn').forEach(btn => { const active = btn.dataset.tab === tab; if(active)btn.setAttribute('aria-current','page');else btn.removeAttribute('aria-current'); btn.classList.toggle('text-indigo-300', active); btn.classList.toggle('bg-indigo-500/20', active); btn.classList.toggle('text-slate-400', !active); }); if (tab === 'home') renderHome(); if (tab === 'team') renderTeamView(); if (tab === 'story') renderChapters(); if (tab === 'arena') renderArena(); }
     function showToast(icon, title, msg) { document.getElementById('toast-icon').textContent = icon; document.getElementById('toast-title').textContent = title; document.getElementById('toast-msg').textContent = msg; document.getElementById('toast-actions').innerHTML = `<button onclick="closeModal('toast-modal')" class="btn-primary px-6 py-2 rounded-xl text-sm font-bold">確定</button>`; document.getElementById('toast-modal').classList.remove('hidden'); }
-    function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+    function closeModal(id) { if(id==='switch-modal'){cancelSwitch();return;} document.getElementById(id).classList.add('hidden'); }
     function openTypeChart() { SFX.click(); document.getElementById('type-modal').classList.remove('hidden'); }
-    function dailyCheckIn() { const today = new Date().toISOString().slice(0,10); if (state.lastCheckIn === today) { showToast('📅','今日已簽到','明天再來領取免費的 300 星塵鑽石吧！'); return; } state.lastCheckIn = today; state.diamonds += 300; persistSave(); SFX.win(); VIB.medium(); showToast('🎁','簽到成功','獲得 300 星塵鑽石！快去祈願召喚強大精靈吧！'); }
+    function dailyCheckIn(){return lockedAction(()=>dailyCheckInInside());}
+    function dailyCheckInInside(){if(!held)return false; const today = missionDates().daily; if (state.lastCheckIn >= today) { showToast('📅','今日已簽到','明天再來領取免費的 300 星塵鑽石吧！'); return; } if(!transact(()=>{state.lastCheckIn = today; state.diamonds += 300;})){transactionFailed();return;} document.getElementById("ui-diamonds").textContent=state.diamonds; SFX.win(); VIB.medium(); showToast('🎁','簽到成功','獲得 300 星塵鑽石！快去祈願召喚強大精靈吧！'); }
 
     let storyQueue = [], storyCallback = null, typingTimer = null;
     function playStory(lines, onDone) { storyQueue = [...lines]; storyCallback = onDone; document.getElementById('story-modal').classList.remove('hidden'); nextStoryLine(); }
@@ -736,17 +3007,36 @@
       document.getElementById('owned-count').textContent = Object.keys(state.owned).length;
       document.getElementById('total-count').textContent = MONSTERS.length;
       document.getElementById('team-count-badge').textContent = `已編隊 ${state.team.length} / 3`;
-      document.getElementById('team-slots').innerHTML = [0,1,2].map(i => { const id = state.team[i]; if (!id) return `<div class="rounded-lg border-2 border-dashed border-slate-700 p-2 flex items-center justify-center text-[10px] text-slate-500 min-h-[72px]">空位</div>`; const m = getMonsterStats(id); return `<div class="rounded-lg p-2 rarity-${m.rarity} flex items-center gap-2"><div class="w-12 h-12 shrink-0">${renderMonsterSVG(id)}</div><div class="min-w-0 flex-1"><div class="flex items-center gap-1 flex-wrap"><span class="text-[9px] font-black px-1 py-0.5 rounded bg-black/40 text-amber-300">${m.rarity}</span>${renderTypeTags(m.types)}<span class="star-badge text-[9px] font-black">${renderStars(m.star)}</span></div><div class="text-[11px] font-black text-white truncate">${m.name}</div><div class="text-[9px] text-slate-300">Lv.${m.lv} HP${m.maxHp} 攻${m.atk}</div>${renderExpBar(id, true)}<button onclick="event.stopPropagation(); toggleTeamMember('${id}')" class="mt-1 text-[9px] px-1.5 py-0.5 rounded bg-rose-900/70 hover:bg-rose-800 text-rose-200">移除</button></div></div>`; }).join('');
-      const ownedIds = Object.keys(state.owned);
-      document.getElementById('monster-dex').innerHTML = ownedIds.map(id => { const m = MONSTERS.find(x => x.id === id); if (!m) return ''; const inTeam = state.team.includes(id); const stats = getMonsterStats(id); const evo = EVO_CHAINS[id]; const canEvolve = evo && stats.lv >= evo.lv; return `<div class="rounded-lg p-2 flex flex-col items-center text-center relative transition rarity-${m.rarity}">${inTeam?'<span class="absolute top-1 right-1 px-1 py-0.5 rounded bg-emerald-500 text-[8px] font-black text-slate-950">出戰中</span>':''}<span class="self-start text-[8px] font-black px-1 py-0.5 rounded bg-black/40 ${m.rarity==='SSR'?'text-amber-300':m.rarity==='SR'?'text-purple-300':'text-sky-300'}">${m.rarity}</span><div class="w-14 h-14 my-0.5">${renderMonsterSVG(m.id)}</div><div class="text-[10px] font-black text-white truncate w-full">${m.name}</div><div class="flex gap-1 mt-0.5">${renderTypeTags(m.types)}</div><div class="star-badge text-[8px] font-black">${renderStars(stats.star)}</div><div class="text-[8px] text-slate-300">Lv.${stats.lv}${m.legendary?' ・傳說':''}</div>${renderExpBar(m.id, true)}<button onclick="event.stopPropagation(); toggleTeamMember('${m.id}')" class="mt-1 text-[9px] px-1.5 py-0.5 rounded hw-btn ${inTeam?'text-rose-200':'text-indigo-200'}">${inTeam?'移除':'編隊'}</button>${canEvolve?`<button onclick="event.stopPropagation(); evolveMonster('${m.id}')" class="evolve-btn mt-0.5 text-[8px] px-1.5 py-0.5 rounded font-black">進化</button>`:''}</div>`; }).join('');
+      document.getElementById('team-slots').innerHTML = [0,1,2].map(i => { const id = state.team[i]; if (!id) return `<div class="rounded-lg border-2 border-dashed border-slate-700 p-2 flex items-center justify-center text-[10px] text-slate-500 min-h-[72px]">空位</div>`; const m = getMonsterStats(id); return `<div class="rounded-lg p-2 rarity-${m.rarity} flex items-center gap-2"><div class="w-12 h-12 shrink-0">${renderMonsterSVG(id)}</div><div class="min-w-0 flex-1"><div class="flex items-center gap-1 flex-wrap"><span class="text-[9px] font-black px-1 py-0.5 rounded bg-black/40 text-amber-300">${m.rarity}</span>${renderTypeTags(m.types)}<span class="star-badge text-[9px] font-black">${renderStars(m.star)}</span></div><div class="text-[11px] font-black text-white truncate">${m.name}</div><div class="text-[9px] text-slate-300">Lv.${m.lv} HP${m.maxHp} 攻${m.atk}</div>${renderExpBar(id, true)}<button onclick="moveTeamMember('${id}',-1)" ${i===0?'disabled':''}>↑</button><button onclick="moveTeamMember('${id}',1)" ${i===state.team.length-1?'disabled':''}>↓</button><button onclick="event.stopPropagation(); toggleTeamMember('${id}')" class="mt-1 text-[9px] px-1.5 py-0.5 rounded bg-rose-900/70 hover:bg-rose-800 text-rose-200">移除</button></div></div>`; }).join('');
+      renderDex();document.getElementById("dex-detail").hidden=true;
     }
-    function toggleTeamMember(id) { SFX.click(); VIB.light(); if (!state.owned[id]) return; const idx = state.team.indexOf(id); if (idx >= 0) { if (state.team.length <= 1) { showToast('⚠️','無法移除','隊伍至少需要保留 1 隻出戰精靈！'); return; } state.team.splice(idx, 1); } else { if (state.team.length >= 3) { showToast('⚠️','隊伍已滿','最多只能編隊 3 隻精靈，請先移除一隻。'); return; } state.team.push(id); } persistSave(); renderTeamView(); }
+let dexPage=0;
+function dexResults(q='',ownership='',type='',rarity=''){
+ q=q.trim().toLowerCase();return MONSTERS.filter(m=>(!q||m.name.toLowerCase().includes(q)||m.id.includes(q))&&(!ownership||(ownership==='owned')===!!state.owned[m.id])&&(!type||m.types.includes(type))&&(!rarity||m.rarity===rarity));
+}
+function dexFilter(){dexPage=0;renderDex();}
+function dexMove(d){dexPage+=d;renderDex();}
+function renderDex(){
+ const el=id=>document.getElementById(id);const type=el('dex-type');if(!type.options||type.options.length<=1)type.innerHTML='<option value="">全部屬性</option>'+Object.entries(TYPE_META).map(([k,v])=>`<option value="${k}">${v.label}</option>`).join('');
+ const rows=dexResults(el('dex-query').value||'',el('dex-owned').value||'',type.value||'',el('dex-rarity').value||'');const pages=Math.max(1,Math.ceil(rows.length/12));dexPage=Math.max(0,Math.min(dexPage,pages-1));
+ el('dex-page').textContent=`${dexPage+1} / ${pages} · ${rows.length}`;el('dex-prev').disabled=dexPage===0;el('dex-next').disabled=dexPage===pages-1;
+ updateMarkup('monster-dex',rows.slice(dexPage*12,dexPage*12+12).map(m=>{const owned=!!state.owned[m.id],s=getMonsterStats(m.id),inTeam=state.team.includes(m.id);return `<article class="dex-card rarity-${m.rarity}"><div class="dex-sprite">${renderMonsterSVG(m.id)}</div><strong>${m.name}</strong><small>${m.rarity} · ${owned?'已收集':'未解鎖'}</small>${renderTypeTags(m.types)}<small>${owned?'Lv.'+s.lv+' '+renderStars(s.star):'基礎能力'}</small><button onclick="dexDetail('${m.id}')">詳細</button>${owned?`<button onclick="toggleTeamMember('${m.id}')">${inTeam?'移除':'編隊'}</button>${EVO_CHAINS[m.id]&&s.lv>=EVO_CHAINS[m.id].lv?`<button onclick="evolveMonster('${m.id}')">進化</button>`:''}`:''}</article>`}).join('')||'<p>沒有符合條件的精靈</p>');
+}
+function dexDetail(id){const m=MONSTER_INDEX.get(id);if(!m)return;const s=getMonsterStats(id),e=EVO_CHAINS[id];const routes=e?[e.next].flat().map(n=>`${MONSTER_INDEX.get(n).name} Lv.${e.lv}${state.owned[id]?' · '+evolutionPreviewText(id,n):''}`).join('<br>'):'無後續進化';document.getElementById('dex-detail').innerHTML=`<button onclick="document.getElementById('dex-detail').hidden=true">關閉詳細</button><strong>${m.name} · ${state.owned[id]?'已收集':'基礎能力'}</strong><p>HP ${s.maxHp} / ATK ${s.atk} / SPD ${s.spd}</p>${m.skills.map(k=>`<p>${k.name} · ${TYPE_META[k.category]?.label||k.category} · 威力 ${k.power} · 冷卻 ${k.cd} · 能量 ${k.energy>0?'+':''}${k.energy} · 命中 ${k.accuracy}%</p>`).join('')}<p>${routes}</p>`;document.getElementById('dex-detail').hidden=false;}
+function moveTeamMember(id,d){return lockedAction(()=>{const i=state.team.indexOf(id),j=i+d;if(!held||![-1,1].includes(d)||i<0||j<0||j>=state.team.length)return false;if(!transact(()=>{[state.team[i],state.team[j]]=[state.team[j],state.team[i]]})){transactionFailed();return false;}renderTeamView();return true;});}
 
-    function evolveMonster(id) { const evo = EVO_CHAINS[id]; if (!evo) return; const owned = state.owned[id]; if (!owned || owned.lv < evo.lv) { showToast('⚠️','等級不足',`需要 Lv.${evo.lv} 才能進化。`); return; } const nextIds = Array.isArray(evo.next) ? evo.next : [evo.next]; if (nextIds.length > 1) { const listHtml = nextIds.map(nid => { const nm = MONSTERS.find(m => m.id === nid); return `<button onclick="confirmEvolve('${id}','${nid}')" class="w-full p-3 rounded-lg hw-btn flex items-center justify-between"><span class="font-bold text-sm">${TYPE_META[nm.types[0]].emoji} ${nm.name}</span><span class="text-[10px] text-slate-300">${nm.types.map(t=>TYPE_META[t].label).join('/')}</span></button>`; }).join(''); document.getElementById('toast-icon').textContent = '🧬'; document.getElementById('toast-title').textContent = '選擇進化型態'; document.getElementById('toast-msg').textContent = '伊布可以進化成多種型態，選擇一隻：'; document.getElementById('toast-actions').innerHTML = listHtml + `<button onclick="closeModal('toast-modal')" class="w-full py-2 rounded-xl bg-slate-700 text-sm font-bold text-slate-200 mt-2">取消</button>`; document.getElementById('toast-modal').classList.remove('hidden'); return; } confirmEvolve(id, nextIds[0]); }
-    function confirmEvolve(id, nextId) { closeModal('toast-modal'); const owned = state.owned[id]; const nextMon = MONSTERS.find(m => m.id === nextId); if (!nextMon || !owned) return; const wasInTeam = state.team.includes(id); const newLv = owned.lv, newStar = owned.star || 1, newExp = owned.exp || 0; if (state.owned[nextId]) { state.owned[nextId].lv = Math.max(state.owned[nextId].lv, newLv); state.owned[nextId].star = Math.min(5, (state.owned[nextId].star || 1) + newStar); state.owned[nextId].exp = Math.max(state.owned[nextId].exp || 0, newExp); } else { state.owned[nextId] = { lv: newLv, star: newStar, exp: newExp }; } delete state.owned[id]; if (wasInTeam) { const ti = state.team.indexOf(id); if (ti >= 0) state.team[ti] = nextId; } persistSave(); SFX.evolve(); VIB.super(); spawnConfetti(30); screenFlash('win'); renderTeamView(); showToast('✨','進化成功！',`${MONSTERS.find(x=>x.id===id).name} 進化為 ${nextMon.name}！`); }
+        function toggleTeamMember(id){return lockedAction(()=>toggleTeamMemberInside(id));}
+    function toggleTeamMemberInside(id){if(!held)return false; SFX.click(); VIB.light(); if (!state.owned[id]) return; const idx = state.team.indexOf(id); if (idx >= 0) { if (state.team.length <= 1) { showToast('⚠️','無法移除','隊伍至少需要保留 1 隻出戰精靈！'); return; } if(!transact(()=>state.team.splice(idx,1))){transactionFailed();return;} } else { if (state.team.length >= 3) { showToast('⚠️','隊伍已滿','最多只能編隊 3 隻精靈，請先移除一隻。'); return; } if(!transact(()=>state.team.push(id))){transactionFailed();return;} } renderTeamView(); }
+
+    function evolutionPreview(id,nextId){const a=state.owned[id],b=state.owned[nextId];if(!a)return null;return {before:getMonsterStats(id),after:getMonsterStats(nextId,b?Math.max(a.lv,b.lv):a.lv,b?Math.min(5,a.star+b.star):a.star)};}
+    function evolutionPreviewText(id,nextId){const {before:a,after:b}=evolutionPreview(id,nextId);return `Lv.${a.lv} → ${b.lv} ★${a.star} → ${b.star} | HP ${a.maxHp} → ${b.maxHp} | ATK ${a.atk} → ${b.atk} | SPD ${a.spd} → ${b.spd}`;}
+    function evolveMonster(id) { const evo = EVO_CHAINS[id]; if (!evo) return; const owned = state.owned[id]; if (!owned || owned.lv < evo.lv) { showToast('⚠️','等級不足',`需要 Lv.${evo.lv} 才能進化。`); return; } const nextIds = Array.isArray(evo.next) ? evo.next : [evo.next]; { const listHtml = nextIds.map(nid => { const nm = MONSTERS.find(m => m.id === nid); return `<button onclick="confirmEvolve('${id}','${nid}')" class="w-full p-3 rounded-lg hw-btn flex items-center justify-between"><span class="font-bold text-sm">${TYPE_META[nm.types[0]].emoji} ${nm.name}</span><span class="text-[10px] text-slate-300">${nm.types.map(t=>TYPE_META[t].label).join('/')}<br>${evolutionPreviewText(id,nid)}</span></button>`; }).join(''); document.getElementById('toast-icon').textContent = '🧬'; document.getElementById('toast-title').textContent = '選擇進化型態'; document.getElementById('toast-msg').textContent = '確認進化前後能力，再選擇進化型態：'; document.getElementById('toast-actions').innerHTML = listHtml + `<button onclick="closeModal('toast-modal')" class="w-full py-2 rounded-xl bg-slate-700 text-sm font-bold text-slate-200 mt-2">取消</button>`; document.getElementById('toast-modal').classList.remove('hidden'); return; } confirmEvolve(id, nextIds[0]); }
+    function confirmEvolve(id, nextId){return lockedAction(()=>confirmEvolveInside(id, nextId));}
+    function confirmEvolveInside(id, nextId){if(!held)return false; closeModal('toast-modal'); const owned = state.owned[id]; const nextMon = MONSTER_INDEX.get(nextId); const evo=EVO_CHAINS[id]; if (!nextMon || !owned || !evo || owned.lv<evo.lv || ![evo.next].flat().includes(nextId)) return; if(!transact(()=>{const owned=state.owned[id]; const wasInTeam = state.team.includes(id); const newLv = owned.lv, newStar = owned.star || 1, newExp = owned.exp || 0; if (state.owned[nextId]) { state.owned[nextId].lv = Math.max(state.owned[nextId].lv, newLv); state.owned[nextId].star = Math.min(5, (state.owned[nextId].star || 1) + newStar); state.owned[nextId].exp = Math.max(state.owned[nextId].exp || 0, newExp); } else { state.owned[nextId] = { lv: newLv, star: newStar, exp: newExp }; } delete state.owned[id]; if (wasInTeam) { const ti = state.team.indexOf(id); if (ti >= 0) state.team[ti] = nextId; } state.team=[...new Set(state.team)];missionEvent("evolve"); })){transactionFailed();return;} SFX.evolve(); VIB.super(); spawnConfetti(30); screenFlash('win'); renderTeamView(); showToast('✨','進化成功！',`${MONSTER_INDEX.get(id).name} 進化為 ${nextMon.name}！`); }
 
     function rollOne(guaranteeSR = false) { const r = Math.random(); let rarity = 'R'; if (guaranteeSR) rarity = r < 0.15 ? 'SSR' : 'SR'; else { if (r < 0.05) rarity = 'SSR'; else if (r < 0.30) rarity = 'SR'; } const pool = BASE_MONSTERS.filter(m => m.rarity === rarity); return pool[Math.floor(Math.random() * pool.length)]; }
-    function doGacha(count) { const cost = count === 10 ? 900 : 100; if (state.diamonds < cost) { showToast('💎','星塵鑽石不足','可以前往主線冒險、競技場或每日簽到獲取更多鑽石！'); return; } state.diamonds -= cost; persistSave(); document.getElementById('gacha-overlay').classList.remove('hidden'); SFX.gachaGold(); VIB.heavy(); setTimeout(() => { document.getElementById('gacha-overlay').classList.add('hidden'); const results = []; let hasSR = false; for (let i = 0; i < count; i++) { const isLastGuarantee = (count === 10 && i === 9 && !hasSR); const m = rollOne(isLastGuarantee); if (m.rarity === 'SR' || m.rarity === 'SSR') hasSR = true; let isDup = false, starUp = false; if (state.owned[m.id]) { isDup = true; if (state.owned[m.id].star < 5) { state.owned[m.id].star += 1; starUp = true; } else { grantExp(m.id, 100); } } else { state.owned[m.id] = { lv:1, star:1, exp:0 }; } results.push({ ...m, isDup, starUp }); } persistSave(); renderGachaResults(results); if (results.some(r => r.rarity === 'SSR')) { spawnConfetti(25); VIB.super(); } }, 1050); }
+    function doGacha(count){return lockedAction(()=>doGachaInside(count));}
+    function doGachaInside(count){if(!held)return false; if(gachaBusy||transactionBusy||![1,10].includes(count))return; const cost = count === 10 ? 900 : 100; if (state.diamonds < cost) { showToast('💎','星塵鑽石不足','可以前往主線冒險、競技場或每日簽到獲取更多鑽石！'); return; } const results=[]; gachaBusy=true; if(!transact(()=>{state.diamonds-=cost; let hasSR = false; for (let i = 0; i < count; i++) { const isLastGuarantee = (count === 10 && i === 9 && !hasSR); const m = rollOne(isLastGuarantee); if (m.rarity === 'SR' || m.rarity === 'SSR') hasSR = true; let isDup = false, starUp = false; if (state.owned[m.id]) { isDup = true; if (state.owned[m.id].star < 5) { state.owned[m.id].star += 1; starUp = true; } else { grantExp(m.id, 100); } } else { state.owned[m.id] = { lv:1, star:1, exp:0 }; } results.push({ ...m, isDup, starUp }); } missionEvent("draw",count); })){gachaBusy=false;transactionFailed();return;} document.getElementById('ui-diamonds').textContent=state.diamonds; document.getElementById('gacha-overlay').classList.remove('hidden'); SFX.gachaGold(); VIB.heavy(); setTimeout(()=>{gachaBusy=false; document.getElementById('gacha-overlay').classList.add('hidden'); renderGachaResults(results); if (results.some(r => r.rarity === 'SSR')) { spawnConfetti(25); VIB.super(); } }, 1050); }
     function renderGachaResults(results) { document.getElementById('gacha-results-wrap').classList.remove('hidden'); document.getElementById('gacha-results').innerHTML = results.map((m,i) => `<div class="rounded-lg p-2 text-center rarity-${m.rarity} card-reveal" style="animation-delay:${i*0.08}s"><div class="flex justify-between items-center text-[8px] font-black mb-0.5"><span class="${m.rarity==='SSR'?'text-amber-300':m.rarity==='SR'?'text-purple-300':'text-sky-300'}">${m.rarity}</span><span class="px-1 rounded bg-black/40 text-emerald-300">${m.starUp?'升星+1':m.isDup?'EXP+100':'NEW'}</span></div><div class="w-12 h-12 mx-auto">${renderMonsterSVG(m.id)}</div><div class="text-[10px] font-black text-white truncate mt-0.5">${m.name}</div></div>`).join(''); }
 
     // ========== 戰鬥系統 ==========
@@ -754,6 +3044,8 @@
     function startChapter(chId) { const ch = CHAPTERS.find(x => x.id === chId); if (!ch) return; const bgList = CHAPTER_BGS[chId] || ['bg1.png']; const bg = bgList[Math.floor(Math.random() * bgList.length)]; playStory(ch.preStory, () => initBattle({ title:ch.title, mode:'story', ref:ch, enemies:ch.enemies, reward:ch.reward, expReward:ch.exp, bgFile:bg })); }
     function startArena(arId) { const ar = ARENA_TIERS.find(x => x.id === arId); if (!ar) return; const bg = ARENA_BGS[Math.floor(Math.random() * ARENA_BGS.length)]; initBattle({ title:`競技場・${ar.name}`, mode:'arena', ref:ar, enemies:ar.enemies, reward:ar.reward, expReward:ar.exp, bgFile:bg }); }
     function initBattle(config) {
+      if(config.enemies.some(e=>!MONSTER_INDEX.has(e.id))) { showToast("⚠️","關卡資料缺失","暫時無法進入此關卡"); return; }
+      invalidateBattle();
       const playerTeam = state.team.map(id => { const s = getMonsterStats(id); return { ...s, hp:s.maxHp, maxHp:s.maxHp, energy:2, cds:[0,0,0], status:null, statusTurns:0, atkMod:0, spdMod:0, dmgBoost: s.dmgBoost||0, dmgReduce: s.dmgReduce||0 }; });
       const enemyTeam = config.enemies.map(e => { const s = getMonsterStats(e.id, e.lv, 1); return { ...s, hp:s.maxHp, maxHp:s.maxHp, energy:2, cds:[0,0,0], status:null, statusTurns:0, atkMod:0, spdMod:0, dmgBoost:0, dmgReduce:0 }; });
       battle = { ...config, playerTeam, enemyTeam, pIdx:0, eIdx:0, potions:3, busy:false, ended:false, turnCount:0 };
@@ -767,87 +3059,175 @@
     function updateHpBar(barId, ratio) { const bar = document.getElementById(barId); bar.style.width = `${Math.max(0, ratio * 100)}%`; bar.classList.toggle('low-hp', ratio > 0 && ratio < 0.3); }
     function renderStatusTag(status) { if (!status) return ''; const map = { poison:{label:'中毒',cls:'status-poison'}, burn:{label:'燒傷',cls:'status-burn'}, paralysis:{label:'麻痺',cls:'status-paralysis'}, sleep:{label:'睡眠',cls:'status-sleep'} }; const s = map[status]; if (!s) return ''; return `<span class="status-tag ${s.cls}">${s.label}</span>`; }
 
+    function renderBattleEnergy(side,mon){
+      const value=Math.max(0,Math.min(5,mon.energy));
+      document.getElementById(side+'-energy').textContent=`能量: ${mon.energy} / 5`;
+      document.getElementById(side+'-energy-fill').style.width=(value*20)+'%';
+    }
+    function syncBattleControls(){
+      document.getElementById('btn-auto').setAttribute('aria-pressed',String(isAuto));
+      document.getElementById('btn-speed').setAttribute('aria-pressed',String(battleSpeed===2));
+    }
     function updateBattleUI(logText = null) {
       if (!battle) return; const p = getActivePlayer(), e = getActiveEnemy(); const pStars = '★'.repeat(p.star || 1), eStars = '★'.repeat(e.star || 1);
       document.getElementById('player-name').innerHTML = `${p.name} Lv.${p.lv} ${pStars} ${renderStatusTag(p.status)}`;
       document.getElementById('player-type').innerHTML = renderTypeTags(p.types); document.getElementById('player-type').className = 'flex gap-1';
-      updateHpBar('player-hp-bar', p.hp / p.maxHp); document.getElementById('player-hp-text').textContent = `${Math.max(0,p.hp)} / ${p.maxHp}`; document.getElementById('player-energy').textContent = `能量: ${p.energy}`; document.getElementById('player-sprite').innerHTML = renderBattlePlayer(p.id, true);
+      updateHpBar('player-hp-bar', p.hp / p.maxHp); document.getElementById('player-hp-text').textContent = `${Math.max(0,p.hp)} / ${p.maxHp}`; document.getElementById('player-energy').textContent = `能量: ${p.energy}`; updateMarkup('player-sprite',renderBattlePlayer(p.id,true));
       document.getElementById('enemy-name').innerHTML = `${e.name} Lv.${e.lv} ${eStars} ${renderStatusTag(e.status)}`;
       document.getElementById('enemy-type').innerHTML = renderTypeTags(e.types); document.getElementById('enemy-type').className = 'flex gap-1';
-      updateHpBar('enemy-hp-bar', e.hp / e.maxHp); document.getElementById('enemy-hp-text').textContent = `${Math.max(0,e.hp)} / ${e.maxHp}`; document.getElementById('enemy-team-left').textContent = `剩餘: ${battle.enemyTeam.filter(x=>x.hp>0).length}`; document.getElementById('enemy-sprite').innerHTML = renderBattleEnemy(e.id);
-      document.getElementById('potion-count').textContent = battle.potions; document.getElementById('btn-potion').disabled = battle.potions <= 0 || battle.busy;
+      updateHpBar('enemy-hp-bar', e.hp / e.maxHp); document.getElementById('enemy-hp-text').textContent = `${Math.max(0,e.hp)} / ${e.maxHp}`; document.getElementById('enemy-team-left').textContent = `剩餘: ${battle.enemyTeam.filter(x=>x.hp>0).length}`; updateMarkup('enemy-sprite',renderBattleEnemy(e.id));
+      document.getElementById('potion-count').textContent = battle.potions; document.getElementById('btn-potion').disabled = battle.potions <= 0 || battleInputLocked() || switchPending(); document.getElementById("btn-switch").disabled=battleInputLocked()||switchPending();
+      renderBattleEnergy('player',p); renderBattleEnergy('enemy',e); syncBattleControls();
       if (logText) document.getElementById('battle-log').textContent = logText;
       const owned = state.owned[p.id]; if (owned) { const need = expForLevel(owned.lv), cur = owned.exp || 0; const pct = Math.min(100, Math.round((cur / need) * 100)); document.getElementById('player-exp-bar').style.width = pct + '%'; document.getElementById('player-exp-bar').classList.toggle('exp-fill-max', owned.lv >= 100); document.getElementById('player-exp-text').textContent = `EXP ${cur} / ${need}${owned.lv>=100?' (MAX)':''}`; }
-      document.getElementById('battle-skills').innerHTML = p.skills.map((sk, idx) => { const onCd = p.cds[idx] > 0; const noEn = sk.energy < 0 && p.energy + sk.energy < 0; const disabled = battle.busy || onCd || noEn; let effectText = ''; if (sk.type === 'dmg') effectText = `威力${Math.round(sk.power*100)}%`; else if (sk.type === 'heal') effectText = `回復${Math.round(sk.power*100)}%`; else if (sk.type === 'buff') effectText = `強化${sk.buff==='atk'?'攻擊':'速度'}`; else if (sk.type === 'debuff') effectText = `弱化${sk.debuff==='atk'?'攻擊':'速度'}`; const statusTag = sk.status ? `・${({poison:'中毒',burn:'燒傷',paralysis:'麻痺',sleep:'睡眠'})[sk.status]}` : ''; const accTag = sk.accuracy && sk.accuracy < 100 ? `・命中${sk.accuracy}%` : ''; const priTag = sk.priority && sk.priority > 0 ? '・先制' : ''; return `<button ${disabled?'disabled':`onclick="playerUseSkill(${idx})"`} class="px-2 py-2 rounded-lg text-left border transition ${disabled?'bg-slate-900/60 border-slate-700 text-slate-500 cursor-not-allowed':'glass-card border-indigo-400/40 hover:border-amber-300/70 text-white active:scale-95'} ${battle.busy?'skill-btn-locked':''}"><div class="text-[10px] font-black flex justify-between items-center"><span>${sk.name}</span>${onCd?`<span class="text-rose-400 text-[9px]">CD ${p.cds[idx]}</span>`:''}</div><div class="text-[9px] text-slate-300 mt-0.5">${effectText}${statusTag}${accTag}${priTag}・${sk.energy>0?`+${sk.energy}`:`${sk.energy}`}能量</div></button>`; }).join('');
+      document.getElementById('battle-skills').innerHTML = p.skills.map((sk, idx) => { const onCd = p.cds[idx] > 0; const noEn = sk.energy < 0 && p.energy + sk.energy < 0; const disabled = battleInputLocked() || switchPending() || !legalSkill(p,idx); let effectText = ''; if (sk.type === 'dmg') effectText = `威力${Math.round(sk.power*100)}%`; else if (sk.type === 'heal') effectText = `回復${Math.round(sk.power*100)}%`; else if (sk.type === 'buff') effectText = `強化${sk.buff==='atk'?'攻擊':'速度'}`; else if (sk.type === 'debuff') effectText = `弱化${sk.debuff==='atk'?'攻擊':'速度'}`; const statusTag = sk.status ? `・${({poison:'中毒',burn:'燒傷',paralysis:'麻痺',sleep:'睡眠'})[sk.status]}` : ''; const accTag = sk.accuracy !== undefined && sk.accuracy < 100 ? `・命中${sk.accuracy}%` : ''; const priTag = sk.priority && sk.priority > 0 ? '・先制' : ''; return `<button ${disabled?'disabled':`onclick="playerUseSkill(${idx})"`} class="px-2 py-2 rounded-lg text-left border transition ${disabled?'bg-slate-900/60 border-slate-700 text-slate-500 cursor-not-allowed':'glass-card border-indigo-400/40 hover:border-amber-300/70 text-white active:scale-95'} ${battle.busy?'skill-btn-locked':''}"><div class="text-[10px] font-black flex justify-between items-center"><span>${sk.name}</span>${onCd?`<span class="text-rose-400 text-[9px]">CD ${p.cds[idx]}</span>`:''}</div><div class="text-[9px] text-slate-300 mt-0.5">${effectText}${statusTag}${accTag}${priTag}・${sk.energy>0?`+${sk.energy}`:`${sk.energy}`}能量</div><div class="battle-skill-reason">${onCd?'冷卻 '+p.cds[idx]+' 回合':''}${onCd&&noEn?' / ':''}${noEn?'能量不足':''}${!onCd&&!noEn?(disabled?'等待':'可使用'):''}</div></button>`; }).join('');
     }
-    function spawnDamagePopup(side, text, colorClass = 'text-white', isSuper = false) { const anchor = document.getElementById(side === 'enemy' ? 'enemy-dmg-anchor' : 'player-dmg-anchor'); const div = document.createElement('div'); div.className = `dmg-popup text-base sm:text-xl ${colorClass} ${isSuper?'dmg-popup-super':''}`; if (isSuper) div.style.fontSize = '1.5rem'; div.textContent = text; anchor.appendChild(div); setTimeout(() => div.remove(), 1200); }
-    function spawnParticles(layer, color, count, targetSide) { const baseLeft = targetSide === 'enemy' ? 55 : 25; const baseTop = targetSide === 'enemy' ? 20 : 60; for (let i = 0; i < count; i++) { const p = document.createElement('div'); p.className = 'fx-particle'; p.style.background = color; p.style.boxShadow = `0 0 8px 2px ${color}`; p.style.left = (baseLeft + (Math.random() - 0.5) * 30) + '%'; p.style.top = (baseTop + (Math.random() - 0.5) * 30) + '%'; const angle = Math.random() * Math.PI * 2; const dist = 30 + Math.random() * 60; const dx = Math.cos(angle) * dist, dy = Math.sin(angle) * dist; p.animate([{ transform: 'translate(0,0) scale(1)', opacity: 1 }, { transform: `translate(${dx}px, ${dy}px) scale(0.2)`, opacity: 0 }], { duration: 500 + Math.random() * 300, easing: 'cubic-bezier(0.2,0.8,0.3,1)', fill: 'forwards' }); layer.appendChild(p); setTimeout(() => p.remove(), 900); } }
-    function playSkillFx(fxKey, fxEmoji, targetSide = 'enemy', opts = {}) { const layer = document.getElementById('battle-fx-layer'); if (!layer) return 0; const { type = 'dmg', isSuper = false, status = null } = opts; const wrapper = document.createElement('div'); let typeClass = 'fx-dmg'; if (type === 'heal') typeClass = 'fx-heal'; else if (type === 'buff') typeClass = 'fx-buff'; else if (type === 'debuff') typeClass = 'fx-debuff'; else if (type === 'normal') typeClass = 'fx-normal'; wrapper.className = `fx-layer ${typeClass} fx-${fxKey || 'normal'}`; const emoji = document.createElement('div'); emoji.className = 'fx-emoji'; emoji.textContent = fxEmoji || TYPE_META[fxKey]?.emoji || '✨'; const baseLeft = targetSide === 'enemy' ? 55 : 25; const baseTop = targetSide === 'enemy' ? 20 : 60; emoji.style.left = baseLeft + '%'; emoji.style.top = baseTop + '%'; wrapper.appendChild(emoji); if (type === 'dmg' || type === 'normal') { const fxColor = TYPE_META[fxKey]?.hex || '#e2e8f0'; spawnParticles(wrapper, fxColor, isSuper ? 24 : 12, targetSide); if (fxKey === 'dragon' || fxKey === 'fire' || fxKey === 'water' || fxKey === 'light') { const beam = document.createElement('div'); beam.className = `fx-beam ${fxKey}`; beam.style.width = (isSuper ? 260 : 200) + 'px'; beam.style.height = (isSuper ? 16 : 12) + 'px'; beam.style.left = targetSide === 'enemy' ? '30%' : '10%'; beam.style.top = targetSide === 'enemy' ? '35%' : '70%'; wrapper.appendChild(beam); } } else if (type === 'heal') { spawnParticles(wrapper, '#34d399', 10, targetSide); } else if (type === 'buff') { spawnParticles(wrapper, '#fbbf24', 14, targetSide); } else if (type === 'debuff') { spawnParticles(wrapper, '#a855f7', 14, targetSide); } if (status) { const statusColors = { poison: '#a855f7', burn: '#f97316', paralysis: '#facc15', sleep: '#94a3b8' }; spawnParticles(wrapper, statusColors[status] || '#ffffff', 12, targetSide); } layer.appendChild(wrapper); setTimeout(() => wrapper.remove(), 950); return 850; }
+    function spawnDamagePopup(side, text, colorClass = 'text-white', isSuper = false) { const anchor = document.getElementById(side === 'enemy' ? 'enemy-dmg-anchor' : 'player-dmg-anchor'); const div = document.createElement('div'); div.className = `dmg-popup text-base sm:text-xl ${colorClass} ${isSuper?'dmg-popup-super':''}`; if (isSuper) div.style.fontSize = '1.5rem'; div.textContent = text; anchor.appendChild(div); scheduleEffectCleanup(div,1200); }
+    function spawnParticles(layer, color, count, targetSide) { const baseLeft = targetSide === 'enemy' ? 55 : 25; const baseTop = targetSide === 'enemy' ? 20 : 60; for (let i = 0; i < count; i++) { const p = document.createElement('div'); p.className = 'fx-particle'; p.style.background = color; p.style.boxShadow = `0 0 8px 2px ${color}`; p.style.left = (baseLeft + (Math.random() - 0.5) * 30) + '%'; p.style.top = (baseTop + (Math.random() - 0.5) * 30) + '%'; const angle = Math.random() * Math.PI * 2; const dist = 30 + Math.random() * 60; const dx = Math.cos(angle) * dist, dy = Math.sin(angle) * dist; const animation=p.animate([{ transform: 'translate(0,0) scale(1)', opacity: 1 }, { transform: `translate(${dx}px, ${dy}px) scale(0.2)`, opacity: 0 }], { duration: 500 + Math.random() * 300, easing: 'cubic-bezier(0.2,0.8,0.3,1)', fill: 'forwards' }); layer.appendChild(p); scheduleEffectCleanup(p,900,animation); } }
+    function playSkillFx(fxKey, fxEmoji, targetSide = 'enemy', opts = {}) { const layer = document.getElementById('battle-fx-layer'); if (!layer) return 0; const { type = 'dmg', isSuper = false, status = null } = opts; const wrapper = document.createElement('div'); let typeClass = 'fx-dmg'; if (type === 'heal') typeClass = 'fx-heal'; else if (type === 'buff') typeClass = 'fx-buff'; else if (type === 'debuff') typeClass = 'fx-debuff'; else if (type === 'normal') typeClass = 'fx-normal'; wrapper.className = `fx-layer ${typeClass} fx-${fxKey || 'normal'}`; const emoji = document.createElement('div'); emoji.className = 'fx-emoji'; emoji.textContent = fxEmoji || TYPE_META[fxKey]?.emoji || '✨'; const baseLeft = targetSide === 'enemy' ? 55 : 25; const baseTop = targetSide === 'enemy' ? 20 : 60; emoji.style.left = baseLeft + '%'; emoji.style.top = baseTop + '%'; wrapper.appendChild(emoji); if (type === 'dmg' || type === 'normal') { const fxColor = TYPE_META[fxKey]?.hex || '#e2e8f0'; spawnParticles(wrapper, fxColor, isSuper ? 24 : 12, targetSide); if (fxKey === 'dragon' || fxKey === 'fire' || fxKey === 'water' || fxKey === 'light') { const beam = document.createElement('div'); beam.className = `fx-beam ${fxKey}`; beam.style.width = (isSuper ? 260 : 200) + 'px'; beam.style.height = (isSuper ? 16 : 12) + 'px'; beam.style.left = targetSide === 'enemy' ? '30%' : '10%'; beam.style.top = targetSide === 'enemy' ? '35%' : '70%'; wrapper.appendChild(beam); } } else if (type === 'heal') { spawnParticles(wrapper, '#34d399', 10, targetSide); } else if (type === 'buff') { spawnParticles(wrapper, '#fbbf24', 14, targetSide); } else if (type === 'debuff') { spawnParticles(wrapper, '#a855f7', 14, targetSide); } if (status) { const statusColors = { poison: '#a855f7', burn: '#f97316', paralysis: '#facc15', sleep: '#94a3b8' }; spawnParticles(wrapper, statusColors[status] || '#ffffff', 12, targetSide); } layer.appendChild(wrapper); scheduleEffectCleanup(wrapper,950); return 850; }
     function triggerAnim(elId, cls) { const el = document.getElementById(elId); el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
-    function sleep(ms) { return new Promise(r => setTimeout(r, ms / battleSpeed)); }
+    let battleHidden=false, battleWait=null, lifecycleGeneration=0;
+    function clearBattleEffects(){clearEffectTimers();for(const id of ['battle-fx-layer','player-dmg-anchor','enemy-dmg-anchor']){const el=document.getElementById(id);if(el)el.innerHTML='';}}
+    function invalidateBattle(){clearSwitch();resetTouch();stopActiveTones();lifecycleGeneration++;cancelAutoTurn();if(battle)battle.ended=true;if(battleWait){const w=battleWait;battleWait=null;clearTimeout(w.id);w.resolve();}clearBattleEffects();}
+    function armBattleWait(w){clearTimeout(w.id);const token={};w.token=token;w.id=setTimeout(()=>{if(battleWait!==w||w.token!==token||battleHidden)return;battleWait=null;w.resolve();},w.delay);}
+    function sleep(ms){return new Promise(resolve=>{const w={resolve,delay:ms/battleSpeed,id:null};battleWait=w;if(!battleHidden)armBattleWait(w);});}
+    function battleVisibility(){resetTouch();battleHidden=!!document.hidden;if(battleHidden){clearBattleEffects();clearSwitch();stopActiveTones();cancelAutoTurn();if(battleWait){clearTimeout(battleWait.id);battleWait.token=null;}stopBGM();}else{if(battleWait)armBattleWait(battleWait);if(battle&&!battle.ended){startBGM('battle');if(isAuto)scheduleAutoTurn();}else startBGM('title');}}
+    document.addEventListener('visibilitychange',battleVisibility);
 
     function getEffectiveSpd(m) { let spd = m.spd; if (m.status === 'paralysis') spd *= 0.5; spd *= (1 + m.spdMod * 0.15); return spd; }
     function getEffectiveAtk(m) { let atk = m.atk; if (m.status === 'burn') atk *= 0.5; atk *= (1 + m.atkMod * 0.15); return atk; }
     function rollHit(sk) { const acc = sk.accuracy !== undefined ? sk.accuracy : 100; return Math.random() * 100 < acc; }
 
-    async function startTurn() {
-      if (!battle || battle.ended) return;
-      battle.turnCount = (battle.turnCount || 0) + 1;
-      const p = getActivePlayer(), e = getActiveEnemy();
-      for (const [mon, side, name] of [[p, 'player', p.name], [e, 'enemy', e.name]]) {
-        if (mon.hp <= 0) continue;
-        if (mon.status === 'poison') { const dmg = Math.max(1, Math.round(mon.maxHp / 8)); mon.hp = Math.max(0, mon.hp - dmg); spawnDamagePopup(side, `-${dmg} 中毒`, 'text-purple-400'); updateBattleUI(`${name} 受到中毒傷害 ${dmg}！`); await sleep(500); if (mon.hp <= 0) { if (side === 'player') { const nextIdx = battle.playerTeam.findIndex(x => x.hp > 0); if (nextIdx === -1) { finishBattle(false); return; } battle.pIdx = nextIdx; updateBattleUI(`${battle.playerTeam[nextIdx].name} 登場支援！`); await sleep(500); } else { await handleEnemyDefeated(); return; } } }
-        else if (mon.status === 'burn') { const dmg = Math.max(1, Math.round(mon.maxHp / 16)); mon.hp = Math.max(0, mon.hp - dmg); spawnDamagePopup(side, `-${dmg} 燒傷`, 'text-orange-400'); updateBattleUI(`${name} 受到燒傷傷害 ${dmg}！`); await sleep(500); if (mon.hp <= 0) { if (side === 'player') { const nextIdx = battle.playerTeam.findIndex(x => x.hp > 0); if (nextIdx === -1) { finishBattle(false); return; } battle.pIdx = nextIdx; updateBattleUI(`${battle.playerTeam[nextIdx].name} 登場支援！`); await sleep(500); } else { await handleEnemyDefeated(); return; } } }
-        else if (mon.status === 'sleep') { mon.statusTurns -= 1; if (mon.statusTurns <= 0) { mon.status = null; updateBattleUI(`${name} 醒了！`); await sleep(400); } }
+    function legalSkill(m,i) { return Number.isInteger(i) && i>=0 && i<m.skills.length && m.hp>0 && m.cds[i]===0 && m.energy+m.skills[i].energy>=0; }
+    function liveRound(b) { return battle===b && !b.ended; }
+    function startTurn(b) {
+      b.turnCount++;
+      for(const m of [getActivePlayer(),getActiveEnemy()]) {
+        if(m.status==='poison'||m.status==='burn') m.hp=Math.max(0,m.hp-Math.max(1,Math.round(m.maxHp/(m.status==='poison'?8:16))));
       }
-      updateBattleUI();
     }
+    function settleRound(b) {
+      const p=b.playerTeam.findIndex(m=>m.hp>0), e=b.enemyTeam.findIndex(m=>m.hp>0);
+      if(p<0||e<0) { finishBattle(p>=0); return false; }
+      if(getActivePlayer().hp<=0) b.pIdx=p;
+      if(getActiveEnemy().hp<=0) b.eIdx=e;
+      return true;
+    }
+    async function sharedSkill(b,actor,target,i,side) {
+      if(!liveRound(b)||!legalSkill(actor,i)||target.hp<=0) return;
+      const sk=actor.skills[i], other=side==='player'?'enemy':'player';
+      if((actor.status==='sleep' && (actor.statusTurns=Math.max(0,actor.statusTurns-1), actor.statusTurns===0&&(actor.status=null), true))||(actor.status==='paralysis'&&Math.random()<.25)) { updateBattleUI(actor.name+' 無法行動'); return; }
+      actor.energy=Math.min(5,actor.energy+sk.energy); actor.cds[i]=sk.cd;
+      if(!rollHit(sk)) { updateBattleUI(actor.name+' MISS'); spawnDamagePopup(other,'MISS'); await sleep(400); return i; }
+      let amount=0, mult=1, dest=other, label='';
+      if(sk.type==='heal') { dest=side; amount=Math.min(actor.maxHp-actor.hp,Math.round(actor.maxHp*sk.power)); actor.hp+=amount; label='+'+amount; }
+      if(sk.type==='buff') { dest=side; const k=sk.buff==='atk'?'atkMod':'spdMod'; actor[k]=Math.min(3,actor[k]+1); label='BUFF'; }
+      if(sk.type==='debuff') { const k=sk.debuff==='atk'?'atkMod':'spdMod'; target[k]=Math.max(-3,target[k]-1); label='DEBUFF'; }
+      if(sk.type==='dmg') { mult=typeMultiplier(sk.category,target.types); const player=side==='player'; const raw=getEffectiveAtk(actor)*sk.power*mult*(player?1+(actor.dmgBoost||0):1-(target.dmgReduce||0))*(player?.92+Math.random()*.16:.9+Math.random()*.2); amount=mult===0?0:Math.max(player?8:6,Math.round(raw)); target.hp=Math.max(0,target.hp-amount); label=mult===0?'IMMUNE':'-'+amount; }
+      if((sk.type==='dmg'||sk.type==='debuff')&&mult!==0&&sk.status&&!target.status&&target.hp>0&&Math.random()<(sk.chance??(sk.type==='debuff'?.5:.3))) applyStatus(target,sk.status);
+      playSkillFx(sk.fxKey,sk.fxEmoji,dest,{type:sk.type,isSuper:mult>1,status:sk.status}); playElementSfx(sk.fxKey,mult); spawnDamagePopup(dest,label); updateBattleUI(actor.name+' 使用 '+sk.name+' '+label); await sleep(850); return i;
+    }
+    async function runRound(kind,i) {
+      const b=battle; if(battleInputLocked()||switchPending()&&kind!=='switch'||!['skill','potion','switch'].includes(kind)) return false;
+      const p=getActivePlayer(),e=getActiveEnemy();
+      if(kind==='skill'&&!legalSkill(p,i)||kind==='potion'&&b.potions<=0||kind==='switch'&&!canSwitch(i)) return false;
+      cancelAutoTurn(); if(switchPending())clearSwitch(); setBusy(true); const used=new Map();
+      try {
+        startTurn(b); if(!settleRound(b)) return true;
+        if(getActivePlayer()!==p||getActiveEnemy()!==e) { for(const m of [p,e]) m.cds=m.cds.map(c=>Math.max(0,c-1)); updateBattleUI(); return true; }
+        const choices=e.skills.map((_,j)=>j).filter(j=>legalSkill(e,j)); const ei=choices[Math.floor(Math.random()*choices.length)];
+        const enemy=async()=>{if(ei!==undefined&&liveRound(b)&&e.hp>0&&getActivePlayer().hp>0) used.set(e,await sharedSkill(b,e,getActivePlayer(),ei,'enemy'));};
+        const player=async()=>{if(!liveRound(b)||p.hp<=0||e.hp<=0)return; if(kind==='skill') used.set(p,await sharedSkill(b,p,e,i,'player')); else if(kind==='potion'){b.potions--; const n=Math.min(p.maxHp-p.hp,Math.round(p.maxHp*.45));p.hp+=n;updateBattleUI('HP +'+n);playSkillFx('grass','💊','player',{type:'heal'});await sleep(500);} else {b.pIdx=i;closeModal('switch-modal');updateBattleUI();}};
+        const first=kind!=='skill'||ei===undefined||(p.skills[i].priority||0)>(e.skills[ei].priority||0)||((p.skills[i].priority||0)===(e.skills[ei].priority||0)&&getEffectiveSpd(p)>=getEffectiveSpd(e));
+        if(first){await player();if(liveRound(b)&&e.hp>0&&getActivePlayer().hp>0)await enemy();}else{await enemy();if(liveRound(b)&&p.hp>0&&e.hp>0)await player();}
+        if(liveRound(b)){for(const m of [p,e])m.cds=m.cds.map((c,j)=>j===used.get(m)?c:Math.max(0,c-1));settleRound(b);updateBattleUI();} return true;
+      } finally {if(liveRound(b)){setBusy(false);if(isAuto)scheduleAutoTurn();}}
+    }
+// Capture only pointer-originated button clicks; keyboard activation remains native.
+const touchPointers=new Set();let touchPress=null,touchReady=null;
+function touchButton(e){return e.target?.closest?.('button')||null;}
+function resetTouch(){touchPointers.clear();touchPress=null;touchReady=null;}
+function touchDown(e){if(e.pointerType==='mouse')return;touchReady=null;touchPointers.add(e.pointerId);if(touchPointers.size!==1||e.isPrimary===false){touchPress=null;return;}const button=touchButton(e);touchPress=button?{id:e.pointerId,button,x:e.clientX,y:e.clientY,battle,gen:lifecycleGeneration}:null;}
+function touchMove(e){if(touchPress?.id===e.pointerId&&Math.hypot(e.clientX-touchPress.x,e.clientY-touchPress.y)>12)touchPress=null;}
+function touchUp(e){if(e.pointerType==='mouse')return;touchMove(e);const p=touchPress;touchReady=p&&p.id===e.pointerId&&touchPointers.size===1&&p.button===touchButton(e)?p:null;touchPointers.delete(e.pointerId);touchPress=null;}
+function touchCancel(e){touchPointers.delete(e.pointerId);touchPress=null;touchReady=null;}
+function touchClick(e){const b=touchButton(e);if(!b||e.detail===0)return;const touch=e.pointerType==='touch'||e.pointerType==='pen'||e.sourceCapabilities?.firesTouchEvents;if(!touch)return;const p=touchReady;touchReady=null;if(!p||p.button!==b||p.battle!==battle||p.gen!==lifecycleGeneration||document.hidden||b.disabled){e.preventDefault();e.stopImmediatePropagation();}}
+for(const [name,fn] of [['pointerdown',touchDown],['pointermove',touchMove],['pointerup',touchUp],['pointercancel',touchCancel],['click',touchClick]])document.addEventListener(name,fn,true);
+window.addEventListener('blur',resetTouch);
+function battleInputLocked(){return !battle||battle.busy||battle.ended||battle.settling||battleHidden||document.hidden;}
 
-    async function playerUseSkill(skillIdx) {
-      if (!battle || battle.busy || battle.ended) return;
-      const p = getActivePlayer();
-      if (p.status === 'sleep') { updateBattleUI(`${p.name} 正在沉睡，無法行動！`); await sleep(600); await enemyTurn(); return; }
-      if (p.status === 'paralysis' && Math.random() < 0.25) { updateBattleUI(`${p.name} 麻痺了，無法行動！`); await sleep(600); await enemyTurn(); return; }
-      setBusy(true);
-      const e = getActiveEnemy(), sk = p.skills[skillIdx];
-      p.energy = Math.max(0, Math.min(5, p.energy + sk.energy)); if (sk.cd > 0) p.cds[skillIdx] = sk.cd;
-      if (!rollHit(sk)) { updateBattleUI(`${p.name} 使用了「${sk.name}」，但是 MISS 了！`); spawnDamagePopup('enemy', 'MISS', 'text-slate-400'); await sleep(600); p.cds = p.cds.map((c,i) => i === skillIdx ? c : Math.max(0, c-1)); await enemyTurn(); return; }
-      if (sk.type === 'heal') { const heal = Math.round(p.maxHp * sk.power); p.hp = Math.min(p.maxHp, p.hp + heal); SFX.heal(); VIB.light(); updateBattleUI(`${p.name} 使用了「${sk.name}」，回復了 ${heal} HP！`); playElementSfx(sk.fxKey, 1); const fxDur = playSkillFx(sk.fxKey, sk.fxEmoji, 'player', { type:'heal' }); await sleep(fxDur * 0.6); spawnDamagePopup('player', `+${heal}`, 'text-emerald-300'); await sleep(fxDur * 0.4); }
-      if (sk.type === 'buff') { if (sk.buff === 'atk') p.atkMod = Math.min(3, p.atkMod + 1); else p.spdMod = Math.min(3, p.spdMod + 1); SFX.heal(); VIB.light(); updateBattleUI(`${p.name} 使用了「${sk.name}」，${sk.buff==='atk'?'攻擊':'速度'}提升了！`); playElementSfx(sk.fxKey, 1); const fxDur = playSkillFx(sk.fxKey, sk.fxEmoji, 'player', { type:'buff' }); await sleep(fxDur * 0.6); spawnDamagePopup('player', `+${sk.buff==='atk'?'攻':'速'}`, 'text-amber-300'); await sleep(fxDur * 0.4); }
-      if (sk.type === 'debuff') { if (sk.debuff === 'atk') e.atkMod = Math.max(-3, e.atkMod - 1); else e.spdMod = Math.max(-3, e.spdMod - 1); SFX.hit(); VIB.light(); updateBattleUI(`${p.name} 使用了「${sk.name}」，${e.name} 的${sk.debuff==='atk'?'攻擊':'速度'}下降了！`); playElementSfx(sk.fxKey, 1); const fxDur = playSkillFx(sk.fxKey, sk.fxEmoji, 'enemy', { type:'debuff', status: sk.status }); await sleep(fxDur * 0.6); spawnDamagePopup('enemy', `-${sk.debuff==='atk'?'攻':'速'}`, 'text-rose-400'); await sleep(fxDur * 0.4); if (sk.status && Math.random() < (sk.chance||0.5) && !e.status) { applyStatus(e, sk.status); updateBattleUI(`${e.name} 陷入${statusLabel(sk.status)}！`); } }
-      if (sk.type === 'dmg') { const mult = typeMultiplier(sk.category, e.types); const isSuper = mult > 1; const boost = 1 + (p.dmgBoost || 0); const atk = getEffectiveAtk(p); const raw = atk * sk.power * mult * boost * (0.92 + Math.random()*0.16); const dmg = Math.max(8, Math.round(raw)); triggerAnim('player-sprite','anim-lunge-player'); const fxDur = playSkillFx(sk.fxKey, sk.fxEmoji, 'enemy', { type:'dmg', isSuper, status: sk.status }); playElementSfx(sk.fxKey, mult); await sleep(fxDur * 0.18); e.hp = Math.max(0, e.hp - dmg); hitStop(document.getElementById('battle-field'), 60); triggerAnim('enemy-sprite','anim-hit'); if (mult > 1) { triggerAnim('battle-stage','anim-screen-shake'); SFX.superHit(); VIB.super(); screenFlash('super'); } else if (mult === 0) { SFX.hit(); VIB.light(); } else { SFX.hit(); VIB.medium(); screenFlash('hit'); } await sleep(fxDur * 0.42); const label = mult > 1 ? `-${dmg} 效果絕佳！` : mult === 0 ? `-0 沒有效果...` : mult < 1 ? `-${dmg} 效果不好...` : `-${dmg}`; spawnDamagePopup('enemy', label, mult > 1 ? 'text-amber-300' : mult === 0 ? 'text-slate-500' : mult < 1 ? 'text-slate-400' : 'text-white', mult > 1); updateBattleUI(`${p.name} 使用了「${sk.name}」，造成 ${dmg} 傷害！`); await sleep(fxDur * 0.4); if (sk.status && Math.random() < (sk.chance||0.3) && !e.status) { applyStatus(e, sk.status); updateBattleUI(`${e.name} 陷入${statusLabel(sk.status)}！`); await sleep(400); } }
-      p.cds = p.cds.map((c,i) => i === skillIdx ? c : Math.max(0, c-1)); if (e.hp <= 0) { await handleEnemyDefeated(); return; } await enemyTurn();
-    }
+let switchOwner=null;
+function switchPending(){return switchOwner!==null&&switchOwner===battle;}
+function clearSwitch(){switchOwner=null;resetTouch();document.getElementById('switch-modal').classList.add('hidden');}
+function cancelSwitch(){const pending=switchPending();clearSwitch();if(pending&&!battleInputLocked()){updateBattleUI();if(isAuto)scheduleAutoTurn();}}
+function canSwitch(i){return Number.isInteger(i)&&i!==battle.pIdx&&!!battle.playerTeam[i]&&battle.playerTeam[i].hp>0;}
+
+    function playerUseSkill(i){return runRound('skill',i);}
+    function usePotion(){return runRound('potion');}
+    function doSwitch(i){return runRound('switch',i);}
     function applyStatus(mon, status) { mon.status = status; if (status === 'sleep') mon.statusTurns = 2 + Math.floor(Math.random() * 2); }
     function statusLabel(s) { return ({poison:'中毒',burn:'燒傷',paralysis:'麻痺',sleep:'睡眠'})[s] || s; }
-    async function usePotion() { if (!battle || battle.busy || battle.potions <= 0) return; setBusy(true); battle.potions -= 1; const p = getActivePlayer(); const heal = Math.round(p.maxHp * 0.45); p.hp = Math.min(p.maxHp, p.hp + heal); SFX.heal(); VIB.light(); updateBattleUI(`使用了傷藥！${p.name} 回復了 ${heal} HP。`); const fxDur = playSkillFx('grass', '💊', 'player', { type:'heal' }); await sleep(fxDur * 0.6); spawnDamagePopup('player', `+${heal}`, 'text-emerald-300'); await sleep(fxDur * 0.4); await enemyTurn(); }
-    async function enemyTurn() {
-      if (!battle || battle.ended) return; const e = getActiveEnemy(), p = getActivePlayer();
-      if (e.status === 'sleep') { updateBattleUI(`${e.name} 正在沉睡！`); await sleep(500); setBusy(false); if (isAuto) scheduleAutoTurn(); return; }
-      if (e.status === 'paralysis' && Math.random() < 0.25) { updateBattleUI(`${e.name} 麻痺了，無法行動！`); await sleep(500); setBusy(false); if (isAuto) scheduleAutoTurn(); return; }
-      const sk = e.skills[Math.floor(Math.random() * e.skills.length)];
-      if (!rollHit(sk)) { updateBattleUI(`${e.name} 使用了「${sk.name}」，但是 MISS 了！`); spawnDamagePopup('player', 'MISS', 'text-slate-400'); await sleep(600); setBusy(false); if (isAuto) scheduleAutoTurn(); return; }
-      const mult = typeMultiplier(sk.category, p.types); const isSuper = mult > 1; const reduce = 1 - (p.dmgReduce || 0); const atk = getEffectiveAtk(e); const dmg = Math.max(6, Math.round(atk * sk.power * mult * reduce * (0.9 + Math.random()*0.2)));
-      triggerAnim('enemy-sprite','anim-lunge-enemy'); const fxDur = playSkillFx(sk.fxKey, sk.fxEmoji, 'player', { type:'dmg', isSuper, status: sk.status }); playElementSfx(sk.fxKey, mult); await sleep(fxDur * 0.18);
-      p.hp = Math.max(0, p.hp - dmg); hitStop(document.getElementById('battle-field'), 50); triggerAnim('player-sprite','anim-hit'); SFX.hit(); VIB.medium(); await sleep(fxDur * 0.42);
-      const label = mult > 1 ? `-${dmg} 效果絕佳！` : mult === 0 ? `-0 沒有效果...` : `-${dmg}`; spawnDamagePopup('player', label, mult > 1 ? 'text-rose-400' : 'text-white', mult > 1); updateBattleUI(`${e.name} 使用了「${sk.name}」，造成 ${dmg} 傷害！`); await sleep(fxDur * 0.4);
-      if (sk.status && Math.random() < (sk.chance||0.3) && !p.status) { applyStatus(p, sk.status); updateBattleUI(`${p.name} 陷入${statusLabel(sk.status)}！`); await sleep(400); }
-      if (p.hp <= 0) { const nextIdx = battle.playerTeam.findIndex(x => x.hp > 0); if (nextIdx === -1) { finishBattle(false); return; } battle.pIdx = nextIdx; updateBattleUI(`${battle.playerTeam[nextIdx].name} 登場支援！`); await sleep(500); }
-      setBusy(false); if (isAuto) scheduleAutoTurn();
+    function finishBattle(win){const target=battle;if(!target||target.ended||target.settling)return false;clearSwitch();cancelAutoTurn();target.settling=true;return Promise.resolve(lockedAction(()=>battle===target&&!target.ended?finishBattleInside(win):false)).finally(()=>{target.settling=false;if(battle===target&&!target.ended){target.ended=true;cancelAutoTurn();stopBGM();switchTab(target.mode==='arena'?'arena':'story');if(!battleHidden)startBGM('title');}});}
+    function finishBattleInside(win){if(!held)return false; if (!battle || battle.ended) return; battle.ended = true; battle.busy = true; stopBGM(); if (win) { const finished=battle;finished.exitGeneration=lifecycleGeneration; let expResults; if(!transact(()=>{state.diamonds += finished.reward;missionEvent("win"); expResults=grantBattleExp(finished.expReward || 50); if(finished.mode==='story'&&!state.cleared.includes(finished.ref.id))state.cleared.push(finished.ref.id);})){switchTab(finished.mode==='story'?'story':'arena');transactionFailed();return;} document.getElementById('ui-diamonds').textContent=state.diamonds; SFX.win(); startBGM('win'); VIB.win(); spawnConfetti(50); screenFlash('win'); const expLines = expResults.map(r => `${r.name} +${r.amount} EXP${r.levelUps>0?` → Lv.${r.toLv}！`:''}`).join('\n'); const doneCb = () => { if(battle!==finished||finished.exitGeneration!==lifecycleGeneration)return; switchTab(finished.mode === 'story' ? 'story' : 'arena'); showToast('🏆','戰鬥勝利！',`獲得 ${finished.reward} 鑽石！\n${expLines}`); startBGM('title'); }; if (battle.mode === 'story' && battle.ref.postStory) playStory(battle.ref.postStory, doneCb); else doneCb(); } else { SFX.lose(); startBGM('lose'); VIB.lose(); switchTab(battle.mode === 'story' ? 'story' : 'arena'); showToast('💔','挑戰失敗','試著透過抽卡強化精靈或調整屬性隊伍再戰吧！'); const lost=battle,gen=lifecycleGeneration;setTimeout(() => {if(battle===lost&&gen===lifecycleGeneration&&!battleHidden)startBGM('title');},2500); } }
+    function openSwitchModal() { if (battleInputLocked()||switchPending()) return; switchOwner=battle;cancelAutoTurn(); document.getElementById('switch-list').innerHTML = battle.playerTeam.map((m, idx) => { const disabled = m.hp <= 0 || idx === battle.pIdx; return `<button ${disabled?'disabled':`onclick="doSwitch(${idx})"`} class="w-full p-2 rounded-lg flex items-center justify-between border ${disabled?'bg-slate-900/50 border-slate-800 text-slate-500':'bg-slate-800 hover:bg-slate-700 border-slate-600 text-white'}"><span class="font-bold text-xs">${TYPE_META[m.types[0]].emoji} ${m.name} Lv.${m.lv} ${'★'.repeat(m.star||1)}</span><span class="text-[10px]">${m.hp<=0?'已倒下':idx===battle.pIdx?'上場中':`HP ${m.hp}/${m.maxHp}`}</span></button>`; }).join(''); document.getElementById('switch-modal').classList.remove('hidden'); updateBattleUI(); }
+    function toggleAutoBattle() { isAuto = !isAuto; document.getElementById('btn-auto').textContent = `自動：${isAuto?'開':'關'}`; document.getElementById('btn-auto').classList.toggle('text-amber-300', isAuto); if(isAuto)scheduleAutoTurn();else cancelAutoTurn(); syncBattleControls(); }
+    function toggleSpeed() { battleSpeed = battleSpeed === 1 ? 2 : 1; document.getElementById('btn-speed').textContent = `速度：${battleSpeed}x`; document.getElementById('btn-speed').classList.toggle('text-amber-300', battleSpeed === 2); if(isAuto)scheduleAutoTurn(); syncBattleControls(); }
+    let autoTimer=null, autoGeneration=0;
+    function cancelAutoTurn(){autoGeneration++;if(autoTimer!==null){clearTimeout(autoTimer);autoTimer=null;}}
+    function scheduleAutoTurn(){
+      cancelAutoTurn();
+      const b=battle, generation=autoGeneration;
+      if(!isAuto||battleInputLocked()||switchPending())return;
+      autoTimer=setTimeout(()=>{
+        if(generation!==autoGeneration)return;
+        autoTimer=null;
+        if(battle!==b||!isAuto||battleInputLocked()||switchPending())return;
+        const p=getActivePlayer(),i=[1,2,0].find(j=>legalSkill(p,j));
+        if(i!==undefined)playerUseSkill(i);else {isAuto=false;document.getElementById("btn-auto").textContent="自動：關";document.getElementById("btn-auto").classList.toggle("text-amber-300",false);updateBattleUI("無可用技能，請手動使用道具或切換精靈。");}
+      },450/battleSpeed);
     }
-    async function handleEnemyDefeated() { const nextE = battle.enemyTeam.findIndex(x => x.hp > 0); if (nextE === -1) { finishBattle(true); return; } battle.eIdx = nextE; updateBattleUI(`敵方派出 ${battle.enemyTeam[nextE].name}！`); await sleep(550); setBusy(false); if (isAuto) scheduleAutoTurn(); }
-    function finishBattle(win) { battle.ended = true; battle.busy = true; stopBGM(); if (win) { SFX.win(); startBGM('win'); VIB.win(); spawnConfetti(50); screenFlash('win'); state.diamonds += battle.reward; const expResults = grantBattleExp(battle.expReward || 50); if (battle.mode === 'story' && !state.cleared.includes(battle.ref.id)) state.cleared.push(battle.ref.id); persistSave(); const expLines = expResults.map(r => `${r.name} +${r.amount} EXP${r.levelUps>0?` → Lv.${r.toLv}！`:''}`).join('\n'); const doneCb = () => { switchTab(battle.mode === 'story' ? 'story' : 'arena'); showToast('🏆','戰鬥勝利！',`獲得 ${battle.reward} 鑽石！\n${expLines}`); startBGM('title'); }; if (battle.mode === 'story' && battle.ref.postStory) playStory(battle.ref.postStory, doneCb); else doneCb(); } else { SFX.lose(); startBGM('lose'); VIB.lose(); switchTab(battle.mode === 'story' ? 'story' : 'arena'); showToast('💔','挑戰失敗','試著透過抽卡強化精靈或調整屬性隊伍再戰吧！'); setTimeout(() => startBGM('title'), 2500); } }
-    function openSwitchModal() { if (!battle || battle.busy) return; document.getElementById('switch-list').innerHTML = battle.playerTeam.map((m, idx) => { const disabled = m.hp <= 0 || idx === battle.pIdx; return `<button ${disabled?'disabled':`onclick="doSwitch(${idx})"`} class="w-full p-2 rounded-lg flex items-center justify-between border ${disabled?'bg-slate-900/50 border-slate-800 text-slate-500':'bg-slate-800 hover:bg-slate-700 border-slate-600 text-white'}"><span class="font-bold text-xs">${TYPE_META[m.types[0]].emoji} ${m.name} Lv.${m.lv} ${'★'.repeat(m.star||1)}</span><span class="text-[10px]">${m.hp<=0?'已倒下':idx===battle.pIdx?'上場中':`HP ${m.hp}/${m.maxHp}`}</span></button>`; }).join(''); document.getElementById('switch-modal').classList.remove('hidden'); }
-    function doSwitch(idx) { battle.pIdx = idx; closeModal('switch-modal'); SFX.click(); VIB.light(); updateBattleUI(`更換為 ${battle.playerTeam[idx].name}！`); }
-    function toggleAutoBattle() { isAuto = !isAuto; document.getElementById('btn-auto').textContent = `自動：${isAuto?'開':'關'}`; document.getElementById('btn-auto').classList.toggle('text-amber-300', isAuto); if (isAuto && battle && !battle.busy && !battle.ended) scheduleAutoTurn(); }
-    function toggleSpeed() { battleSpeed = battleSpeed === 1 ? 2 : 1; document.getElementById('btn-speed').textContent = `速度：${battleSpeed}x`; document.getElementById('btn-speed').classList.toggle('text-amber-300', battleSpeed === 2); }
-    function scheduleAutoTurn() { setTimeout(() => { if (!battle || !isAuto || battle.busy || battle.ended) return; const p = getActivePlayer(); const avail = [1,2,0].find(i => p.cds[i] === 0 && (p.skills[i].energy >= 0 || p.energy + p.skills[i].energy >= 0)); playerUseSkill(avail !== undefined ? avail : 0); }, 450 / battleSpeed); }
-    function exitBattle() { if (battle) battle.ended = true; stopBGM(); switchTab('story'); startBGM('title'); }
+    function exitBattle() { invalidateBattle(); stopBGM(); switchTab('story'); startBGM('title'); }
 
-    function renderAll() { persistSave(); renderChapters(); renderArena(); renderTeamView(); }
-    window.addEventListener('load', () => {
-      renderAll(); startBGM('title');
-      if (!state.helpSeen) { state.helpSeen = true; persistSave(); setTimeout(() => openHelp(), 600); }
+    function renderHome(){renderMissions();
+      document.getElementById('home-progress').textContent=Object.keys(state.owned).length+' / '+MONSTERS.length;
+      document.getElementById('home-cleared').textContent=CHAPTERS.filter(c=>state.cleared.includes(c.id)).length+' / '+CHAPTERS.length;
+      document.getElementById('home-next').textContent=(CHAPTERS.find(c=>!state.cleared.includes(c.id))||CHAPTERS[CHAPTERS.length-1]).title;
+      document.getElementById('home-team').innerHTML=[0,1,2].map(i=>{const id=state.team[i];if(!id)return '<div class="home-member">空位</div>';const m=getMonsterStats(id);return `<div class="home-member"><div class="home-sprite">${renderMonsterSVG(id)}</div><strong>${m.name}</strong><span>Lv.${m.lv} · ${m.rarity}</span></div>`;}).join('');
+    }
+    function renderAll() { renderHome(); document.getElementById('ui-diamonds').textContent=state.diamonds; saveWarning(saveNotice); renderChapters(); renderArena(); renderTeamView(); }
+let immersiveMode=false, fullscreenPending=false, fullscreenEpoch=0;
+function fullscreenSupported(){return !!(document.documentElement&&document.fullscreenEnabled!==false&&typeof document.documentElement.requestFullscreen==='function'&&typeof document.exitFullscreen==='function');}
+function syncImmersive(){
+ const root=document.documentElement;if(!root)return;
+ root.classList.toggle('stardust-immersive',immersiveMode);
+ for(const id of ['btn-fullscreen','btn-battle-fullscreen']){const b=document.getElementById(id);if(b){b.textContent=immersiveMode?'退出沉浸':'全螢幕';b.setAttribute('aria-pressed',String(immersiveMode));b.disabled=fullscreenPending;}}
+}
+async function leaveImmersive(){
+ ++fullscreenEpoch;immersiveMode=false;resetTouch();syncImmersive();
+ if(document.fullscreenElement&&typeof document.exitFullscreen==='function'){try{await document.exitFullscreen();}catch(e){const b=document.getElementById('fullscreen-notice');if(b)b.textContent='無法退出原生全螢幕，請使用瀏覽器退出功能。';}}
+}
+async function toggleImmersive(){
+ if(fullscreenPending||document.hidden)return false;
+ if(immersiveMode||document.fullscreenElement){await leaveImmersive();return true;}
+ const epoch=++fullscreenEpoch;immersiveMode=true;resetTouch();
+ const notice=document.getElementById('fullscreen-notice');if(notice)notice.textContent='';
+ if(!fullscreenSupported()){syncImmersive();return true;}
+ fullscreenPending=true;syncImmersive();
+ try{await document.documentElement.requestFullscreen();if(epoch!==fullscreenEpoch||document.hidden){await leaveImmersive();return false;}}
+ catch(e){if(epoch!==fullscreenEpoch||document.hidden)return false;if(notice)notice.textContent='使用 CSS 沉浸模式';}
+ finally{fullscreenPending=false;syncImmersive();}
+ return immersiveMode;
+}
+function fullscreenChanged(){resetTouch();if(!document.fullscreenElement&&!fullscreenPending){immersiveMode=false;}syncImmersive();}
+function fullscreenVisibility(){if(document.hidden&&(immersiveMode||fullscreenPending||document.fullscreenElement))void leaveImmersive();}
+document.addEventListener('fullscreenchange',fullscreenChanged);
+document.addEventListener('visibilitychange',fullscreenVisibility);
+window.addEventListener('resize',()=>{if(immersiveMode){resetTouch();syncImmersive();}});
+
+    window.addEventListener('load', async () => {
+      await initializeLocked();
+      renderAll(); switchTab('home'); startBGM('title');
+      if (!state.helpSeen) { await lockedAction(()=>transact(()=>{state.helpSeen=true;})); setTimeout(() => openHelp(), 600); }
     });
   </script>
 </body>
