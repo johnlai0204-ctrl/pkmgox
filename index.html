@@ -2384,7 +2384,44 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 <style id="b2-personality">
 .b2-trait{min-width:0;overflow-wrap:anywhere;color:#f4d99d;background:#192b44;border:1px solid #927b52;border-radius:8px;padding:8px;margin:4px 0;font-size:.875rem;line-height:1.5}.b2-trait p{color:#e2e8f0;margin:4px 0}.b2-trait small{color:#c4d2e8;display:block}.b2-trait span{color:#ffe0a1}#b1-center select{min-height:44px;max-width:100%}@media(max-width:380px){.b2-trait{padding:6px;font-size:.8rem}}
 </style>
-</head>
+<style id="b3-mastery">.b3-mastery{display:block;color:#f4d99d;font-size:.75rem;overflow-wrap:anywhere;font-weight:600;line-height:1.4}
+</style>
+<style id="b4-bond">.b4-bond{color:#f4d99d;background:#192b44;border:1px solid #927b52;border-radius:8px;padding:8px;overflow-wrap:anywhere}.b4-bond progress{display:block;width:100%;accent-color:#e6a0a0}.b4-bond button{min-width:44px;min-height:44px;margin:4px}.b4-bond button:disabled{opacity:.5}
+</style>
+<style id="b5-breakthrough">.b5-panel{background:#192b44;border:1px solid #b99a61;border-radius:12px;padding:12px;color:#f4d99d;overflow-wrap:anywhere}.b5-panel button{min-height:44px;min-width:44px;max-width:100%}.b5-badge{color:#ffe0a1;background:#59492e;border-radius:8px;padding:3px 8px}.b1-art:has(.b5-badge){box-shadow:0 0 18px #d9b879;border-radius:50%}.b1-art .b5-badge{display:block;text-align:center}
+</style>
+<style id="b6-integration">#b1-center .b6-note{color:#d9b879;font-size:.8rem;overflow-wrap:anywhere}#b1-center button,#b1-center select{min-height:44px;min-width:44px;max-width:100%;white-space:normal}
+</style>
+<style>
+#c2-world{flex:0 0 auto;min-width:0;padding:10px;border:1px solid #927b52;border-radius:12px;background:radial-gradient(ellipse at top,#263b5b,#101a30);color:#f4d99d;overflow-wrap:anywhere}
+#c2-world button{min-height:44px;min-width:44px;border:1px solid #927b52;border-radius:8px;padding:6px;background:#192b44;color:#f4d99d;white-space:normal;font-size:12px}
+#c2-world button:focus-visible{outline:2px solid white;outline-offset:2px}#c2-world button[aria-pressed=true]{background:#59492e;border-color:#ffe0a1}#c2-world button:disabled{opacity:.6}#c2-world .c2-toggle{width:100%}#c2-world p{font-size:12px;margin:6px 0}#c2-world h3{margin:8px 0;font-weight:bold}#c2-world small{display:block;font-size:11px}#c2-world .c2-regions,#c2-world .c2-stages,#c2-world .c2-enemies{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}#c2-world .c2-regions button{border-color:var(--region);color:var(--region)}#c2-world .c2-detail{padding:8px;border:1px solid #927b52;border-radius:8px;margin-top:8px}#c2-world .c2-enemies>div{text-align:center;min-width:0;background:#192b44;border-radius:8px;padding:4px}#c2-world .c2-art{height:72px}#view-story{overflow-y:auto}#view-story #chapter-list{flex:0 0 auto;overflow:visible}
+@media(min-width:700px){#c2-world .c2-regions{grid-template-columns:repeat(4,minmax(0,1fr))}#c2-world .c2-stages,#c2-world .c2-enemies{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(orientation:landscape) and (max-height:500px){#c2-world .c2-art{height:56px}}
+</style>
+<style>#c2-world .c3-start{min-height:44px;min-width:44px;width:100%;white-space:normal}
+#c2-world .c3-start:disabled{opacity:.55}
+</style>
+<style>.c4-badge{display:inline-block;border:2px solid var(--badge);color:var(--badge);border-radius:8px;padding:5px 9px}.c4-start{min-height:44px;min-width:44px}.c4-start:disabled{opacity:.45}#arena-list p{overflow-wrap:anywhere}
+</style>
+<style>.c5-explore{background:#142137;border:1px solid #927b52;border-radius:12px;padding:12px;color:#f4d99d;overflow-wrap:anywhere}.c5-explore article{border-top:1px solid #46536b;padding:8px 0}.c5-explore button{display:block;width:100%;min-height:44px;min-width:44px;margin:5px 0;white-space:normal;background:#243b5c;color:#ffe0a1;border:1px solid #927b52;border-radius:8px}.c5-explore button:disabled{opacity:.5}
+</style>
+<style>.c6-summary{color:#f4d99d;background:#192b44;padding:8px;border-radius:8px;overflow-wrap:anywhere}
+</style>
+<style>#d2-mode{min-width:44px;min-height:44px;white-space:normal;color:#f4d99d;border:1px solid #927b52;background:#192b44;}
+</style>
+<style>.a2-skill{min-width:44px;min-height:44px;overflow-wrap:anywhere}.d3-preview{color:#f4d99d;font-size:11px;line-height:1.4;white-space:normal}
+</style>
+<style>#d4-presets{background:#142137;color:#f4d99d;padding:12px;border-radius:12px}#d4-presets .d4-slot{display:flex;flex-wrap:wrap;gap:6px;padding:8px;border:1px solid #927b52;margin:6px 0;border-radius:8px}#d4-presets input,#d4-presets select,#d4-presets button{min-height:44px;min-width:44px;max-width:100%;background:#243b5c;color:#f4d99d;padding:6px;border-radius:6px}#d4-presets p{width:100%;overflow-wrap:anywhere}#d4-presets input{width:100%}#d4-presets button:disabled{opacity:.45}
+</style>
+<style>.d5-report{background:#142137;color:#f4d99d;border:1px solid #927b52;border-radius:12px;padding:8px;max-height:32vh;overflow:auto;overflow-wrap:anywhere}.d5-report summary,.d5-report button{min-height:44px;min-width:44px;cursor:pointer}.d5-report summary{display:flex;align-items:center}.d5-report p{font-size:12px;margin:6px 0}
+</style>
+<style>#e1-tower{background:#142137;color:#f4d99d;border:1px solid #927b52;border-radius:12px;padding:12px;overflow-wrap:anywhere;flex-shrink:0}#e1-tower button{min-height:44px;min-width:44px;width:100%;background:#243b5c;color:#f4d99d;border-radius:8px}#e1-tower button:disabled{opacity:.5}
+</style><style>.e2-panel{background:#142137;color:#f4d99d;border:1px solid #927b52;border-radius:10px;padding:10px;overflow-wrap:anywhere}.e2-panel button{min-width:44px;min-height:44px;background:#243b5c;color:#f4d99d}.e2-panel button:disabled{opacity:.5}
+</style><style>.e3-panel{background:#101a30;color:#f4d99d;padding:12px;border:1px solid #927b52;border-radius:12px}.e3-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.e3-grid article{background:#192b44;padding:8px;overflow-wrap:anywhere}.e3-panel button,.e3-panel summary{min-height:44px;min-width:44px}.e3-panel button{background:#354d71;width:100%;border-radius:8px}.e3-panel button:disabled{opacity:.5}
+</style><style>.e4-panel{background:#101a30;color:#f4d99d;padding:12px;border:1px solid #b89b59;border-radius:12px;overflow-wrap:anywhere}.e4-panel summary,.e4-panel button{min-height:44px;min-width:44px;padding:8px;box-sizing:border-box}.e4-panel article{background:#192b44;margin:6px 0;padding:8px;border-radius:8px}.e4-panel button{background:#354d71;color:#f4d99d;margin:4px;border-radius:8px}.e4-panel button:disabled{opacity:.5}
+</style><style>.e5-panel{background:#14243c;color:#f4d99d;border:1px solid #92764a;border-radius:12px;padding:10px;margin:8px 0}.e5-panel button,.e5-panel select,.e5-panel summary{min-height:44px;min-width:44px;max-width:100%;white-space:normal}.e5-panel summary{display:flex;align-items:center;cursor:pointer}.e5-scene{text-align:center;background:radial-gradient(ellipse at top,#34476d,#183b38);border-radius:10px;padding:12px}.e5-pet{height:100px;width:100px;margin:auto}.e5-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.e5-grid article{background:#223650;padding:6px;border-radius:6px;overflow-wrap:anywhere}.e5-grid article button{display:block;width:100%}
+</style></head>
 <body>
 <div id="save-safety-warning" role="alert" hidden style="position:fixed;top:0;left:0;right:0;z-index:99999;background:#7f1d1d;color:white;padding:8px;text-align:center"></div>
   <div class="stars-bg"></div>
@@ -2430,10 +2467,10 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 <div class="home-panel"><h2>星輝旅程</h2><div class="home-actions"><button class="home-action" onclick="switchTab('team')"><span>✦</span><span>精靈養成</span></button><button class="home-action" onclick="switchTab('gacha')"><span>✧</span><span>星光召喚</span></button><button class="home-action" onclick="switchTab('arena')"><span>⚔</span><span>競技挑戰</span></button><button class="home-action" onclick="document.getElementById('home-missions').open=true;document.getElementById('home-missions').scrollIntoView({block:'nearest'})"><span>☷</span><span>每日任務</span></button></div></div>
 <div class="home-panel"><h2>圖鑑收藏</h2><div class="home-meta"><span>歷史收集種類</span><strong id="home-progress">—</strong></div><progress id="home-collection-meter" aria-label="圖鑑收藏進度" max="75" value="0"></progress><button class="home-action" onclick="switchTab('team')">查看圖鑑</button></div>
 <div class="home-panel"><h2>出戰隊伍</h2><div id="home-team" class="home-team"></div></div>
-<details class="home-panel home-missions" id="home-missions"><summary>任務及成就</summary><div id="mission-list"></div></details>
+<details class="home-panel home-missions" id="home-missions"><summary>任務及成就</summary><div id="mission-list"></div><div id="e4-achievements"></div><div id="e5-home"></div></details>
 <div class="home-panel"><h2>旅程工具</h2><div class="home-actions"><button class="home-action" onclick="dailyCheckIn()">每日簽到</button><button class="home-action" onclick="openHelp()">玩法說明</button><button class="home-action" onclick="switchTab('story')">存檔與背景</button></div></div>
 </section>
-<section id="view-story" class="hidden flex-1 min-h-0 flex-col p-3 gap-3">
+<section id="view-story" class="hidden flex-1 min-h-0 flex-col p-3 gap-3"><div id="d5-story"></div>
           <div class="glass rounded-xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 border border-indigo-400/30 shrink-0">
             <div>
               <h2 class="text-sm sm:text-base font-black text-white">翠羽地區冒險地圖</h2>
@@ -2445,7 +2482,8 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
               <button onclick="playPrologue()" class="hw-btn px-2.5 py-1.5 rounded-lg text-[11px] font-bold text-indigo-200">序章</button>
             </div>
           </div>
-          <div id="chapter-list" class="scroll-area flex-1 min-h-0 grid grid-cols-1 md:grid-cols-2 gap-2 pr-1"></div>
+          <div id="e3-trials"></div><div id="e1-tower"></div><div id="c2-world"></div>
+<div id="chapter-list" class="scroll-area flex-1 min-h-0 grid grid-cols-1 md:grid-cols-2 gap-2 pr-1"></div>
           <div class="glass rounded-xl p-2 flex flex-wrap items-center justify-between gap-2 shrink-0">
             <span class="text-[10px] text-slate-400">本機存檔</span>
             <div class="flex gap-1.5">
@@ -2478,7 +2516,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
               <h2 class="text-xs sm:text-sm font-black text-white">出戰隊伍（最多 3 隻）</h2>
               <span id="team-count-badge" class="px-2 py-0.5 rounded-full bg-indigo-500/25 border border-indigo-400/40 text-[10px] font-bold text-indigo-200">0 / 3</span>
             </div>
-            <div id="team-slots" class="grid grid-cols-1 sm:grid-cols-3 gap-2"></div>
+            <div id="d4-presets"></div><div id="team-slots" class="grid grid-cols-1 sm:grid-cols-3 gap-2"></div>
           </div>
           <div class="glass rounded-xl p-3 flex-1 min-h-0 flex flex-col">
             <h3 class="text-xs font-black text-white mb-2 shrink-0">精靈圖鑑（<span id="owned-count">0</span> / <span id="total-count">0</span>）</h3>
@@ -2486,7 +2524,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
           </div>
         </section>
 
-        <section id="view-arena" class="hidden flex-1 min-h-0 flex-col p-3 gap-3">
+        <section id="view-arena" class="hidden flex-1 min-h-0 flex-col p-3 gap-3"><div id="d5-arena"></div>
           <div class="glass rounded-xl p-3 border border-rose-400/30 text-center shrink-0">
             <h2 class="text-lg font-black text-white">⚔️ 星塵競技場</h2>
             <p class="text-[11px] text-slate-400">挑戰強敵，賺取鑽石與 EXP！</p>
@@ -2505,7 +2543,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
             <div id="battle-toolbar" class="flex items-center justify-between gap-2 mb-2 relative z-20 shrink-0">
               <div class="text-[11px] font-black text-indigo-200 truncate" id="battle-title">戰鬥中</div>
               <div class="flex items-center gap-1">
-                <button id="btn-battle-fullscreen" class="hw-btn" onclick="toggleImmersive()" aria-pressed="false">全螢幕</button><button id="btn-auto" onclick="toggleAutoBattle()" class="hw-btn px-2 py-0.5 rounded-md text-[10px] font-bold text-slate-300">自動：關</button>
+                <button id="btn-battle-fullscreen" class="hw-btn" onclick="toggleImmersive()" aria-pressed="false">全螢幕</button><button id="d2-mode" class="hw-btn" onclick="d2Cycle()">戰術：均衡</button><button id="btn-auto" onclick="toggleAutoBattle()" class="hw-btn px-2 py-0.5 rounded-md text-[10px] font-bold text-slate-300">自動：關</button>
                 <button id="btn-speed" onclick="toggleSpeed()" class="hw-btn px-2 py-0.5 rounded-md text-[10px] font-bold text-slate-300">速度：1x</button>
                 <button onclick="exitBattle()" class="hw-btn px-2 py-0.5 rounded-md text-[10px] font-bold text-rose-300">撤退</button>
               </div>
@@ -2923,6 +2961,10 @@ function updateMarkup(id,html){const el=document.getElementById(id);if(renderedM
       { id:'ar4', name:'傳說組・星神試煉', reward:1000, exp:220, enemies:[{id:'dragonite',lv:6},{id:'mewtwo',lv:6},{id:'pikachu',lv:7}] }
     ];
 
+ARENA_TIERS.push(...[{"id": "ar5", "name": "鑽石組", "reward": 1500, "exp": 400, "enemies": [{"id": "raichu", "lv": 50}, {"id": "charizard", "lv": 51}, {"id": "blastoise", "lv": 52}], "requires": ["ar4"]}, {"id": "ar6", "name": "星耀組", "reward": 2500, "exp": 650, "enemies": [{"id": "alakazam", "lv": 65}, {"id": "venusaur", "lv": 66}, {"id": "gyarados", "lv": 67}], "requires": ["ar5"]}, {"id": "ar7", "name": "神話組", "reward": 3500, "exp": 900, "enemies": [{"id": "dragonite", "lv": 80}, {"id": "charizard", "lv": 81}, {"id": "mewtwo", "lv": 82}], "requires": ["ar6"]}, {"id": "ar8", "name": "星神組", "reward": 4500, "exp": 1150, "enemies": [{"id": "blastoise", "lv": 98}, {"id": "dragonite", "lv": 99}, {"id": "mewtwo", "lv": 100}], "requires": ["ar7"]}]);
+function c4Allowed(ar){return !!ar&&ARENA_TIERS.includes(ar)&&(ar.requires||[]).every(id=>state.cleared.includes(id));}
+function c4Badge(i){return `<span class="c4-badge" style="--badge:${['#bd8966','#c4cbd5','#e4bf64','#9cd5cb','#8ac9ef','#b39bea','#e69e74','#ffe5a3'][i]}">✦ ${i+1}</span>`;}
+
     const SAVE_KEY = 'stardust_era_duel_save_pokemon_30_bg';
     const DEFAULT_SAVE = { diamonds: 2000, owned: { charmander:{lv:2,star:1,exp:0}, squirtle:{lv:1,star:1,exp:0}, bulbasaur:{lv:1,star:1,exp:0}, pikachu:{lv:1,star:1,exp:0}, pidgey:{lv:1,star:1,exp:0} }, team: ['charmander','squirtle','bulbasaur'], cleared: [], lastCheckIn: '', helpSeen: true };
     const BACKUP_KEYS = [1,2,3].map(n=>SAVE_KEY+'_backup_'+n);
@@ -2942,7 +2984,31 @@ function missionEvent(event,n=1){const m=missionView();for(const p of ['daily','
 function claimMission(id){return lockedAction(()=>{const d=MISSION_DEFS.find(x=>x.id===id);if(!d)return false;const m=missionView(),p=m[d.period];if((d.period!=='forever'&&p.key!==missionDates()[d.period])||p.claimed.includes(id)||p.counts[d.event]<d.target)return false;if(!transact(()=>{state.missions=m;state.missions[d.period].claimed.push(id);state.diamonds+=d.reward;})){transactionFailed();return false;}document.getElementById('ui-diamonds').textContent=state.diamonds;renderMissions();return true;});}
 function renderMissions(){const el=document.getElementById('mission-list');if(!el)return;const m=missionView(),labels={daily:'每日',weekly:'每週',forever:'永久'},events={win:'戰鬥勝利',draw:'召喚次數',evolve:'進化次數',collect:'收集種類'};updateMarkup('mission-list',MISSION_DEFS.map(d=>{const p=m[d.period],n=Math.min(d.target,p.counts[d.event]),done=p.claimed.includes(d.id);return `<article><strong>${labels[d.period]} · ${events[d.event]}</strong><span>${n}/${d.target} · 💎${d.reward}</span><button onclick="claimMission('${d.id}')" ${done||n<d.target?'disabled':''}>${done?'已領取':'領取'}</button></article>`;}).join(''));}
 
-    function normalizeSave(input) {
+// D4: sparse presets, committed through existing storage transaction.
+function d4Name(v){return typeof v==='string'&&v.trim()&&Array.from(v.trim()).length<=20&&!/[\x00-\x1f\x7f]/.test(v)?v.trim():null;}
+function d4Valid(v,owned){return !!v&&!!d4Name(v.name)&&Number.isInteger(v.mode)&&v.mode>=0&&v.mode<5&&Array.isArray(v.team)&&v.team.length>=1&&v.team.length<=3&&new Set(v.team).size===v.team.length&&v.team.every(id=>typeof id==='string'&&Object.hasOwn(owned,id));}
+function d4Normalize(raw,owned){const out={};for(let i=0;i<5;i++){const v=raw?.[i];if(d4Valid(v,owned))out[i]={name:d4Name(v.name),mode:v.mode,team:[...v.team]};}return out;}
+function d4Evolve(id,next){for(const v of Object.values(state.presets||{}))v.team=[...new Set(v.team.map(x=>x===id?next:x))];}
+function d4Action(slot,op,name,mode){return lockedAction(()=>{if(!Number.isInteger(slot)||slot<0||slot>4||a6PresentationLocked()||(battle&&!battle.ended)||!['save','apply','delete'].includes(op))return false;const old=state.presets?.[slot],v={name,mode,team:[...state.team]};if(op==='save'?!d4Valid(v,state.owned):!d4Valid(old,state.owned))return false;const ok=transact(()=>{state.presets??={};if(op==='save')state.presets[slot]={...v,name:d4Name(name)};else if(op==='delete')delete state.presets[slot];else state.team=[...old.team];});if(!ok){transactionFailed();return false;}if(op==='apply'){d2Mode=old.mode;document.getElementById('d2-mode').textContent='戰術：'+D2_MODES[d2Mode];}renderTeamView();renderHome();return true;});}
+function d4Escape(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function d4Render(){document.getElementById('d4-presets').innerHTML='<h3>✦ 隊伍預設</h3>'+Array.from({length:5},(_,i)=>{const v=state.presets?.[i];return `<div class="d4-slot"><label for="d4-name-${i}">隊伍 ${i+1}</label><input id="d4-name-${i}" maxlength="40" value="${d4Escape(v?.name||'隊伍 '+(i+1))}"><select aria-label="戰術" id="d4-mode-${i}">${D2_MODES.map((n,m)=>`<option value="${m}" ${m===(v?.mode??d2Mode)?'selected':''}>${n}</option>`).join('')}</select><p>${v?v.team.map(id=>d4Escape(MONSTER_INDEX.get(id).name)).join(' / '):'尚未儲存'}</p><button onclick="d4SaveUI(${i})">儲存目前隊伍</button><button onclick="d4Action(${i},'apply')" ${v?'':'disabled'}>套用</button><button onclick="d4Action(${i},'delete')" ${v?'':'disabled'}>刪除</button></div>`;}).join('');}
+function d4SaveUI(i){return d4Action(i,'save',document.getElementById('d4-name-'+i).value,Number(document.getElementById('d4-mode-'+i).value));}
+
+    const E4_DEFS=Object.freeze([{"id":"collect01","group":"collect","title":"精靈收藏家 1","label":"收集種類","metric":"collect","target":5,"reward":100},{"id":"collect02","group":"collect","title":"精靈收藏家 2","label":"收集種類","metric":"collect","target":10,"reward":200},{"id":"collect03","group":"collect","title":"精靈收藏家 3","label":"收集種類","metric":"collect","target":15,"reward":300},{"id":"collect04","group":"collect","title":"精靈收藏家 4","label":"收集種類","metric":"collect","target":20,"reward":400},{"id":"collect05","group":"collect","title":"精靈收藏家 5","label":"收集種類","metric":"collect","target":25,"reward":500},{"id":"collect06","group":"collect","title":"精靈收藏家 6","label":"收集種類","metric":"collect","target":30,"reward":600},{"id":"collect07","group":"collect","title":"精靈收藏家 7","label":"收集種類","metric":"collect","target":40,"reward":700},{"id":"collect08","group":"collect","title":"精靈收藏家 8","label":"收集種類","metric":"collect","target":50,"reward":800},{"id":"collect09","group":"collect","title":"精靈收藏家 9","label":"收集種類","metric":"collect","target":60,"reward":900},{"id":"collect10","group":"collect","title":"精靈收藏家 10","label":"收集種類","metric":"collect","target":75,"reward":1000},{"id":"grow01","group":"grow","title":"進化養成家 1","label":"累計進化次數","metric":"grow","target":1,"reward":100},{"id":"grow02","group":"grow","title":"進化養成家 2","label":"累計進化次數","metric":"grow","target":2,"reward":200},{"id":"grow03","group":"grow","title":"進化養成家 3","label":"累計進化次數","metric":"grow","target":3,"reward":300},{"id":"grow04","group":"grow","title":"進化養成家 4","label":"累計進化次數","metric":"grow","target":5,"reward":400},{"id":"grow05","group":"grow","title":"進化養成家 5","label":"累計進化次數","metric":"grow","target":8,"reward":500},{"id":"grow06","group":"grow","title":"進化養成家 6","label":"累計進化次數","metric":"grow","target":10,"reward":600},{"id":"grow07","group":"grow","title":"進化養成家 7","label":"累計進化次數","metric":"grow","target":15,"reward":700},{"id":"grow08","group":"grow","title":"進化養成家 8","label":"累計進化次數","metric":"grow","target":20,"reward":800},{"id":"grow09","group":"grow","title":"進化養成家 9","label":"累計進化次數","metric":"grow","target":30,"reward":900},{"id":"grow10","group":"grow","title":"進化養成家 10","label":"累計進化次數","metric":"grow","target":44,"reward":1000},{"id":"world01","group":"world","title":"世界探索者 1","label":"世界關卡通關數","metric":"world","target":1,"reward":100},{"id":"world02","group":"world","title":"世界探索者 2","label":"世界關卡通關數","metric":"world","target":3,"reward":200},{"id":"world03","group":"world","title":"世界探索者 3","label":"世界關卡通關數","metric":"world","target":5,"reward":300},{"id":"world04","group":"world","title":"世界探索者 4","label":"世界關卡通關數","metric":"world","target":10,"reward":400},{"id":"world05","group":"world","title":"世界探索者 5","label":"世界關卡通關數","metric":"world","target":15,"reward":500},{"id":"world06","group":"world","title":"世界探索者 6","label":"世界關卡通關數","metric":"world","target":20,"reward":600},{"id":"world07","group":"world","title":"世界探索者 7","label":"世界關卡通關數","metric":"world","target":25,"reward":700},{"id":"world08","group":"world","title":"世界探索者 8","label":"世界關卡通關數","metric":"world","target":30,"reward":800},{"id":"world09","group":"world","title":"世界探索者 9","label":"世界關卡通關數","metric":"world","target":35,"reward":900},{"id":"world10","group":"world","title":"世界探索者 10","label":"世界關卡通關數","metric":"world","target":40,"reward":1000},{"id":"arena01","group":"arena","title":"競技勇者 1","label":"競技場通關數","metric":"arena","target":1,"reward":100},{"id":"arena02","group":"arena","title":"競技勇者 2","label":"競技場通關數","metric":"arena","target":2,"reward":200},{"id":"arena03","group":"arena","title":"競技勇者 3","label":"競技場通關數","metric":"arena","target":3,"reward":300},{"id":"arena04","group":"arena","title":"競技勇者 4","label":"競技場通關數","metric":"arena","target":4,"reward":400},{"id":"arena05","group":"arena","title":"競技勇者 5","label":"競技場通關數","metric":"arena","target":5,"reward":500},{"id":"arena06","group":"arena","title":"競技勇者 6","label":"競技場通關數","metric":"arena","target":6,"reward":600},{"id":"arena07","group":"arena","title":"競技勇者 7","label":"競技場通關數","metric":"arena","target":7,"reward":700},{"id":"arena08","group":"arena","title":"競技勇者 8","label":"競技場通關數","metric":"arena","target":8,"reward":800},{"id":"tower01","group":"tower","title":"星輝守護者 1","label":"試煉塔最高樓層","metric":"tower","target":1,"reward":100},{"id":"tower02","group":"tower","title":"星輝守護者 2","label":"試煉塔最高樓層","metric":"tower","target":5,"reward":200},{"id":"tower03","group":"tower","title":"星輝守護者 3","label":"試煉塔最高樓層","metric":"tower","target":10,"reward":300},{"id":"tower04","group":"tower","title":"星輝守護者 4","label":"試煉塔最高樓層","metric":"tower","target":20,"reward":400},{"id":"tower05","group":"tower","title":"星輝守護者 5","label":"試煉塔最高樓層","metric":"tower","target":50,"reward":500},{"id":"tower06","group":"tower","title":"星輝守護者 6","label":"試煉塔最高樓層","metric":"tower","target":100,"reward":600},{"id":"tower07","group":"tower","title":"星輝守護者 7","label":"試煉塔最高樓層","metric":"tower","target":200,"reward":700},{"id":"tower08","group":"tower","title":"星輝守護者 8","label":"試煉塔最高樓層","metric":"tower","target":500,"reward":800},{"id":"tower09","group":"tower","title":"星輝守護者 9","label":"試煉塔最高樓層","metric":"tower","target":1000,"reward":900},{"id":"tower10","group":"tower","title":"星輝守護者 10","label":"試煉塔最高樓層","metric":"tower","target":10000,"reward":1000},{"id":"trial01","group":"trial","title":"元素大師 1","label":"屬性試煉通關階數","metric":"trial","target":1,"reward":100},{"id":"trial02","group":"trial","title":"元素大師 2","label":"屬性試煉通關階數","metric":"trial","target":5,"reward":200},{"id":"trial03","group":"trial","title":"元素大師 3","label":"屬性試煉通關階數","metric":"trial","target":10,"reward":300},{"id":"trial04","group":"trial","title":"元素大師 4","label":"屬性試煉通關階數","metric":"trial","target":18,"reward":400},{"id":"trial05","group":"trial","title":"元素大師 5","label":"屬性試煉通關階數","metric":"trial","target":30,"reward":500},{"id":"trial06","group":"trial","title":"元素大師 6","label":"屬性試煉通關階數","metric":"trial","target":50,"reward":600},{"id":"trial07","group":"trial","title":"元素大師 7","label":"屬性試煉通關階數","metric":"trial","target":80,"reward":700},{"id":"trial08","group":"trial","title":"元素大師 8","label":"屬性試煉通關階數","metric":"trial","target":100,"reward":800},{"id":"trial09","group":"trial","title":"元素大師 9","label":"屬性試煉通關階數","metric":"trial","target":150,"reward":900},{"id":"trial10","group":"trial","title":"元素大師 10","label":"屬性試煉通關階數","metric":"trial","target":180,"reward":1000},{"id":"arena09","group":"arena","title":"百戰勇者","label":"累計全模式勝利","metric":"wins","target":50,"reward":900},{"id":"arena10","group":"arena","title":"千戰勇者","label":"累計全模式勝利","metric":"wins","target":1000,"reward":1000}].map(Object.freeze));
+function e4Normalize(raw){if(raw===undefined)return {};if(!raw||typeof raw!=="object"||Array.isArray(raw))throw Error("achievement format");const ids=raw.claimed??[];if(!Array.isArray(ids)||new Set(ids).size!==ids.length||ids.some(id=>!E4_DEFS.some(d=>d.id===id)))throw Error("achievement id");const title=raw.title??"";if(typeof title!=="string"||(title&&!ids.includes(title)))throw Error("achievement title");return {...(ids.length?{claimed:[...ids]}:{}),...(title?{title}:{})};}
+function e4Metrics(){const m=missionView();return {collect:m.collectedIds.length,grow:m.forever.counts.evolve,world:WORLD_C1.stages.filter(s=>state.cleared.includes(s.id)).length,arena:ARENA_TIERS.filter(s=>state.cleared.includes(s.id)).length,wins:m.forever.counts.win,tower:state.towerBest||0,trial:Object.values(state.trials||{}).reduce((a,b)=>a+b,0)};}
+function e4Eligible(d,m=e4Metrics()){return E4_DEFS.includes(d)&&m[d.metric]>=d.target;}
+function e4Action(id,op){return lockedAction(()=>{if(battle&&!battle.ended||a6PresentationLocked())return false;const d=E4_DEFS.find(x=>x.id===id),old=state.achievements?.claimed||[];if(op==='claim'){if(!d||old.includes(id)||!e4Eligible(d)||!Number.isSafeInteger(state.diamonds+d.reward))return false;}else if(op==='title'){if(id!==''&&!old.includes(id))return false;}else return false;const ok=transact(()=>{const a=state.achievements??={};if(op==='claim'){(a.claimed??=[]).push(id);state.diamonds+=d.reward;}else a.title=id;});if(ok){document.getElementById('ui-diamonds').textContent=state.diamonds;e4Render();}return ok;});}
+function e4Render(){const root=document.getElementById('e4-achievements');if(!root)return;const m=e4Metrics(),a=state.achievements||{},ids=a.claimed||[],title=E4_DEFS.find(d=>d.id===a.title);const open=root.querySelector?.('details')?.open;root.innerHTML=`<details ${open?'open':''} class="e4-panel"><summary>✦ 冒險成就殿 ${ids.length}/60</summary><p>稱號：${title?.title||'無'}</p><button onclick="e4Action('','title')">清除稱號</button>`+['collect','grow','world','arena','tower','trial'].map((g,i)=>`<details><summary>${['精靈收集','進化養成','世界冒險','競技戰鬥','無限試煉塔','十八屬性試煉'][i]}</summary>`+E4_DEFS.filter(d=>d.group===g).map(d=>`<article><strong>${d.title}</strong><p>${d.label} ${Math.min(m[d.metric],d.target)}/${d.target} · 💎${d.reward}</p><button onclick="e4Action('${d.id}','claim')" ${ids.includes(d.id)||!e4Eligible(d,m)?'disabled':''}>${ids.includes(d.id)?'已領取':'領取'}</button>${ids.includes(d.id)?`<button onclick="e4Action('${d.id}','title')">使用稱號</button>`:''}</article>`).join('')+'</details>').join('')+'</details>';}
+
+const E5_ITEMS=Object.freeze([{"id":"f01","name":"木椅","cost":100,"icon":"🪑"},{"id":"f02","name":"花盆","cost":150,"icon":"🌷"},{"id":"f03","name":"星燈","cost":200,"icon":"🏮"},{"id":"f04","name":"地毯","cost":250,"icon":"🟫"},{"id":"f05","name":"木桌","cost":300,"icon":"🪵"},{"id":"f06","name":"書架","cost":350,"icon":"📚"},{"id":"f07","name":"小屋","cost":400,"icon":"🏡"},{"id":"f08","name":"水池","cost":450,"icon":"💧"},{"id":"f09","name":"石橋","cost":500,"icon":"🌉"},{"id":"f10","name":"風鈴","cost":550,"icon":"🎐"},{"id":"f11","name":"星樹","cost":600,"icon":"🌳"},{"id":"f12","name":"月光亭","cost":650,"icon":"🌙"}].map(Object.freeze));
+const E5_ACTIONS=Object.freeze({feed:2,pet:1,play:3,rest:1});
+function e5Normalize(raw,owned){if(raw===undefined)return {};if(!raw||typeof raw!=='object'||Array.isArray(raw))throw Error('home format');const out={};if(raw.pet!==undefined&&owned[raw.pet])out.pet=raw.pet;const items=raw.items??[];if(!Array.isArray(items)||new Set(items).size!==items.length||items.some(id=>!E5_ITEMS.some(f=>f.id===id)))throw Error('home items');if(items.length)out.items=[...items];const placed=raw.placed??[];if(!Array.isArray(placed)||new Set(placed).size!==placed.length||placed.length>4||placed.some(id=>!items.includes(id)))throw Error('home placement');if(placed.length)out.placed=[...placed];if(raw.day!==undefined){if(!b6Date(raw.day)||!Number.isInteger(raw.mask)||raw.mask<1||raw.mask>15)throw Error('home day');out.day=raw.day;out.mask=raw.mask;}return out;}
+function e5Evolve(id,next){if(state.home?.pet===id)state.home.pet=next;}
+function e5Action(op,id,day=missionDates().daily){return lockedAction(()=>{if(a6PresentationLocked()||battle&&!battle.ended)return false;const h=state.home||{},pet=h.pet||state.team[0],f=E5_ITEMS.find(x=>x.id===id),items=h.items||[],placed=h.placed||[],bit=1<<Object.keys(E5_ACTIONS).indexOf(id);if(op==='select'){if(!MONSTER_INDEX.has(id)||!state.owned[id])return false;}else if(op==='interact'){if(!Object.hasOwn(E5_ACTIONS,id)||!state.owned[pet]||day!==missionDates().daily||!b6Date(day)||h.day>day||h.day===day&&(h.mask&bit)||b4Get(pet).n>=100)return false;}else if(op==='buy'){if(!f||items.includes(id)||state.diamonds<f.cost)return false;}else if(op==='place'){if(!items.includes(id)||!placed.includes(id)&&placed.length>=4)return false;}else return false;const ok=transact(()=>{const h=state.home??={};if(op==='select')h.pet=id;else if(op==='interact'){if(h.day!==day){h.day=day;h.mask=0;}h.mask|=bit;b4Add(pet,E5_ACTIONS[id]);}else if(op==='buy'){state.diamonds-=f.cost;(h.items??=[]).push(id);}else h.placed=placed.includes(id)?placed.filter(x=>x!==id):[...placed,id];});if(ok){document.getElementById('ui-diamonds').textContent=state.diamonds;e5Render();}return ok;});}
+function e5Render(){const root=document.getElementById('e5-home');if(!root)return;const h=state.home||{},id=h.pet||state.team[0],day=missionDates().daily,open=root.querySelector?.('details')?.open;root.innerHTML=`<details class="e5-panel" ${open?'open':''}><summary>✦ 星光精靈家園</summary><div class="e5-scene"><span>✦ 🌲 🌙 🌲 ✦</span><div class="e5-pet">${renderMonsterSVG(id)}</div><div>${(h.placed||[]).map(k=>E5_ITEMS.find(f=>f.id===k).icon).join('　')}</div></div><label>家園精靈 <select onchange="e5Action('select',this.value)">${MONSTERS.map(m=>`<option value="${m.id}" ${m.id===id?'selected':''} ${state.owned[m.id]?'':'disabled'}>${m.name}${state.owned[m.id]?'':'（未收藏）'}</option>`).join('')}</select></label><p>好感度 ${b4Get(id).n}/100 · 每日全家園各一次</p><div class="e5-grid">${Object.keys(E5_ACTIONS).map((k,i)=>`<button onclick="e5Action('interact','${k}')" ${h.day>day||h.day===day&&(h.mask&(1<<i))||b4Get(id).n>=100?'disabled':''}>${['餵食','撫摸','玩耍','休息'][i]} +${E5_ACTIONS[k]}</button>`).join('')}</div><p>家具布置 ${(h.placed||[]).length}/4</p><div class="e5-grid">${E5_ITEMS.map(f=>`<article>${f.icon} ${f.name}<button onclick="e5Action('${(h.items||[]).includes(f.id)?'place':'buy'}','${f.id}')">${(h.items||[]).includes(f.id)?(h.placed||[]).includes(f.id)?'收起':'布置':f.cost+' 鑽石'}</button></article>`).join('')}</div></details>`;}
+
+function normalizeSave(input) {
       const obj=x=>x!==null && typeof x==='object' && !Array.isArray(x);
       const int=(x,min,max=Number.MAX_SAFE_INTEGER)=>Number.isSafeInteger(x)&&x>=min&&x<=max;
       if(!obj(input)||!int(input.diamonds,0)||!obj(input.owned)||!Array.isArray(input.team)) throw Error('format');
@@ -2954,9 +3020,9 @@ function renderMissions(){const el=document.getElementById('mission-list');if(!e
         if(!int(m.star,1,5)||!int(m.exp,0))throw Error('growth');
       }
       if(data.team.length<1||data.team.length>3||new Set(data.team).size!==data.team.length||data.team.some(id=>typeof id!=='string'||!Object.hasOwn(data.owned,id)))throw Error('team');
-      const stages=new Set([...CHAPTERS,...ARENA_TIERS].map(x=>x.id));
+      const stages=new Set([...CHAPTERS,...ARENA_TIERS,...WORLD_C1.stages].map(x=>x.id));
       if(!Array.isArray(data.cleared)||data.cleared.some(id=>!stages.has(id))||typeof data.helpSeen!=='boolean'||typeof data.lastCheckIn!=='string'||!(/^(|\d{4}-\d{2}-\d{2})$/).test(data.lastCheckIn))throw Error('metadata');
-      data.missions=normalizeMissions(data.missions,data.owned);return data;
+      data.missions=normalizeMissions(data.missions,data.owned);data.mastery=b6NormalizeMastery(data.mastery,data.owned);data.bond=b4Normalize(data.bond,data.owned);data.breakthrough=b5Normalize(data.breakthrough,data.owned);data.exploration=c5Normalize(data.exploration);data.presets=d4Normalize(data.presets,data.owned);if(!Object.keys(data.presets).length)delete data.presets;if(data.towerBest!==undefined&&!e1Valid(data.towerBest))throw Error("tower floor");if(!data.towerBest)delete data.towerBest;if(data.towerPower!==undefined&&!e2Valid(data.towerPower))throw Error("tower power");if(!data.towerPower)delete data.towerPower;data.trials=e3Normalize(data.trials);if(!Object.keys(data.trials).length)delete data.trials;data.achievements=e4Normalize(data.achievements);if(!Object.keys(data.achievements).length)delete data.achievements;data.home=e5Normalize(data.home,data.owned);if(!Object.keys(data.home).length)delete data.home;return data;
     }
     function decodeSave(raw){return normalizeSave(JSON.parse(raw));}
     function saveWarning(message){saveNotice=message;const el=document.getElementById?.('save-safety-warning');if(el){el.textContent=message;el.hidden=!message;}}
@@ -3090,7 +3156,20 @@ function renderMissions(){const el=document.getElementById('mission-list');if(!e
     function expForLevel(lv) { return 50 + (lv - 1) * 25; }
     function grantExp(id, amount) { const owned = state.owned[id]; if (!owned || owned.lv >= 100) return 0; owned.exp = (owned.exp || 0) + amount; let levelUps = 0; while (owned.lv < 100 && owned.exp >= expForLevel(owned.lv)) { owned.exp -= expForLevel(owned.lv); owned.lv += 1; levelUps += 1; } return levelUps; }
     function grantBattleExp(baseExp) { const results = []; const uniqueIds = [...new Set(battle.playerTeam.map(m => m.id))]; uniqueIds.forEach((id, idx) => { const amount = idx === 0 ? baseExp : Math.round(baseExp * 0.6); const owned = state.owned[id]; if (owned) { const before = owned.lv; const ups = grantExp(id, amount); results.push({ id, name: (MONSTER_INDEX.get(id) || {}).name || id, amount, levelUps: ups, toLv: owned.lv });  } }); return results; }
-    function getMonsterStats(id, customLv = null, customStar = null) { const m = MONSTER_INDEX.get(id) || MONSTERS[0]; const owned = state.owned[id]; const lv = customLv !== null ? customLv : (owned?.lv || 1); const star = customStar !== null ? customStar : (owned?.star || 1); const lvScale = 1 + (lv - 1) * 0.14, starScale = 1 + (star - 1) * 0.08; const stats = { ...m, lv, star, maxHp: Math.round(m.hp * lvScale * starScale), atk: Math.round(m.atk * lvScale * starScale), spd: Math.round(m.spd * lvScale) }; stats.dmgReduce = 0; stats.dmgBoost = 0; if (star >= 3) stats.dmgReduce = 0.08; if (star >= 5) stats.dmgBoost = 0.12; return stats; }
+    function b6Date(v){if(typeof v!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(v))return '';const d=new Date(v+'T00:00:00Z');return Number.isFinite(d.getTime())&&d.toISOString().slice(0,10)===v?v:'';}
+function b6NormalizeMastery(raw,owned){const out=b3Normalize(raw);for(const k of Object.keys(out))if(!Object.hasOwn(owned,k.split(':')[0]))delete out[k];return out;}
+
+function b5Normalize(raw,owned){const out={};for(const id of Object.keys(owned)){const n=raw?.[id];if(owned[id].lv===100&&owned[id].star===5&&Number.isSafeInteger(n)&&n>0)out[id]=Math.min(10,n);}return out;}
+function b5Tier(id){return state.breakthrough?.[id]||0;}
+function b5Stats(s,n){n=s.lv===100&&s.star===5?n:0;return {...s,maxHp:Math.round(s.maxHp*(1+n*.02)),atk:Math.round(s.atk*(1+n*.02))};}
+function b5Cost(n){return 500+250*n;}
+function b5Upgrade(id,expected){return lockedAction(()=>{const o=state.owned[id],n=b5Tier(id);if(a6PresentationLocked()||(battle&&!battle.ended)||!o||o.lv!==100||o.star!==5||n>=10||n!==expected||state.diamonds<b5Cost(n))return false;const ok=transact(()=>{state.diamonds-=b5Cost(n);state.breakthrough??={};state.breakthrough[id]=n+1;});if(ok){renderTeamView();renderHome();}else transactionFailed();return ok;});}
+function b5Evolve(id,next){const n=Math.max(b5Tier(id),b5Tier(next));state.breakthrough??={};if(n)state.breakthrough[next]=n;delete state.breakthrough[id];}
+function b5Badge(id){const n=b5Tier(id);return n?`<span class="b5-badge">✦ +${n}</span>`:'';}
+function b5Markup(id){const o=state.owned[id],n=b5Tier(id),s=getMonsterStats(id),next=b5Stats(getMonsterBaseStats(id),Math.min(10,n+1));return `<section class="b5-panel"><strong>星輝突破 +${n}</strong><p>Lv.100 · ★★★★★</p>${o?.lv===100&&o.star===5?`<p>${b1Stats(s)} → ${b1Stats(next)}</p><button ${n===10||state.diamonds<b5Cost(n)?'disabled':''} onclick="b5Upgrade('${id}',${n})">${n===10?'已達上限':b5Cost(n)+' 鑽石 · 突破'}</button>`:'<p>需持有滿級五星精靈</p>'}</section>`;}
+function getMonsterStats(id,lv=null,star=null,tier=null){return b5Stats(getMonsterBaseStats(id,lv,star),tier??b5Tier(id));}
+
+function getMonsterBaseStats(id, customLv = null, customStar = null) { const m = MONSTER_INDEX.get(id) || MONSTERS[0]; const owned = state.owned[id]; const lv = customLv !== null ? customLv : (owned?.lv || 1); const star = customStar !== null ? customStar : (owned?.star || 1); const lvScale = 1 + (lv - 1) * 0.14, starScale = 1 + (star - 1) * 0.08; const stats = { ...m, lv, star, maxHp: Math.round(m.hp * lvScale * starScale), atk: Math.round(m.atk * lvScale * starScale), spd: Math.round(m.spd * lvScale) }; stats.dmgReduce = 0; stats.dmgBoost = 0; if (star >= 3) stats.dmgReduce = 0.08; if (star >= 5) stats.dmgBoost = 0.12; return stats; }
 
     function exportSave() { const blob = new Blob([JSON.stringify(state, null, 2)], { type:'application/json' }); const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = `stardust_duel_save_${new Date().toISOString().slice(0,10)}.json`; a.click(); URL.revokeObjectURL(url); showToast('📦','匯出成功','已將遊戲存檔下載為 JSON 檔案。'); }
     function importSave(event) { const file=event.target.files[0]; if(!file)return; const reader=new FileReader(); reader.onload=async e=>{try{if(!await acceptImportedSave(JSON.parse(e.target.result)))throw Error('write');renderAll();showToast('OK','匯入成功','存檔已成功載入！');}catch(e){showToast('!','匯入失敗','格式不正確或儲存失敗。');}};reader.onerror=()=>showToast('!','匯入失敗','無法讀取檔案。');reader.readAsText(file);event.target.value=''; }
@@ -3111,7 +3190,1423 @@ function renderMissions(){const el=document.getElementById('mission-list');if(!e
     function skipStory() { if (typingTimer) { clearInterval(typingTimer); typingTimer = null; } storyQueue = []; nextStoryLine(); }
     function playPrologue() { SFX.click(); playStory(PROLOGUE); }
 
-    function renderChapters() {
+    const WORLD_C1 = {
+  "version": "0.4-preview.3-C3",
+  "entryRequires": [
+    "ch4"
+  ],
+  "regions": [
+    {
+      "id": "world01",
+      "name": "翡翠森林",
+      "types": [
+        "grass",
+        "bug",
+        "normal"
+      ],
+      "bg": "bg13.png",
+      "boss": "venusaur",
+      "stageIds": [
+        "w01",
+        "w02",
+        "w03",
+        "w04",
+        "w05"
+      ]
+    },
+    {
+      "id": "world02",
+      "name": "碧藍海岸",
+      "types": [
+        "water",
+        "flying"
+      ],
+      "bg": "bg6.png",
+      "boss": "blastoise",
+      "stageIds": [
+        "w06",
+        "w07",
+        "w08",
+        "w09",
+        "w10"
+      ]
+    },
+    {
+      "id": "world03",
+      "name": "赤焰火山",
+      "types": [
+        "fire",
+        "rock"
+      ],
+      "bg": "bg5.png",
+      "boss": "charizard",
+      "stageIds": [
+        "w11",
+        "w12",
+        "w13",
+        "w14",
+        "w15"
+      ]
+    },
+    {
+      "id": "world04",
+      "name": "雷鳴高原",
+      "types": [
+        "elec",
+        "ground"
+      ],
+      "bg": "bg11.png",
+      "boss": "raichu",
+      "stageIds": [
+        "w16",
+        "w17",
+        "w18",
+        "w19",
+        "w20"
+      ]
+    },
+    {
+      "id": "world05",
+      "name": "永凍雪原",
+      "types": [
+        "ice",
+        "steel",
+        "water"
+      ],
+      "bg": "bg15.png",
+      "boss": "dewgong",
+      "stageIds": [
+        "w21",
+        "w22",
+        "w23",
+        "w24",
+        "w25"
+      ]
+    },
+    {
+      "id": "world06",
+      "name": "幻光遺跡",
+      "types": [
+        "psychic",
+        "fairy"
+      ],
+      "bg": "bg2.png",
+      "boss": "alakazam",
+      "stageIds": [
+        "w26",
+        "w27",
+        "w28",
+        "w29",
+        "w30"
+      ]
+    },
+    {
+      "id": "world07",
+      "name": "暮影深谷",
+      "types": [
+        "poison",
+        "fighting"
+      ],
+      "bg": "bg12.png",
+      "boss": "crobat",
+      "stageIds": [
+        "w31",
+        "w32",
+        "w33",
+        "w34",
+        "w35"
+      ]
+    },
+    {
+      "id": "world08",
+      "name": "星輝聖域",
+      "types": [
+        "dragon",
+        "psychic",
+        "flying"
+      ],
+      "bg": "bg3.png",
+      "boss": "mewtwo",
+      "stageIds": [
+        "w36",
+        "w37",
+        "w38",
+        "w39",
+        "w40"
+      ]
+    }
+  ],
+  "stages": [
+    {
+      "id": "w01",
+      "regionId": "world01",
+      "title": "翡翠森林・入口",
+      "boss": null,
+      "bg": "bg13.png",
+      "requires": [
+        "ch4"
+      ],
+      "reward": 400,
+      "exp": 100,
+      "enemies": [
+        {
+          "id": "caterpie",
+          "lv": 8
+        },
+        {
+          "id": "weedle",
+          "lv": 9
+        },
+        {
+          "id": "oddish",
+          "lv": 10
+        }
+      ]
+    },
+    {
+      "id": "w02",
+      "regionId": "world01",
+      "title": "翡翠森林・探索",
+      "boss": null,
+      "bg": "bg13.png",
+      "requires": [
+        "w01"
+      ],
+      "reward": 500,
+      "exp": 125,
+      "enemies": [
+        {
+          "id": "weedle",
+          "lv": 10
+        },
+        {
+          "id": "oddish",
+          "lv": 11
+        },
+        {
+          "id": "bellsprout",
+          "lv": 12
+        }
+      ]
+    },
+    {
+      "id": "w03",
+      "regionId": "world01",
+      "title": "翡翠森林・試煉",
+      "boss": null,
+      "bg": "bg13.png",
+      "requires": [
+        "w02"
+      ],
+      "reward": 600,
+      "exp": 150,
+      "enemies": [
+        {
+          "id": "oddish",
+          "lv": 12
+        },
+        {
+          "id": "bellsprout",
+          "lv": 13
+        },
+        {
+          "id": "pidgey",
+          "lv": 14
+        }
+      ]
+    },
+    {
+      "id": "w04",
+      "regionId": "world01",
+      "title": "翡翠森林・精英",
+      "boss": null,
+      "bg": "bg13.png",
+      "requires": [
+        "w03"
+      ],
+      "reward": 700,
+      "exp": 175,
+      "enemies": [
+        {
+          "id": "bellsprout",
+          "lv": 14
+        },
+        {
+          "id": "pidgey",
+          "lv": 15
+        },
+        {
+          "id": "butterfree",
+          "lv": 16
+        }
+      ]
+    },
+    {
+      "id": "w05",
+      "regionId": "world01",
+      "title": "翡翠森林・首領",
+      "boss": "venusaur",
+      "bg": "bg13.png",
+      "requires": [
+        "w04"
+      ],
+      "reward": 1000,
+      "exp": 250,
+      "enemies": [
+        {
+          "id": "pidgey",
+          "lv": 16
+        },
+        {
+          "id": "butterfree",
+          "lv": 17
+        },
+        {
+          "id": "venusaur",
+          "lv": 18
+        }
+      ]
+    },
+    {
+      "id": "w06",
+      "regionId": "world02",
+      "title": "碧藍海岸・入口",
+      "boss": null,
+      "bg": "bg6.png",
+      "requires": [
+        "w05"
+      ],
+      "reward": 900,
+      "exp": 225,
+      "enemies": [
+        {
+          "id": "squirtle",
+          "lv": 18
+        },
+        {
+          "id": "poliwag",
+          "lv": 19
+        },
+        {
+          "id": "tentacool",
+          "lv": 20
+        }
+      ]
+    },
+    {
+      "id": "w07",
+      "regionId": "world02",
+      "title": "碧藍海岸・探索",
+      "boss": null,
+      "bg": "bg6.png",
+      "requires": [
+        "w06"
+      ],
+      "reward": 1000,
+      "exp": 250,
+      "enemies": [
+        {
+          "id": "poliwag",
+          "lv": 20
+        },
+        {
+          "id": "tentacool",
+          "lv": 21
+        },
+        {
+          "id": "psyduck",
+          "lv": 22
+        }
+      ]
+    },
+    {
+      "id": "w08",
+      "regionId": "world02",
+      "title": "碧藍海岸・試煉",
+      "boss": null,
+      "bg": "bg6.png",
+      "requires": [
+        "w07"
+      ],
+      "reward": 1100,
+      "exp": 275,
+      "enemies": [
+        {
+          "id": "tentacool",
+          "lv": 22
+        },
+        {
+          "id": "psyduck",
+          "lv": 23
+        },
+        {
+          "id": "wartortle",
+          "lv": 24
+        }
+      ]
+    },
+    {
+      "id": "w09",
+      "regionId": "world02",
+      "title": "碧藍海岸・精英",
+      "boss": null,
+      "bg": "bg6.png",
+      "requires": [
+        "w08"
+      ],
+      "reward": 1200,
+      "exp": 300,
+      "enemies": [
+        {
+          "id": "psyduck",
+          "lv": 24
+        },
+        {
+          "id": "wartortle",
+          "lv": 25
+        },
+        {
+          "id": "golduck",
+          "lv": 26
+        }
+      ]
+    },
+    {
+      "id": "w10",
+      "regionId": "world02",
+      "title": "碧藍海岸・首領",
+      "boss": "blastoise",
+      "bg": "bg6.png",
+      "requires": [
+        "w09"
+      ],
+      "reward": 1500,
+      "exp": 375,
+      "enemies": [
+        {
+          "id": "wartortle",
+          "lv": 26
+        },
+        {
+          "id": "golduck",
+          "lv": 27
+        },
+        {
+          "id": "blastoise",
+          "lv": 28
+        }
+      ]
+    },
+    {
+      "id": "w11",
+      "regionId": "world03",
+      "title": "赤焰火山・入口",
+      "boss": null,
+      "bg": "bg5.png",
+      "requires": [
+        "w10"
+      ],
+      "reward": 1400,
+      "exp": 350,
+      "enemies": [
+        {
+          "id": "charmander",
+          "lv": 28
+        },
+        {
+          "id": "vulpix",
+          "lv": 29
+        },
+        {
+          "id": "geodude",
+          "lv": 30
+        },
+        {
+          "id": "charmeleon",
+          "lv": 31
+        }
+      ]
+    },
+    {
+      "id": "w12",
+      "regionId": "world03",
+      "title": "赤焰火山・探索",
+      "boss": null,
+      "bg": "bg5.png",
+      "requires": [
+        "w11"
+      ],
+      "reward": 1500,
+      "exp": 375,
+      "enemies": [
+        {
+          "id": "vulpix",
+          "lv": 30
+        },
+        {
+          "id": "geodude",
+          "lv": 31
+        },
+        {
+          "id": "charmeleon",
+          "lv": 32
+        },
+        {
+          "id": "graveler",
+          "lv": 33
+        }
+      ]
+    },
+    {
+      "id": "w13",
+      "regionId": "world03",
+      "title": "赤焰火山・試煉",
+      "boss": null,
+      "bg": "bg5.png",
+      "requires": [
+        "w12"
+      ],
+      "reward": 1600,
+      "exp": 400,
+      "enemies": [
+        {
+          "id": "geodude",
+          "lv": 32
+        },
+        {
+          "id": "charmeleon",
+          "lv": 33
+        },
+        {
+          "id": "graveler",
+          "lv": 34
+        },
+        {
+          "id": "flareon",
+          "lv": 35
+        }
+      ]
+    },
+    {
+      "id": "w14",
+      "regionId": "world03",
+      "title": "赤焰火山・精英",
+      "boss": null,
+      "bg": "bg5.png",
+      "requires": [
+        "w13"
+      ],
+      "reward": 1700,
+      "exp": 425,
+      "enemies": [
+        {
+          "id": "charmeleon",
+          "lv": 34
+        },
+        {
+          "id": "graveler",
+          "lv": 35
+        },
+        {
+          "id": "flareon",
+          "lv": 36
+        },
+        {
+          "id": "ninetales",
+          "lv": 37
+        }
+      ]
+    },
+    {
+      "id": "w15",
+      "regionId": "world03",
+      "title": "赤焰火山・首領",
+      "boss": "charizard",
+      "bg": "bg5.png",
+      "requires": [
+        "w14"
+      ],
+      "reward": 2000,
+      "exp": 500,
+      "enemies": [
+        {
+          "id": "graveler",
+          "lv": 36
+        },
+        {
+          "id": "flareon",
+          "lv": 37
+        },
+        {
+          "id": "ninetales",
+          "lv": 38
+        },
+        {
+          "id": "charizard",
+          "lv": 39
+        }
+      ]
+    },
+    {
+      "id": "w16",
+      "regionId": "world04",
+      "title": "雷鳴高原・入口",
+      "boss": null,
+      "bg": "bg11.png",
+      "requires": [
+        "w15"
+      ],
+      "reward": 1900,
+      "exp": 475,
+      "enemies": [
+        {
+          "id": "magnemite",
+          "lv": 38
+        },
+        {
+          "id": "geodude",
+          "lv": 39
+        },
+        {
+          "id": "pikachu",
+          "lv": 40
+        },
+        {
+          "id": "graveler",
+          "lv": 41
+        }
+      ]
+    },
+    {
+      "id": "w17",
+      "regionId": "world04",
+      "title": "雷鳴高原・探索",
+      "boss": null,
+      "bg": "bg11.png",
+      "requires": [
+        "w16"
+      ],
+      "reward": 2000,
+      "exp": 500,
+      "enemies": [
+        {
+          "id": "geodude",
+          "lv": 40
+        },
+        {
+          "id": "pikachu",
+          "lv": 41
+        },
+        {
+          "id": "graveler",
+          "lv": 42
+        },
+        {
+          "id": "magneton",
+          "lv": 43
+        }
+      ]
+    },
+    {
+      "id": "w18",
+      "regionId": "world04",
+      "title": "雷鳴高原・試煉",
+      "boss": null,
+      "bg": "bg11.png",
+      "requires": [
+        "w17"
+      ],
+      "reward": 2100,
+      "exp": 525,
+      "enemies": [
+        {
+          "id": "pikachu",
+          "lv": 42
+        },
+        {
+          "id": "graveler",
+          "lv": 43
+        },
+        {
+          "id": "magneton",
+          "lv": 44
+        },
+        {
+          "id": "jolteon",
+          "lv": 45
+        }
+      ]
+    },
+    {
+      "id": "w19",
+      "regionId": "world04",
+      "title": "雷鳴高原・精英",
+      "boss": null,
+      "bg": "bg11.png",
+      "requires": [
+        "w18"
+      ],
+      "reward": 2200,
+      "exp": 550,
+      "enemies": [
+        {
+          "id": "graveler",
+          "lv": 44
+        },
+        {
+          "id": "magneton",
+          "lv": 45
+        },
+        {
+          "id": "jolteon",
+          "lv": 46
+        },
+        {
+          "id": "golem",
+          "lv": 47
+        }
+      ]
+    },
+    {
+      "id": "w20",
+      "regionId": "world04",
+      "title": "雷鳴高原・首領",
+      "boss": "raichu",
+      "bg": "bg11.png",
+      "requires": [
+        "w19"
+      ],
+      "reward": 2500,
+      "exp": 625,
+      "enemies": [
+        {
+          "id": "magneton",
+          "lv": 46
+        },
+        {
+          "id": "jolteon",
+          "lv": 47
+        },
+        {
+          "id": "golem",
+          "lv": 48
+        },
+        {
+          "id": "raichu",
+          "lv": 49
+        }
+      ]
+    },
+    {
+      "id": "w21",
+      "regionId": "world05",
+      "title": "永凍雪原・入口",
+      "boss": null,
+      "bg": "bg15.png",
+      "requires": [
+        "w20"
+      ],
+      "reward": 2400,
+      "exp": 600,
+      "enemies": [
+        {
+          "id": "seel",
+          "lv": 48
+        },
+        {
+          "id": "magnemite",
+          "lv": 49
+        },
+        {
+          "id": "wartortle",
+          "lv": 50
+        },
+        {
+          "id": "vaporeon",
+          "lv": 51
+        }
+      ]
+    },
+    {
+      "id": "w22",
+      "regionId": "world05",
+      "title": "永凍雪原・探索",
+      "boss": null,
+      "bg": "bg15.png",
+      "requires": [
+        "w21"
+      ],
+      "reward": 2500,
+      "exp": 625,
+      "enemies": [
+        {
+          "id": "magnemite",
+          "lv": 50
+        },
+        {
+          "id": "wartortle",
+          "lv": 51
+        },
+        {
+          "id": "vaporeon",
+          "lv": 52
+        },
+        {
+          "id": "magneton",
+          "lv": 53
+        }
+      ]
+    },
+    {
+      "id": "w23",
+      "regionId": "world05",
+      "title": "永凍雪原・試煉",
+      "boss": null,
+      "bg": "bg15.png",
+      "requires": [
+        "w22"
+      ],
+      "reward": 2600,
+      "exp": 650,
+      "enemies": [
+        {
+          "id": "wartortle",
+          "lv": 52
+        },
+        {
+          "id": "vaporeon",
+          "lv": 53
+        },
+        {
+          "id": "magneton",
+          "lv": 54
+        },
+        {
+          "id": "blastoise",
+          "lv": 55
+        }
+      ]
+    },
+    {
+      "id": "w24",
+      "regionId": "world05",
+      "title": "永凍雪原・精英",
+      "boss": null,
+      "bg": "bg15.png",
+      "requires": [
+        "w23"
+      ],
+      "reward": 2700,
+      "exp": 675,
+      "enemies": [
+        {
+          "id": "vaporeon",
+          "lv": 54
+        },
+        {
+          "id": "magneton",
+          "lv": 55
+        },
+        {
+          "id": "blastoise",
+          "lv": 56
+        },
+        {
+          "id": "dewgong",
+          "lv": 57
+        }
+      ]
+    },
+    {
+      "id": "w25",
+      "regionId": "world05",
+      "title": "永凍雪原・首領",
+      "boss": "dewgong",
+      "bg": "bg15.png",
+      "requires": [
+        "w24"
+      ],
+      "reward": 3000,
+      "exp": 750,
+      "enemies": [
+        {
+          "id": "magneton",
+          "lv": 56
+        },
+        {
+          "id": "blastoise",
+          "lv": 57
+        },
+        {
+          "id": "dewgong",
+          "lv": 58
+        },
+        {
+          "id": "dewgong",
+          "lv": 59
+        }
+      ]
+    },
+    {
+      "id": "w26",
+      "regionId": "world06",
+      "title": "幻光遺跡・入口",
+      "boss": null,
+      "bg": "bg2.png",
+      "requires": [
+        "w25"
+      ],
+      "reward": 2900,
+      "exp": 725,
+      "enemies": [
+        {
+          "id": "abra",
+          "lv": 58
+        },
+        {
+          "id": "clefairy",
+          "lv": 59
+        },
+        {
+          "id": "jigglypuff",
+          "lv": 60
+        },
+        {
+          "id": "kadabra",
+          "lv": 61
+        },
+        {
+          "id": "clefable",
+          "lv": 62
+        }
+      ]
+    },
+    {
+      "id": "w27",
+      "regionId": "world06",
+      "title": "幻光遺跡・探索",
+      "boss": null,
+      "bg": "bg2.png",
+      "requires": [
+        "w26"
+      ],
+      "reward": 3000,
+      "exp": 750,
+      "enemies": [
+        {
+          "id": "clefairy",
+          "lv": 60
+        },
+        {
+          "id": "jigglypuff",
+          "lv": 61
+        },
+        {
+          "id": "kadabra",
+          "lv": 62
+        },
+        {
+          "id": "clefable",
+          "lv": 63
+        },
+        {
+          "id": "wigglytuff",
+          "lv": 64
+        }
+      ]
+    },
+    {
+      "id": "w28",
+      "regionId": "world06",
+      "title": "幻光遺跡・試煉",
+      "boss": null,
+      "bg": "bg2.png",
+      "requires": [
+        "w27"
+      ],
+      "reward": 3100,
+      "exp": 775,
+      "enemies": [
+        {
+          "id": "jigglypuff",
+          "lv": 62
+        },
+        {
+          "id": "kadabra",
+          "lv": 63
+        },
+        {
+          "id": "clefable",
+          "lv": 64
+        },
+        {
+          "id": "wigglytuff",
+          "lv": 65
+        },
+        {
+          "id": "abra",
+          "lv": 66
+        }
+      ]
+    },
+    {
+      "id": "w29",
+      "regionId": "world06",
+      "title": "幻光遺跡・精英",
+      "boss": null,
+      "bg": "bg2.png",
+      "requires": [
+        "w28"
+      ],
+      "reward": 3200,
+      "exp": 800,
+      "enemies": [
+        {
+          "id": "kadabra",
+          "lv": 64
+        },
+        {
+          "id": "clefable",
+          "lv": 65
+        },
+        {
+          "id": "wigglytuff",
+          "lv": 66
+        },
+        {
+          "id": "abra",
+          "lv": 67
+        },
+        {
+          "id": "clefairy",
+          "lv": 68
+        }
+      ]
+    },
+    {
+      "id": "w30",
+      "regionId": "world06",
+      "title": "幻光遺跡・首領",
+      "boss": "alakazam",
+      "bg": "bg2.png",
+      "requires": [
+        "w29"
+      ],
+      "reward": 3500,
+      "exp": 875,
+      "enemies": [
+        {
+          "id": "clefable",
+          "lv": 66
+        },
+        {
+          "id": "wigglytuff",
+          "lv": 67
+        },
+        {
+          "id": "abra",
+          "lv": 68
+        },
+        {
+          "id": "clefairy",
+          "lv": 69
+        },
+        {
+          "id": "alakazam",
+          "lv": 70
+        }
+      ]
+    },
+    {
+      "id": "w31",
+      "regionId": "world07",
+      "title": "暮影深谷・入口",
+      "boss": null,
+      "bg": "bg12.png",
+      "requires": [
+        "w30"
+      ],
+      "reward": 3400,
+      "exp": 850,
+      "enemies": [
+        {
+          "id": "ekans",
+          "lv": 68
+        },
+        {
+          "id": "zubat",
+          "lv": 69
+        },
+        {
+          "id": "koffing",
+          "lv": 70
+        },
+        {
+          "id": "arbok",
+          "lv": 71
+        },
+        {
+          "id": "golbat",
+          "lv": 72
+        }
+      ]
+    },
+    {
+      "id": "w32",
+      "regionId": "world07",
+      "title": "暮影深谷・探索",
+      "boss": null,
+      "bg": "bg12.png",
+      "requires": [
+        "w31"
+      ],
+      "reward": 3500,
+      "exp": 875,
+      "enemies": [
+        {
+          "id": "zubat",
+          "lv": 70
+        },
+        {
+          "id": "koffing",
+          "lv": 71
+        },
+        {
+          "id": "arbok",
+          "lv": 72
+        },
+        {
+          "id": "golbat",
+          "lv": 73
+        },
+        {
+          "id": "weezing",
+          "lv": 74
+        }
+      ]
+    },
+    {
+      "id": "w33",
+      "regionId": "world07",
+      "title": "暮影深谷・試煉",
+      "boss": null,
+      "bg": "bg12.png",
+      "requires": [
+        "w32"
+      ],
+      "reward": 3600,
+      "exp": 900,
+      "enemies": [
+        {
+          "id": "koffing",
+          "lv": 72
+        },
+        {
+          "id": "arbok",
+          "lv": 73
+        },
+        {
+          "id": "golbat",
+          "lv": 74
+        },
+        {
+          "id": "weezing",
+          "lv": 75
+        },
+        {
+          "id": "poliwrath",
+          "lv": 76
+        }
+      ]
+    },
+    {
+      "id": "w34",
+      "regionId": "world07",
+      "title": "暮影深谷・精英",
+      "boss": null,
+      "bg": "bg12.png",
+      "requires": [
+        "w33"
+      ],
+      "reward": 3700,
+      "exp": 925,
+      "enemies": [
+        {
+          "id": "arbok",
+          "lv": 74
+        },
+        {
+          "id": "golbat",
+          "lv": 75
+        },
+        {
+          "id": "weezing",
+          "lv": 76
+        },
+        {
+          "id": "poliwrath",
+          "lv": 77
+        },
+        {
+          "id": "tentacruel",
+          "lv": 78
+        }
+      ]
+    },
+    {
+      "id": "w35",
+      "regionId": "world07",
+      "title": "暮影深谷・首領",
+      "boss": "crobat",
+      "bg": "bg12.png",
+      "requires": [
+        "w34"
+      ],
+      "reward": 4000,
+      "exp": 1000,
+      "enemies": [
+        {
+          "id": "golbat",
+          "lv": 76
+        },
+        {
+          "id": "weezing",
+          "lv": 77
+        },
+        {
+          "id": "poliwrath",
+          "lv": 78
+        },
+        {
+          "id": "tentacruel",
+          "lv": 79
+        },
+        {
+          "id": "crobat",
+          "lv": 80
+        }
+      ]
+    },
+    {
+      "id": "w36",
+      "regionId": "world08",
+      "title": "星輝聖域・入口",
+      "boss": null,
+      "bg": "bg3.png",
+      "requires": [
+        "w35"
+      ],
+      "reward": 3900,
+      "exp": 975,
+      "enemies": [
+        {
+          "id": "dratini",
+          "lv": 78
+        },
+        {
+          "id": "dragonair",
+          "lv": 79
+        },
+        {
+          "id": "pidgeot",
+          "lv": 80
+        },
+        {
+          "id": "charizard",
+          "lv": 81
+        },
+        {
+          "id": "gyarados",
+          "lv": 82
+        }
+      ]
+    },
+    {
+      "id": "w37",
+      "regionId": "world08",
+      "title": "星輝聖域・探索",
+      "boss": null,
+      "bg": "bg3.png",
+      "requires": [
+        "w36"
+      ],
+      "reward": 4000,
+      "exp": 1000,
+      "enemies": [
+        {
+          "id": "dragonair",
+          "lv": 80
+        },
+        {
+          "id": "pidgeot",
+          "lv": 81
+        },
+        {
+          "id": "charizard",
+          "lv": 82
+        },
+        {
+          "id": "gyarados",
+          "lv": 83
+        },
+        {
+          "id": "alakazam",
+          "lv": 84
+        }
+      ]
+    },
+    {
+      "id": "w38",
+      "regionId": "world08",
+      "title": "星輝聖域・試煉",
+      "boss": null,
+      "bg": "bg3.png",
+      "requires": [
+        "w37"
+      ],
+      "reward": 4100,
+      "exp": 1025,
+      "enemies": [
+        {
+          "id": "pidgeot",
+          "lv": 82
+        },
+        {
+          "id": "charizard",
+          "lv": 83
+        },
+        {
+          "id": "gyarados",
+          "lv": 84
+        },
+        {
+          "id": "alakazam",
+          "lv": 85
+        },
+        {
+          "id": "dragonite",
+          "lv": 86
+        }
+      ]
+    },
+    {
+      "id": "w39",
+      "regionId": "world08",
+      "title": "星輝聖域・精英",
+      "boss": null,
+      "bg": "bg3.png",
+      "requires": [
+        "w38"
+      ],
+      "reward": 4200,
+      "exp": 1050,
+      "enemies": [
+        {
+          "id": "charizard",
+          "lv": 84
+        },
+        {
+          "id": "gyarados",
+          "lv": 85
+        },
+        {
+          "id": "alakazam",
+          "lv": 86
+        },
+        {
+          "id": "dragonite",
+          "lv": 87
+        },
+        {
+          "id": "dratini",
+          "lv": 88
+        }
+      ]
+    },
+    {
+      "id": "w40",
+      "regionId": "world08",
+      "title": "星輝聖域・首領",
+      "boss": "mewtwo",
+      "bg": "bg3.png",
+      "requires": [
+        "w39"
+      ],
+      "reward": 4500,
+      "exp": 1125,
+      "enemies": [
+        {
+          "id": "gyarados",
+          "lv": 86
+        },
+        {
+          "id": "alakazam",
+          "lv": 87
+        },
+        {
+          "id": "dragonite",
+          "lv": 88
+        },
+        {
+          "id": "dragonair",
+          "lv": 89
+        },
+        {
+          "id": "mewtwo",
+          "lv": 90
+        }
+      ]
+    }
+  ]
+};
+
+const c2Colors=['#82bc83','#78b9e6','#ed986a','#e5c36a','#a8d9eb','#bca1e2','#aa9abb','#f0d394'];
+const c2Icons=['🌳','🌊','🌋','⚡','❄','🏛','☾','✦'];
+function c3Allowed(s){return !!s&&WORLD_C1.stages.includes(s)&&s.requires.every(id=>state.cleared.includes(id));}
+function c3Start(id){const s=WORLD_C1.stages.find(x=>x.id===id);if(!c3Allowed(s)||pendingAction||saveBlocked||journalBlocked||battle&&!battle.ended)return false;return initBattle({title:s.title,mode:'story',ref:s,enemies:s.enemies,reward:s.reward,expReward:s.exp,bgFile:s.bg});}
+
+const C5_EVENTS=[{"id": "e11", "region": "world01", "requires": "w01", "name": "森林寶箱", "options": [{"label": "搜尋", "diamonds": 60, "exp": 30, "bond": 1}, {"label": "仔細調查", "diamonds": 20, "exp": 60, "bond": 2}]}, {"id": "e12", "region": "world01", "requires": "w01", "name": "迷路精靈", "options": [{"label": "協助", "diamonds": 70, "exp": 30, "bond": 1}, {"label": "陪伴", "diamonds": 20, "exp": 70, "bond": 2}]}, {"id": "e13", "region": "world01", "requires": "w01", "name": "生命之泉", "options": [{"label": "休息", "diamonds": 80, "exp": 30, "bond": 1}, {"label": "深入探索", "diamonds": 20, "exp": 80, "bond": 2}]}, {"id": "e21", "region": "world02", "requires": "w06", "name": "漂流寶箱", "options": [{"label": "搜尋", "diamonds": 80, "exp": 40, "bond": 1}, {"label": "仔細調查", "diamonds": 30, "exp": 80, "bond": 2}]}, {"id": "e22", "region": "world02", "requires": "w06", "name": "海岸商人", "options": [{"label": "協助", "diamonds": 90, "exp": 40, "bond": 1}, {"label": "陪伴", "diamonds": 30, "exp": 90, "bond": 2}]}, {"id": "e23", "region": "world02", "requires": "w06", "name": "潮汐洞窟", "options": [{"label": "休息", "diamonds": 100, "exp": 40, "bond": 1}, {"label": "深入探索", "diamonds": 30, "exp": 100, "bond": 2}]}, {"id": "e31", "region": "world03", "requires": "w11", "name": "火山礦脈", "options": [{"label": "搜尋", "diamonds": 100, "exp": 50, "bond": 1}, {"label": "仔細調查", "diamonds": 40, "exp": 100, "bond": 2}]}, {"id": "e32", "region": "world03", "requires": "w11", "name": "熔岩試煉", "options": [{"label": "協助", "diamonds": 110, "exp": 50, "bond": 1}, {"label": "陪伴", "diamonds": 40, "exp": 110, "bond": 2}]}, {"id": "e33", "region": "world03", "requires": "w11", "name": "溫泉休息", "options": [{"label": "休息", "diamonds": 120, "exp": 50, "bond": 1}, {"label": "深入探索", "diamonds": 40, "exp": 120, "bond": 2}]}, {"id": "e41", "region": "world04", "requires": "w16", "name": "雷電結晶", "options": [{"label": "搜尋", "diamonds": 120, "exp": 60, "bond": 1}, {"label": "仔細調查", "diamonds": 50, "exp": 120, "bond": 2}]}, {"id": "e42", "region": "world04", "requires": "w16", "name": "高原旅人", "options": [{"label": "協助", "diamonds": 130, "exp": 60, "bond": 1}, {"label": "陪伴", "diamonds": 50, "exp": 130, "bond": 2}]}, {"id": "e43", "region": "world04", "requires": "w16", "name": "風暴遺物", "options": [{"label": "休息", "diamonds": 140, "exp": 60, "bond": 1}, {"label": "深入探索", "diamonds": 50, "exp": 140, "bond": 2}]}, {"id": "e51", "region": "world05", "requires": "w21", "name": "冰封寶箱", "options": [{"label": "搜尋", "diamonds": 140, "exp": 70, "bond": 1}, {"label": "仔細調查", "diamonds": 60, "exp": 140, "bond": 2}]}, {"id": "e52", "region": "world05", "requires": "w21", "name": "雪地救援", "options": [{"label": "協助", "diamonds": 150, "exp": 70, "bond": 1}, {"label": "陪伴", "diamonds": 60, "exp": 150, "bond": 2}]}, {"id": "e53", "region": "world05", "requires": "w21", "name": "暖火營地", "options": [{"label": "休息", "diamonds": 160, "exp": 70, "bond": 1}, {"label": "深入探索", "diamonds": 60, "exp": 160, "bond": 2}]}, {"id": "e61", "region": "world06", "requires": "w26", "name": "古代石碑", "options": [{"label": "搜尋", "diamonds": 160, "exp": 80, "bond": 1}, {"label": "仔細調查", "diamonds": 70, "exp": 160, "bond": 2}]}, {"id": "e62", "region": "world06", "requires": "w26", "name": "幻光謎題", "options": [{"label": "協助", "diamonds": 170, "exp": 80, "bond": 1}, {"label": "陪伴", "diamonds": 70, "exp": 170, "bond": 2}]}, {"id": "e63", "region": "world06", "requires": "w26", "name": "神秘商人", "options": [{"label": "休息", "diamonds": 180, "exp": 80, "bond": 1}, {"label": "深入探索", "diamonds": 70, "exp": 180, "bond": 2}]}, {"id": "e71", "region": "world07", "requires": "w31", "name": "暗影寶箱", "options": [{"label": "搜尋", "diamonds": 180, "exp": 90, "bond": 1}, {"label": "仔細調查", "diamonds": 80, "exp": 180, "bond": 2}]}, {"id": "e72", "region": "world07", "requires": "w31", "name": "幽谷旅人", "options": [{"label": "協助", "diamonds": 190, "exp": 90, "bond": 1}, {"label": "陪伴", "diamonds": 80, "exp": 190, "bond": 2}]}, {"id": "e73", "region": "world07", "requires": "w31", "name": "月光祭壇", "options": [{"label": "休息", "diamonds": 200, "exp": 90, "bond": 1}, {"label": "深入探索", "diamonds": 80, "exp": 200, "bond": 2}]}, {"id": "e81", "region": "world08", "requires": "w36", "name": "星塵結晶", "options": [{"label": "搜尋", "diamonds": 200, "exp": 100, "bond": 1}, {"label": "仔細調查", "diamonds": 90, "exp": 200, "bond": 2}]}, {"id": "e82", "region": "world08", "requires": "w36", "name": "星輝祝福", "options": [{"label": "協助", "diamonds": 210, "exp": 100, "bond": 1}, {"label": "陪伴", "diamonds": 90, "exp": 210, "bond": 2}]}, {"id": "e83", "region": "world08", "requires": "w36", "name": "聖域秘寶", "options": [{"label": "休息", "diamonds": 220, "exp": 100, "bond": 1}, {"label": "深入探索", "diamonds": 90, "exp": 220, "bond": 2}]}];
+function c5Normalize(raw){const out={};if(raw===undefined)return out;if(!raw||typeof raw!=='object'||Array.isArray(raw))throw Error('exploration format');for(const r of WORLD_C1.regions){if(Object.hasOwn(raw,r.id)){const d=b6Date(raw[r.id]);if(!d)throw Error('exploration date');out[r.id]=d;}}return out;}
+function c5Allowed(e,day=missionDates().daily){const dates=state.exploration||{};return !!e&&state.cleared.includes(e.requires)&&!Object.values(dates).some(d=>d>day)&&(!dates[e.region]||dates[e.region]<day);}
+function c5Claim(id,choice,day){return lockedAction(()=>{const e=C5_EVENTS.find(x=>x.id===id),o=e?.options[choice];if(!Number.isInteger(choice)||!o||day!==missionDates().daily||!c5Allowed(e,day)||battle&&!battle.ended||a6PresentationLocked())return false;const lead=state.team[0];if(!state.owned[lead]||!Number.isSafeInteger(state.diamonds+o.diamonds)||!Number.isSafeInteger(state.owned[lead].exp+o.exp))return false;const ok=transact(()=>{state.diamonds+=o.diamonds;grantExp(lead,o.exp);b4Add(lead,o.bond);state.exploration??={};state.exploration[e.region]=day;});if(ok){document.getElementById('ui-diamonds').textContent=state.diamonds;c2Render();showToast('✦','探索完成',`鑽石 +${o.diamonds} · EXP ${o.exp} · 好感 ${o.bond}`);}else transactionFailed();return ok;});}
+function c5Markup(region){const day=missionDates().daily;return `<section class="c5-explore"><h3>✦ 區域探索</h3><p>每日每區一次 · EXP及好感度給隊長 · 滿級EXP不增加</p>${C5_EVENTS.filter(e=>e.region===region).map(e=>`<article><strong>${e.name}</strong><p>${c5Allowed(e,day)?'可探索':'未解鎖、今日已探索或日期回退'}</p>${e.options.map((o,i)=>`<button ${c5Allowed(e,day)?'':'disabled'} onclick="c5Claim('${e.id}',${i},'${day}')">${o.label} · 💎${o.diamonds} · EXP ${o.exp} · ♥${o.bond}</button>`).join('')}</article>`).join('')}</section>`;}
+
+function c6Progress(){return WORLD_C1.regions.map(r=>({id:r.id,cleared:r.stageIds.filter(id=>state.cleared.includes(id)).length,explored:state.exploration?.[r.id]===missionDates().daily}));}
+function c6Summary(){const p=c6Progress();return `<p class="c6-summary">今日探索 ${p.filter(r=>r.explored).length}/8 · 區域完成 ${p.filter(r=>r.cleared===5).length}/8</p>`;}
+
+let c2Region='world01',c2Stage='w01',c2Open=false;
+function c2Status(s){return state.cleared.includes(s.id)?'已通關':s.requires.every(id=>state.cleared.includes(id))?'可挑戰':'鎖定'}
+function c2SelectRegion(id){const r=WORLD_C1.regions.find(x=>x.id===id);if(!r)return false;c2Region=id;c2Stage=r.stageIds[0];c2Render();return true}
+function c2SelectStage(id){const r=WORLD_C1.regions.find(x=>x.id===c2Region);if(!r.stageIds.includes(id))return false;c2Stage=id;c2Render();return true}
+function c2Toggle(){c2Open=!c2Open;c2Render()}
+function c2Render(){const root=document.getElementById('c2-world');if(!root)return;const r=WORLD_C1.regions.find(x=>x.id===c2Region),s=WORLD_C1.stages.find(x=>x.id===c2Stage);root.innerHTML=`<button class="c2-toggle" aria-expanded="${c2Open}" onclick="c2Toggle()">✦ 星塵冒險世界 · ${WORLD_C1.stages.filter(x=>state.cleared.includes(x.id)).length}/40 ${c2Open?'收合':'展開'}</button>`;if(!c2Open)return;root.innerHTML+=c6Summary();root.innerHTML+=`<p>世界冒險 · 完成前置關卡即可挑戰。</p><div class="c2-regions">${WORLD_C1.regions.map((x,i)=>`<button style="--region:${c2Colors[i]}" aria-pressed="${x.id===r.id}" onclick="c2SelectRegion('${x.id}')">${c2Icons[i]} ${x.name}<small>${x.stageIds.filter(id=>state.cleared.includes(id)).length}/5</small></button>`).join('')}</div><h3>${r.name} ${renderTypeTags(r.types)}</h3><p>區域首領：${MONSTER_INDEX.get(r.boss).name}</p><div class="c2-stages">${r.stageIds.map(id=>{const t=WORLD_C1.stages.find(x=>x.id===id);return `<button aria-pressed="${id===s.id}" onclick="c2SelectStage('${id}')">${id.toUpperCase()} ${t.boss?'♛':''}<small>${c2Status(t)}</small></button>`}).join('')}</div><article class="c2-detail"><h3>${s.title} · ${c2Status(s)}</h3><p>鑽石 ${s.reward} · EXP ${s.exp}</p><p>前置：${s.requires.join('、')}</p><div class="c2-enemies">${s.enemies.map(e=>`<div><div class="c2-art">${renderMonsterSVG(e.id)}</div><strong>${MONSTER_INDEX.get(e.id).name}</strong><p>Lv.${e.lv}</p>${renderTypeTags(MONSTER_INDEX.get(e.id).types)}</div>`).join('')}</div><button class="c3-start" ${c3Allowed(s)?'':'disabled'} onclick="c3Start('${s.id}')">${c3Allowed(s)?'開始挑戰':'尚未解鎖'}</button></article>${c5Markup(r.id)}`}
+
+const E2_MILESTONES=Object.freeze({10:500,50:1500,100:3000,500:10000,1000:20000});
+const E2_MAX=1000000;
+function e2Valid(n){return Number.isSafeInteger(n)&&n>=0&&n<=E2_MAX;}
+function e2Cost(n){return e2Valid(n)&&n<E2_MAX?100+10*n:null;}
+function e2Bonus(n){return E2_MILESTONES[n]||0;}
+function e2Boss(f){if(f.policy!=='boss')return f;const pool=MONSTERS.filter(m=>!f.enemies.slice(0,4).some(e=>e.id===m.id));f.enemies[4].id=pool[(Math.imul(f.floor,2654435761)>>>0)%pool.length].id;f.resist=.5;return f;}
+async function e2Upgrade(expected){return lockedAction(()=>{const n=state.towerPower||0,c=e2Cost(n);if(expected!==n||c===null||state.diamonds<c||battle&&!battle.ended||a6PresentationLocked())return false;const ok=transact(()=>{state.diamonds-=c;state.towerPower=n+1});if(ok){document.getElementById('ui-diamonds').textContent=state.diamonds;e1Render();}return ok;});}
+function e2Render(){const n=state.towerPower||0,c=e2Cost(n),best=state.towerBest||0;return `<section class="e2-panel"><p>試煉強化 ${n} · HP/攻擊 +${n*2}%</p><button onclick="e2Upgrade(${n})" ${c===null||state.diamonds<c?'disabled':''}>強化 ${c===null?'已滿':c+' 鑽石'}</button><p>首領異常抗性 50%</p>${Object.entries(E2_MILESTONES).map(([f,v])=>`<p>${f} 層 · ${v} 鑽石 · ${best>=Number(f)?'已達成（E2通關時自動發放）':'未達成'}</p>`).join('')}</section>`;}
+
+function e3Normalize(raw){if(raw===undefined)return {};if(!raw||typeof raw!=='object'||Array.isArray(raw))throw Error('trial progress');const out={};for(const [k,v] of Object.entries(raw)){if(!Object.hasOwn(TYPE_META,k)||!Number.isInteger(v)||v<0||v>10)throw Error('trial progress');if(v)out[k]=v;}return out;}
+function e3Floor(type,n){if(!Object.hasOwn(TYPE_META,type)||!Number.isInteger(n)||n<1||n>10)return null;let seed=(Object.keys(TYPE_META).indexOf(type)+1)*100+n;const pick=pool=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return pool[seed%pool.length];};const policy=n===10?'boss':n===5?'elite':'normal',enemies=[];for(let i=0;i<(n===10?5:n===5?4:3);i++){const available=MONSTERS.filter(m=>!enemies.some(e=>e.id===m.id)), themed=available.filter(m=>m.types.includes(type));const m=pick(themed.length?themed:available);enemies.push({id:m.id,lv:3+n*3,fallback:!m.types.includes(type)});}return {id:'trial-'+type+'-'+n,type,floor:n,policy,enemies,reward:150+30*n,exp:60+10*n};}
+function e3Start(type,n){return initBattle({mode:'trial',ref:{type,floor:n}});}
+function e3Commit(b){if(b.mode!=='trial')return;const f=e3Floor(b.ref.type,(state.trials?.[b.ref.type]||0)+1);if(!f||f.id!==b.ref.id||f.reward!==b.reward||!Number.isSafeInteger(state.diamonds+f.reward))throw Error('trial reward');(state.trials??={})[f.type]=f.floor;}
+function e3Render(){const root=document.getElementById('e3-trials');if(!root)return;root.innerHTML='<details class="e3-panel"><summary>✦ 十八屬性試煉殿</summary><p>優先同屬性精靈，不足時以其他未重複精靈補足。</p><div class="e3-grid">'+Object.keys(TYPE_META).map(t=>{const n=state.trials?.[t]||0,f=e3Floor(t,n+1);return `<article><strong>${TYPE_META[t].emoji} ${TYPE_META[t].label} ${n}/10</strong>${f?`<p>${f.enemies.map(e=>MONSTER_INDEX.get(e.id).name+(e.fallback?'（替補）':'')).join('、')}</p><p>Lv.${f.enemies[0].lv} · ${f.reward} 鑽石 · ${f.exp} EXP</p><button onclick="e3Start('${t}',${n+1})" ${saveBlocked||journalBlocked||pendingAction?'disabled':''}>挑戰 ${n+1} 階</button>`:'<p>已完成</p>'}</article>`}).join('')+'</div></details>';}
+
+const E1_MAX=1000000;
+function e1Valid(n){return Number.isSafeInteger(n)&&n>=0&&n<=E1_MAX;}
+function e1Floor(n){if(!e1Valid(n)||n===0)return null;let seed=n;const next=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed;};const pool=MONSTERS;const policy=n%10===0?'boss':n%5===0?'elite':'normal';const enemies=[];const lv=Math.min(100,2+n);for(let i=0;i<(policy==='normal'?3:policy==='elite'?4:5);i++){let id=pool[next()%pool.length].id;while(enemies.some(e=>e.id===id))id=pool[(pool.findIndex(m=>m.id===id)+1)%pool.length].id;enemies.push({id,lv});}return e2Boss({id:'tower'+n,floor:n,policy,enemies,reward:100+10*n+e2Bonus(n),exp:50+2*n,scale:1+Math.max(0,n-98)*.01});}
+function e1Start(){return initBattle({mode:'tower',ref:{floor:(state.towerBest||0)+1}});}
+function e1Render(){const root=document.getElementById('e1-tower');if(!root)return;const best=state.towerBest||0,f=e1Floor(best+1);root.innerHTML=`<h3>✦ 星輝試煉塔</h3><p>最高通關 ${best.toLocaleString()} 層</p>${f?`<p>第 ${f.floor} 層 · ${({normal:'普通',elite:'精英',boss:'首領'})[f.policy]} · Lv.${f.enemies[0].lv}</p><p>${f.enemies.map(e=>MONSTER_INDEX.get(e.id).name).join('、')}</p><p>鑽石 ${f.reward} · EXP ${f.exp}</p><button onclick="e1Start()" ${saveBlocked||journalBlocked||pendingAction?'disabled':''}>挑戰下一層</button>`:'<p>已達安全樓層上限</p>'}${e2Render()}`;}
+function e1Commit(b){if(b.mode!=='tower')return;const f=e1Floor((state.towerBest||0)+1);if(!f||b.ref.floor!==f.floor||b.reward!==f.reward||!Number.isSafeInteger(state.diamonds+f.reward))throw Error('tower reward');state.towerBest=f.floor;}
+
+function renderChapters() {
+ e1Render();
+ e3Render();
+ c2Render();
       document.getElementById('chapter-list').innerHTML = CHAPTERS.map((ch, idx) => {
         const cleared = state.cleared.includes(ch.id); const locked = idx > 0 && !state.cleared.includes(CHAPTERS[idx-1].id);
         const bg = CHAPTER_BGS[ch.id]?.[0] || 'bg1.png';
@@ -3134,8 +4629,8 @@ function renderMissions(){const el=document.getElementById('mission-list');if(!e
         const bg = ARENA_BGS[i % ARENA_BGS.length];
         return `<div class="glass-card rounded-xl p-3 flex flex-col justify-between gap-2 border border-rose-400/35">
           <div class="w-full h-20 rounded-lg bg-cover bg-center border border-slate-600" style="background-image:url('bg/${bg}')"></div>
-          <div><div class="text-[10px] font-bold text-amber-300 mb-1">💎 ${t.reward} ・ EXP ${t.exp}</div><h3 class="text-xs sm:text-sm font-black text-white">${t.name}</h3><p class="text-[10px] text-slate-400 mt-0.5">敵方：${t.enemies.map(e => (MONSTERS.find(m=>m.id===e.id)||{}).name||e.id).join('、')}</p></div>
-          <button onclick="startArena('${t.id}')" class="w-full py-1.5 rounded-lg btn-gold font-black text-[11px]">挑戰</button>
+          <div><div class="text-[10px] font-bold text-amber-300 mb-1">💎 ${t.reward} ・ EXP ${t.exp}</div><h3 class="text-xs sm:text-sm font-black text-white">${c4Badge(i)} ${t.name}</h3><p class="text-[10px] text-slate-400 mt-0.5">敵方：${t.enemies.map(e => (MONSTERS.find(m=>m.id===e.id)||{}).name||e.id).join('、')}</p></div>
+          <p>首領：${MONSTER_INDEX.get(t.enemies.at(-1).id).name} Lv.${t.enemies.at(-1).lv} · ${state.cleared.includes(t.id)?'已通關':c4Allowed(t)?'可挑戰':'前置 '+t.requires.join(',')}</p><button ${c4Allowed(t)?'':'disabled'} onclick="startArena('${t.id}')" class="w-full py-1.5 rounded-lg btn-gold font-black text-[11px] c4-start">挑戰</button>
         </div>`;
       }).join('');
     }
@@ -3144,6 +4639,7 @@ function renderMissions(){const el=document.getElementById('mission-list');if(!e
     function renderTypeTags(types) { return types.map(t => { const tm = TYPE_META[t] || TYPE_META.normal; return `<span class="text-[9px] px-1 py-0.5 rounded border ${tm.color}">${tm.emoji} ${tm.label}</span>`; }).join(''); }
 
     function renderTeamView() {
+      d4Render();
       b1Render();
       document.getElementById('owned-count').textContent = Object.keys(state.owned).length;
       document.getElementById('total-count').textContent = MONSTERS.length;
@@ -3163,6 +4659,26 @@ const B2_FAMILIES=(()=>{const parents=new Map(MONSTERS.map(m=>[m.id,m.id]));cons
 function b2Trait(id){const family=B2_FAMILIES.get(id);if(!family)return null;let h=2166136261;for(const c of 'stardust-personality-v1:'+family)h=Math.imul(h^c.charCodeAt(0),16777619)>>>0;return {family,...B2_TRAITS[h%6]};}
 function b2Markup(id,detail=false){const t=b2Trait(id);if(!t)return '';return `<div class="b2-trait"><span aria-hidden="true">${t.icon}</span> <strong>${t.name} · ${t.role}</strong>${detail?`<p>${t.tip}</p><small>固定家族性格 · 僅供養成參考，不影響戰鬥能力</small>`:''}</div>`;}
 
+function b4Normalize(raw,owned){const out={};for(const id of Object.keys(owned)){const v=raw?.[id];if(!v||typeof v!=='object')continue;const n=Number.isSafeInteger(v.n)?Math.max(0,Math.min(100,v.n)):0;const date=k=>b6Date(v[k]);const visit=date('visit'),pet=date('pet');if(n||visit||pet)out[id]={n,visit,pet};}return out;}
+function b4Rank(n){return ['初次相遇','逐漸熟悉','親密朋友','信賴夥伴','深厚羈絆','心靈相通'][Math.floor(Math.min(100,Math.max(0,n))/20)];}
+function b4Get(id){return state.bond?.[id]||{n:0,visit:'',pet:''};}
+function b4Add(id,n){if(!state.owned[id])return;state.bond??={};state.bond[id]={...b4Get(id),n:Math.min(100,b4Get(id).n+n)};}
+function b4Day(){return missionDates().daily;}
+function b4Allowed(id,k){const v=b4Get(id),day=b4Day();return !!state.owned[id]&&['visit','pet'].includes(k)&&v.n<100&&v[k]<day&&v.visit<=day&&v.pet<=day;}
+function b4Interact(id,k){return lockedAction(()=>{if(a6PresentationLocked()||(battle&&!battle.ended)||!b4Allowed(id,k))return false;const ok=transact(()=>{b4Add(id,1);state.bond[id][k]=b4Day();});if(ok)renderTeamView();else transactionFailed();return ok;});}
+function b4Win(b){if(b.mode!=="trial"&&b.mode!=="tower"&&!(b.mode==='story'?[...CHAPTERS,...WORLD_C1.stages]:b.mode==='arena'?ARENA_TIERS:[]).includes(b.ref))return;for(const id of new Set(b.playerTeam.map(m=>m.id)))b4Add(id,2);}
+function b4Evolve(id,next){const a=b4Get(id),b=b4Get(next);state.bond??={};state.bond[next]={n:Math.min(100,Math.max(a.n,b.n)+5),visit:a.visit>b.visit?a.visit:b.visit,pet:a.pet>b.pet?a.pet:b.pet};delete state.bond[id];}
+function b4Markup(id,full=false){if(!state.owned[id])return '<p class="b4-bond">未持有 · 尚無羈絆</p>';const v=b4Get(id);return `<div class="b4-bond">♥ ${b4Rank(v.n)} · ${v.n}/100${full?`<progress aria-label="好感度" max="100" value="${v.n}"></progress>${[['visit','陪伴'],['pet','撫摸']].map(([k,n])=>`<button ${b4Allowed(id,k)?'':'disabled'} onclick="b4Interact('${id}','${k}')">${n} +1</button>`).join('')}`:''}</div>`;}
+
+const B3_KEYS=new Set(MONSTERS.flatMap(m=>m.skills.map((_,i)=>m.id+':'+i)));
+function b3Normalize(raw){const out={};if(raw&&typeof raw==='object'&&!Array.isArray(raw))for(const k of B3_KEYS){const n=raw[k];if(Number.isSafeInteger(n)&&n>0)out[k]=Math.min(100,n);}return out;}
+function b3Rank(n){return [0,10,30,60,100].filter(t=>n>=t).length;}
+function b3Count(id,i){return state.mastery?.[id+':'+i]||0;}
+function b3Markup(id,i){const n=b3Count(id,i);return `<span class="b3-mastery">熟練 Lv.${b3Rank(n)} · ${n}/100</span>`;}
+function b3Record(b,actor,i){const k=actor.id+':'+i;if(!liveRound(b)||!b.playerTeam.includes(actor)||!B3_KEYS.has(k))return;b.masteryPending[k]=Math.min(100,(b.masteryPending[k]||0)+1);}
+function b3Commit(b){if(b.mode!=="trial"&&b.mode!=="tower"&&!(b.mode==='story'?[...CHAPTERS,...WORLD_C1.stages]:b.mode==='arena'?ARENA_TIERS:[]).includes(b.ref))return;const out=b3Normalize(state.mastery);for(const [k,n] of Object.entries(b.masteryPending||{}))if(B3_KEYS.has(k)&&state.owned[k.split(':')[0]])out[k]=Math.min(100,(out[k]||0)+n);state.mastery=out;}
+function b3Evolve(id,nextId){const out=b3Normalize(state.mastery);for(let i=0;i<3;i++){const a=id+':'+i,b=nextId+':'+i;if(out[a])out[b]=Math.max(out[a],out[b]||0);delete out[a];}state.mastery=out;}
+
 let b1Selected=null;
 function b1Model(id){
  const m=MONSTER_INDEX.get(id);if(!m)return null;
@@ -3173,7 +4689,7 @@ function b1Stats(s){return `HP ${s.maxHp} · ATK ${s.atk} · SPD ${s.spd}`;}
 function b1Render(id){
  const lead=state.team.find(n=>state.owned[n]&&MONSTER_INDEX.has(n));
  const p=b1Model(id||b1Selected||lead||MONSTERS[0].id);if(!p)return false;b1Selected=p.id;
- const s=p.s;document.getElementById('b1-center').innerHTML=`<h2>星輝精靈養成中心</h2><p>主力：${lead?MONSTER_INDEX.get(lead).name:'未編隊'}</p><label>選擇精靈 <select aria-label="選擇精靈" onchange="b1Render(this.value)">${MONSTERS.map(m=>`<option value="${m.id}" ${m.id===p.id?'selected':''}>${m.name} · ${state.owned[m.id]?'持有':'未持有'}</option>`).join('')}</select></label><div class="b1-hero"><div class="b1-art">${renderMonsterSVG(p.id)}</div><div><h3>${s.name} · ${s.rarity}</h3>${renderTypeTags(s.types)}<p>${p.owned?'目前能力':'未持有 · Lv.1 基礎能力'} · Lv.${s.lv} ★${s.star}</p><p>${b1Stats(s)}</p>${b2Markup(p.id,true)}<p>${p.need?`EXP ${p.exp} / ${p.need}`:'Lv.100 已達上限'}</p><progress aria-label="經驗值" max="${p.need||1}" value="${p.need?Math.min(p.exp,p.need):1}"></progress></div></div><div class="b1-grid"><article><h3>下一級</h3>${p.next?`Lv.${p.next.lv} · ${b1Stats(p.next)}`:'已達上限'}</article><article><h3>Lv.100 預覽（同星級）</h3>${b1Stats(p.max)}</article><article><h3>星級比較（同等級）</h3>${p.stars.map(t=>`<p>★${t.star} · ${b1Stats(t)} · 減傷 ${t.dmgReduce*100}% · 增傷 ${t.dmgBoost*100}%</p>`).join('')}</article><article><h3>技能資訊</h3>${s.skills.map(k=>`<p>${k.name} · ${TYPE_META[k.category]?.label||k.category} · 威力 ${k.power} · 能量 ${k.energy} · CD ${k.cd} · 命中 ${k.accuracy}%</p>`).join('')}</article></div><h3>下一階段進化</h3>${p.routes.map(t=>`<article class="b1-route"><strong>${MONSTER_INDEX.get(t.id).name} · 需要 Lv.${t.lv}</strong><p>${!p.owned?'基礎比較，非實際進化':t.ready?'符合等級條件':'等級不足'}${p.owned&&t.merge?' · 合併既有精靈':''}</p><p>Lv.${t.preview.before.lv} ★${t.preview.before.star} → Lv.${t.preview.after.lv} ★${t.preview.after.star}</p><p>${b1Stats(t.preview.before)} → ${b1Stats(t.preview.after)}</p><button onclick="b1Render('${t.id}')">查看進化型態</button></article>`).join('')||'<p>無後續進化</p>'}<button onclick="switchTab('team')">前往隊伍編成</button>`;return true;
+ const s=p.s;document.getElementById('b1-center').innerHTML=`<h2>星輝精靈養成中心</h2><p class="b6-note">性格、熟練度、羈絆與突破 · 戰鬥中不可進行養成交易</p><p>主力：${lead?MONSTER_INDEX.get(lead).name:'未編隊'}</p><label>選擇精靈 <select aria-label="選擇精靈" onchange="b1Render(this.value)">${MONSTERS.map(m=>`<option value="${m.id}" ${m.id===p.id?'selected':''}>${m.name} · ${state.owned[m.id]?'持有':'未持有'}</option>`).join('')}</select></label><div class="b1-hero"><div class="b1-art">${renderMonsterSVG(p.id)}${b5Badge(p.id)}</div><div><h3>${s.name} · ${s.rarity}</h3>${renderTypeTags(s.types)}<p>${p.owned?'目前能力':'未持有 · Lv.1 基礎能力'} · Lv.${s.lv} ★${s.star}</p><p>${b1Stats(s)}</p>${b2Markup(p.id,true)}${b4Markup(p.id,true)}${b5Markup(p.id)}<p>${p.need?`EXP ${p.exp} / ${p.need}`:'Lv.100 已達上限'}</p><progress aria-label="經驗值" max="${p.need||1}" value="${p.need?Math.min(p.exp,p.need):1}"></progress></div></div><div class="b1-grid"><article><h3>下一級</h3>${p.next?`Lv.${p.next.lv} · ${b1Stats(p.next)}`:'已達上限'}</article><article><h3>Lv.100 預覽（同星級）</h3>${b1Stats(p.max)}</article><article><h3>星級比較（同等級）</h3>${p.stars.map(t=>`<p>★${t.star} · ${b1Stats(t)} · 減傷 ${t.dmgReduce*100}% · 增傷 ${t.dmgBoost*100}%</p>`).join('')}</article><article><h3>技能資訊</h3>${s.skills.map((k,i)=>`<p>${k.name}${b3Markup(p.id,i)} · ${TYPE_META[k.category]?.label||k.category} · 威力 ${k.power} · 能量 ${k.energy} · CD ${k.cd} · 命中 ${k.accuracy}%</p>`).join('')}</article></div><h3>下一階段進化</h3>${p.routes.map(t=>`<article class="b1-route"><strong>${MONSTER_INDEX.get(t.id).name} · 需要 Lv.${t.lv}</strong><p>${!p.owned?'基礎比較，非實際進化':t.ready?'符合等級條件':'等級不足'}${p.owned&&t.merge?' · 合併既有精靈':''}</p><p>Lv.${t.preview.before.lv} ★${t.preview.before.star} → Lv.${t.preview.after.lv} ★${t.preview.after.star}</p><p>${b1Stats(t.preview.before)} → ${b1Stats(t.preview.after)}</p><button onclick="b1Render('${t.id}')">查看進化型態</button></article>`).join('')||'<p>無後續進化</p>'}<button onclick="switchTab('team')">前往隊伍編成</button>`;return true;
 }
 function b1Open(){switchTab('team');b1Selected=null;b1Render();document.getElementById('b1-center').scrollIntoView?.({block:'start'});}
 
@@ -3192,18 +4708,18 @@ function renderDex(){
 function a3Collected(id){return !!state.owned[id]||(state.missions?.collectedIds||[]).includes(id);}
 function a3Stats(s){return `<div class="a3-stats"><span>HP ${s.maxHp}</span><span>ATK ${s.atk}</span><span>SPD ${s.spd}</span></div>`;}
 function a3Sort(rows,mode){const rank={R:0,SR:1,SSR:2};return rows.slice().sort((a,b)=>mode==='name'?a.name.localeCompare(b.name,'zh-Hant'):mode==='rarity'?rank[b.rarity]-rank[a.rarity]:mode==='level'?getMonsterStats(b.id).lv-getMonsterStats(a.id).lv:0);}
-function a3Card(m){const owned=!!state.owned[m.id],s=getMonsterStats(m.id),inTeam=state.team.includes(m.id),e=EVO_CHAINS[m.id];return `<article class="dex-card rarity-${m.rarity}"><div class="dex-sprite">${renderMonsterSVG(m.id)}</div><strong>${m.name}</strong><small>${m.rarity} · ${owned?'持有':a3Collected(m.id)?'曾收藏':'未解鎖'}</small>${renderTypeTags(m.types)}<small>${owned?'Lv.'+s.lv+' '+renderStars(s.star):'基礎能力'}</small>${a3Stats(s)}${b2Markup(m.id)}<button onclick="dexDetail('${m.id}')">詳細</button>${owned?`<button onclick="toggleTeamMember('${m.id}')" ${inTeam?state.team.length===1?'disabled':'':state.team.length>=3?'disabled':''}>${inTeam?'移除':'編隊'}</button>${e&&s.lv>=e.lv?`<button onclick="evolveMonster('${m.id}')">進化</button>`:''}`:''}</article>`;}
+function a3Card(m){const owned=!!state.owned[m.id],s=getMonsterStats(m.id),inTeam=state.team.includes(m.id),e=EVO_CHAINS[m.id];return `<article class="dex-card rarity-${m.rarity}"><div class="dex-sprite">${renderMonsterSVG(m.id)}</div><strong>${m.name}</strong><small>${m.rarity} · ${owned?'持有':a3Collected(m.id)?'曾收藏':'未解鎖'}</small>${renderTypeTags(m.types)}<small>${owned?'Lv.'+s.lv+' '+renderStars(s.star):'基礎能力'}</small>${a3Stats(s)}${b2Markup(m.id)}${b4Markup(m.id)}${b5Badge(m.id)}<button onclick="dexDetail('${m.id}')">詳細</button>${owned?`<button onclick="toggleTeamMember('${m.id}')" ${inTeam?state.team.length===1?'disabled':'':state.team.length>=3?'disabled':''}>${inTeam?'移除':'編隊'}</button>${e&&s.lv>=e.lv?`<button onclick="evolveMonster('${m.id}')">進化</button>`:''}`:''}</article>`;}
 function dexDetail(id){const m=MONSTER_INDEX.get(id);if(!m)return;const s=getMonsterStats(id),e=EVO_CHAINS[id],owned=!!state.owned[id];const routes=e?[e.next].flat().map(n=>{const p=owned?evolutionPreview(id,n):{before:getMonsterStats(id,1,1),after:getMonsterStats(n,1,1)};return `<div class="a3-route" data-target="${n}"><div class="dex-sprite">${renderMonsterSVG(n)}</div><strong>${MONSTER_INDEX.get(n).name} · Lv.${e.lv}</strong><small>${owned?'目前能力預覽':'基礎能力比較（非實際進化結果）'}</small><p>HP ${p.before.maxHp} → ${p.after.maxHp} · ATK ${p.before.atk} → ${p.after.atk} · SPD ${p.before.spd} → ${p.after.spd}</p><small>Lv.${p.before.lv} → ${p.after.lv} · ★${p.before.star} → ${p.after.star}</small></div>`}).join(''):'無後續進化';const el=document.getElementById('dex-detail');el.innerHTML=`<button onclick="document.getElementById('dex-detail').hidden=true">關閉詳細</button><div class="dex-sprite">${renderMonsterSVG(id)}</div><strong>${m.name} · ${owned?'持有':'基礎能力'}</strong>${a3Stats(s)}${b2Markup(id,true)}${m.skills.map(k=>`<p class="a3-skill">${k.name} · ${TYPE_META[k.category]?.label||k.category} · 威力 ${k.power} · 冷卻 ${k.cd} · 能量 ${k.energy>0?'+':''}${k.energy} · 命中 ${k.accuracy}%</p>`).join('')}<h3>進化路線</h3>${routes}`;el.hidden=false;}
 function moveTeamMember(id,d){return lockedAction(()=>{const i=state.team.indexOf(id),j=i+d;if(!held||![-1,1].includes(d)||i<0||j<0||j>=state.team.length)return false;if(!transact(()=>{[state.team[i],state.team[j]]=[state.team[j],state.team[i]]})){transactionFailed();return false;}renderTeamView();return true;});}
 
         function toggleTeamMember(id){return lockedAction(()=>toggleTeamMemberInside(id));}
     function toggleTeamMemberInside(id){if(!held)return false; SFX.click(); VIB.light(); if (!state.owned[id]) return; const idx = state.team.indexOf(id); if (idx >= 0) { if (state.team.length <= 1) { showToast('⚠️','無法移除','隊伍至少需要保留 1 隻出戰精靈！'); return; } if(!transact(()=>state.team.splice(idx,1))){transactionFailed();return;} } else { if (state.team.length >= 3) { showToast('⚠️','隊伍已滿','最多只能編隊 3 隻精靈，請先移除一隻。'); return; } if(!transact(()=>state.team.push(id))){transactionFailed();return;} } renderTeamView(); }
 
-    function evolutionPreview(id,nextId){const a=state.owned[id],b=state.owned[nextId];if(!a)return null;return {before:getMonsterStats(id),after:getMonsterStats(nextId,b?Math.max(a.lv,b.lv):a.lv,b?Math.min(5,a.star+b.star):a.star)};}
+    function evolutionPreview(id,nextId){const a=state.owned[id],b=state.owned[nextId];if(!a)return null;return {before:getMonsterStats(id),after:getMonsterStats(nextId,b?Math.max(a.lv,b.lv):a.lv,b?Math.min(5,a.star+b.star):a.star,Math.max(b5Tier(id),b5Tier(nextId)))};}
     function evolutionPreviewText(id,nextId){const {before:a,after:b}=evolutionPreview(id,nextId);return `Lv.${a.lv} → ${b.lv} ★${a.star} → ${b.star} | HP ${a.maxHp} → ${b.maxHp} | ATK ${a.atk} → ${b.atk} | SPD ${a.spd} → ${b.spd}`;}
     function evolveMonster(id) { const evo = EVO_CHAINS[id]; if (!evo) return; const owned = state.owned[id]; if (!owned || owned.lv < evo.lv) { showToast('⚠️','等級不足',`需要 Lv.${evo.lv} 才能進化。`); return; } const nextIds = Array.isArray(evo.next) ? evo.next : [evo.next]; { const listHtml = nextIds.map(nid => { const nm = MONSTERS.find(m => m.id === nid); return `<button onclick="confirmEvolve('${id}','${nid}')" class="w-full p-3 rounded-lg hw-btn flex items-center justify-between"><span class="font-bold text-sm">${TYPE_META[nm.types[0]].emoji} ${nm.name}</span><span class="text-[10px] text-slate-300">${nm.types.map(t=>TYPE_META[t].label).join('/')}<br>${evolutionPreviewText(id,nid)}</span></button>`; }).join(''); document.getElementById('toast-icon').textContent = '🧬'; document.getElementById('toast-title').textContent = '選擇進化型態'; document.getElementById('toast-msg').textContent = '確認進化前後能力，再選擇進化型態：'; document.getElementById('toast-actions').innerHTML = listHtml + `<button onclick="closeModal('toast-modal')" class="w-full py-2 rounded-xl bg-slate-700 text-sm font-bold text-slate-200 mt-2">取消</button>`; document.getElementById('toast-modal').classList.remove('hidden'); return; } confirmEvolve(id, nextIds[0]); }
     function confirmEvolve(id, nextId){return lockedAction(()=>confirmEvolveInside(id, nextId));}
-    function confirmEvolveInside(id, nextId){if(!held||a6PresentationLocked())return false; closeModal('toast-modal'); const owned = state.owned[id]; const nextMon = MONSTER_INDEX.get(nextId); const evo=EVO_CHAINS[id]; if (!nextMon || !owned || !evo || owned.lv<evo.lv || ![evo.next].flat().includes(nextId)) return; const preview=evolutionPreview(id,nextId); if(!transact(()=>{const owned=state.owned[id]; const wasInTeam = state.team.includes(id); const newLv = owned.lv, newStar = owned.star || 1, newExp = owned.exp || 0; if (state.owned[nextId]) { state.owned[nextId].lv = Math.max(state.owned[nextId].lv, newLv); state.owned[nextId].star = Math.min(5, (state.owned[nextId].star || 1) + newStar); state.owned[nextId].exp = Math.max(state.owned[nextId].exp || 0, newExp); } else { state.owned[nextId] = { lv: newLv, star: newStar, exp: newExp }; } delete state.owned[id]; if (wasInTeam) { const ti = state.team.indexOf(id); if (ti >= 0) state.team[ti] = nextId; } state.team=[...new Set(state.team)];missionEvent("evolve"); })){transactionFailed();return;} renderTeamView(); a4Play('evolve',nextMon.rarity,a4Evolution(id,nextId,preview)); }
+    function confirmEvolveInside(id, nextId){if(!held||a6PresentationLocked()||(battle&&!battle.ended))return false; closeModal('toast-modal'); const owned = state.owned[id]; const nextMon = MONSTER_INDEX.get(nextId); const evo=EVO_CHAINS[id]; if (!nextMon || !owned || !evo || owned.lv<evo.lv || ![evo.next].flat().includes(nextId)) return; const preview=evolutionPreview(id,nextId); if(!transact(()=>{const owned=state.owned[id]; const wasInTeam = state.team.includes(id); const newLv = owned.lv, newStar = owned.star || 1, newExp = owned.exp || 0; if (state.owned[nextId]) { state.owned[nextId].lv = Math.max(state.owned[nextId].lv, newLv); state.owned[nextId].star = Math.min(5, (state.owned[nextId].star || 1) + newStar); state.owned[nextId].exp = Math.max(state.owned[nextId].exp || 0, newExp); } else { state.owned[nextId] = { lv: newLv, star: newStar, exp: newExp }; } b3Evolve(id,nextId);b4Evolve(id,nextId);b5Evolve(id,nextId);d4Evolve(id,nextId);e5Evolve(id,nextId);delete state.owned[id]; if (wasInTeam) { const ti = state.team.indexOf(id); if (ti >= 0) state.team[ti] = nextId; } state.team=[...new Set(state.team)];missionEvent("evolve"); })){transactionFailed();return;} renderTeamView(); a4Play('evolve',nextMon.rarity,a4Evolution(id,nextId,preview)); }
 
     function rollOne(guaranteeSR = false) { const r = Math.random(); let rarity = 'R'; if (guaranteeSR) rarity = r < 0.15 ? 'SSR' : 'SR'; else { if (r < 0.05) rarity = 'SSR'; else if (r < 0.30) rarity = 'SR'; } const pool = BASE_MONSTERS.filter(m => m.rarity === rarity); return pool[Math.floor(Math.random() * pool.length)]; }
     function doGacha(count){return lockedAction(()=>doGachaInside(count));}
@@ -3222,13 +4738,28 @@ function renderGachaResults(results,skip=false){document.getElementById('gacha-r
     // ========== 戰鬥系統 ==========
     let battle = null, isAuto = false, battleSpeed = 1;
     function startChapter(chId) { const ch = CHAPTERS.find(x => x.id === chId); if (!ch) return; const bgList = CHAPTER_BGS[chId] || ['bg1.png']; const bg = bgList[Math.floor(Math.random() * bgList.length)]; playStory(ch.preStory, () => initBattle({ title:ch.title, mode:'story', ref:ch, enemies:ch.enemies, reward:ch.reward, expReward:ch.exp, bgFile:bg })); }
-    function startArena(arId) { const ar = ARENA_TIERS.find(x => x.id === arId); if (!ar) return; const bg = ARENA_BGS[Math.floor(Math.random() * ARENA_BGS.length)]; initBattle({ title:`競技場・${ar.name}`, mode:'arena', ref:ar, enemies:ar.enemies, reward:ar.reward, expReward:ar.exp, bgFile:bg }); }
+    function startArena(arId) { const ar = ARENA_TIERS.find(x => x.id === arId); if (!c4Allowed(ar)||pendingAction||saveBlocked||journalBlocked||battle&&!battle.ended) return false; const bg = ARENA_BGS[Math.floor(Math.random() * ARENA_BGS.length)]; initBattle({ title:`競技場・${ar.name}`, mode:'arena', ref:ar, enemies:ar.enemies, reward:ar.reward, expReward:ar.exp, bgFile:bg }); }
+// D5: one bounded report, no persistent writes.
+let d5Last=null;
+// D6: bounded source attribution, scoped to combatants in this battle.
+function d6Dot(b,m,n){d5Row(b,m).dot+=n;const source=m.d6StatusSource;if(source&&source.status===m.status){const row=b.stats.rows[source.index];if(row)row.dotDealt+=n;}}
+function d5New(b){return {rows:[...b.playerTeam,...b.enemyTeam].map(m=>({id:m.id,damage:0,heal:0,uses:0,hit:0,miss:0,immune:0,super:0,status:0,dot:0,dotDealt:0,blocked:0})),modes:[0,0,0,0,0]};}
+function d5Row(b,m){return b.stats.rows[b.playerTeam.includes(m)?b.playerTeam.indexOf(m):b.playerTeam.length+b.enemyTeam.indexOf(m)];}
+function d5Finish(b,result,reward=0){if(!b?.stats||b.stats.done)return;b.stats.done=true;d5Last={result,reward,rounds:b.turnCount,title:b.title||'',playerCount:b.playerTeam.length,alive:b.playerTeam.filter(m=>m.hp>0).length,rows:b.stats.rows.map(r=>({...r})),modes:[...b.stats.modes]};d5Render();}
+function d5Render(){for(const id of ['d5-story','d5-arena']){const el=document.getElementById(id);if(!el)continue;const v=d5Last;el.innerHTML=v?`<details class="d5-report"><summary>戰後分析 · ${v.result==='win'?'勝利':v.result==='loss'?'失敗':v.result==='exit'?'退出':'獎勵未提交'}</summary><p>${d4Escape(v.title)} · ${v.rounds} 回合 · 存活 ${v.alive}/${v.playerCount} · 已取得鑽石 ${v.reward}</p>${v.rows.map((r,i)=>`<p>${i<v.playerCount?'我方':'敵方'} ${d4Escape(MONSTER_INDEX.get(r.id)?.name||r.id)}：傷害 ${r.damage}／恢復 ${r.heal}／技能 ${r.uses}／命中 ${r.hit}／MISS ${r.miss}／免疫 ${r.immune}／克制 ${r.super}／異常 ${r.status}／承受持續傷害 ${r.dot}／造成持續傷害 ${r.dotDealt}／無法行動 ${r.blocked}</p>`).join('')}<p>自動回合：${v.modes.map((n,i)=>D2_MODES[i]+' '+n).join(' / ')}</p><button onclick="d5Last=null;d5Render()">清除戰報</button></details>`:'';}}
+
     function initBattle(config) {
+ if(config.mode==="trial"||config.ref?.id?.startsWith("trial-")){const t=config.ref?.type,f=e3Floor(t,(state.trials?.[t]||0)+1);if(!f||config.ref?.floor!==f.floor||pendingAction||saveBlocked||journalBlocked||battle&&!battle.ended||a6PresentationLocked())return false;config={mode:"trial",ref:f,title:"屬性試煉・"+TYPE_META[t].label+" "+f.floor,enemies:f.enemies,reward:f.reward,expReward:f.exp,bgFile:"bg3.png"};}
+ if(config.mode==="tower"||config.ref?.id?.startsWith("tower")){const f=e1Floor((state.towerBest||0)+1);if(!f||config.ref?.floor!==f.floor||pendingAction||saveBlocked||journalBlocked||battle&&!battle.ended||a6PresentationLocked())return false;config={mode:"tower",ref:f,title:"星輝試煉塔 "+f.floor,enemies:f.enemies,reward:f.reward,expReward:f.exp,bgFile:"bg3.png"};}
+      if(config.mode==='arena'||config.ref?.id?.startsWith('ar')){const ar=ARENA_TIERS.find(x=>x.id===config.ref?.id);if(!c4Allowed(ar)||pendingAction||saveBlocked||journalBlocked||battle&&!battle.ended)return false;config={title:`競技場・${ar.name}`,mode:'arena',ref:ar,enemies:ar.enemies,reward:ar.reward,expReward:ar.exp,bgFile:ARENA_BGS.includes(config.bgFile)?config.bgFile:ARENA_BGS[Math.floor(Math.random()*ARENA_BGS.length)]};}
+      if(config.ref?.id?.startsWith("w")){const s=WORLD_C1.stages.find(x=>x.id===config.ref.id);if(!c3Allowed(s)||battle&&!battle.ended||saveBlocked||journalBlocked||pendingAction)return false;config={title:s.title,mode:"story",ref:s,enemies:s.enemies,reward:s.reward,expReward:s.exp,bgFile:s.bg};}
       if(config.enemies.some(e=>!MONSTER_INDEX.has(e.id))) { showToast("⚠️","關卡資料缺失","暫時無法進入此關卡"); return; }
       invalidateBattle();
       const playerTeam = state.team.map(id => { const s = getMonsterStats(id); return { ...s, hp:s.maxHp, maxHp:s.maxHp, energy:2, cds:[0,0,0], status:null, statusTurns:0, atkMod:0, spdMod:0, dmgBoost: s.dmgBoost||0, dmgReduce: s.dmgReduce||0 }; });
-      const enemyTeam = config.enemies.map(e => { const s = getMonsterStats(e.id, e.lv, 1); return { ...s, hp:s.maxHp, maxHp:s.maxHp, energy:2, cds:[0,0,0], status:null, statusTurns:0, atkMod:0, spdMod:0, dmgBoost:0, dmgReduce:0 }; });
-      battle = { ...config, playerTeam, enemyTeam, pIdx:0, eIdx:0, potions:3, busy:false, ended:false, turnCount:0 };
+      const enemyTeam = config.enemies.map(e => { const s = getMonsterStats(e.id, e.lv, 1,0); return { ...s, hp:s.maxHp, maxHp:s.maxHp, energy:2, cds:[0,0,0], status:null, statusTurns:0, atkMod:0, spdMod:0, dmgBoost:0, dmgReduce:0 }; });
+      if(config.mode==="tower")for(const m of playerTeam){const scale=1+(state.towerPower||0)*.02;m.maxHp=Math.round(m.maxHp*scale);m.hp=m.maxHp;m.atk=Math.round(m.atk*scale);}
+      if(config.mode==="tower")for(const e of enemyTeam){e.maxHp=Math.round(e.maxHp*config.ref.scale);e.hp=e.maxHp;e.atk=Math.round(e.atk*config.ref.scale);}
+      battle = { ...config, playerTeam, enemyTeam, pIdx:0, eIdx:0, potions:3, busy:false, ended:false, turnCount:0, masteryPending:{} };battle.stats=d5New(battle);
       switchTab('battle'); document.getElementById('battle-title').textContent = config.title;
       applyStageBg(config.bgFile || 'bg1.png');
       updateBattleUI('戰鬥開始！請選擇你的指令。'); startBGM('battle'); if (isAuto) scheduleAutoTurn();
@@ -3248,6 +4779,26 @@ function renderGachaResults(results,skip=false){document.getElementById('gacha-r
       document.getElementById('btn-auto').setAttribute('aria-pressed',String(isAuto));
       document.getElementById('btn-speed').setAttribute('aria-pressed',String(battleSpeed===2));
     }
+// D3: read-only conditional-on-hit preview; no RNG or persistent state.
+const D3_TYPES=Object.freeze(Object.keys(TYPE_CHART));
+const D3_MATRIX=Object.freeze(D3_TYPES.map(a=>Object.freeze(D3_TYPES.map(t=>typeMultiplier(a,[t])))));
+function d3Preview(a,t,i,side='player'){
+ const s=a.skills[i];if(!s)return null;
+ const player=side==='player',mult=s.type==='dmg'?typeMultiplier(s.category,t.types):1;
+ const v={type:s.type,mult,legal:legalSkill(a,i)&&t.hp>0,accuracy:s.accuracy??100,energy:s.energy,energyAfter:Math.min(5,a.energy+s.energy),cooldown:s.cd,remaining:a.cds[i],min:0,max:0,average:0,heal:0,mod:0,status:s.status||null,statusChance:0,actionChance:a.status==='sleep'?0:a.status==='paralysis'?.75:1};
+ if(s.type==='dmg'&&mult!==0){const base=getEffectiveAtk(a)*s.power*mult*(player?1+(a.dmgBoost||0):1-(t.dmgReduce||0));const lo=base*(player?.92:.9),hi=base*(player?1.08:1.1),floor=player?8:6;v.min=Math.max(floor,Math.round(lo));v.max=Math.max(floor,Math.round(hi));
+ // Integral of rounded uniform damage, with minimum damage floor, O(1).
+ const primitive=x=>{if(x<=floor+.5)return floor*x;const n=Math.floor(x+.5);return floor*(floor+.5)+(n*(n-1)-floor*(floor+1))/2+n*(x-n+.5);};
+ v.average=hi>lo?(primitive(hi)-primitive(lo))/(hi-lo):v.min;
+ }
+ if(s.type==='heal')v.heal=Math.min(a.maxHp-a.hp,Math.round(a.maxHp*s.power));
+ if(s.type==='buff')v.mod=Math.min(3,a[s.buff==='atk'?'atkMod':'spdMod']+1)-a[s.buff==='atk'?'atkMod':'spdMod'];
+ if(s.type==='debuff')v.mod=Math.max(-3,t[s.debuff==='atk'?'atkMod':'spdMod']-1)-t[s.debuff==='atk'?'atkMod':'spdMod'];
+ if((s.type==='dmg'||s.type==='debuff')&&mult!==0&&s.status&&!t.status&&t.hp>v.min)v.statusChance=(s.chance??(s.type==='debuff'?.5:.3))*(battle?.mode==="tower"&&battle.enemyTeam.includes(t)?1-(battle.ref.resist||0):1);
+ return v;
+}
+function d3Markup(a,t,i){const v=d3Preview(a,t,i);if(!v)return '';const effect=v.type==='dmg'?`倍率 ${v.mult}× · 傷害 ${v.min}–${v.max} · 均值 ${v.average.toFixed(1)}`:v.type==='heal'?`可恢復 HP ${v.heal}`:`能力階級 ${v.mod>0?'+':''}${v.mod}`;return `<div class="d3-preview">${effect}<br>命中 ${v.accuracy}% · 行動率 ${v.actionChance*100}%${v.status?' · '+statusLabel(v.status)+' '+Math.round(v.statusChance*100)+'%（條件式）':''}</div>`;}
+
     function renderA2SkillCard(p,sk,idx){
       const tm=TYPE_META[sk.category]||TYPE_META.normal;
       const onCd=p.cds[idx]>0, noEn=p.energy+sk.energy<0;
@@ -3255,7 +4806,7 @@ function renderGachaResults(results,skip=false){document.getElementById('gacha-r
       const effect=sk.type==='dmg'?`威力 ${Math.round(sk.power*100)}%`:sk.type==='heal'?`回復 ${Math.round(sk.power*100)}%`:sk.type==='buff'?`強化${sk.buff==='atk'?'攻擊':'速度'}`:sk.type==='debuff'?`弱化${sk.debuff==='atk'?'攻擊':'速度'}`:'';
       const detail=[effect,sk.status?({poison:'中毒',burn:'燒傷',paralysis:'麻痺',sleep:'睡眠'})[sk.status]:'',sk.accuracy!==undefined&&sk.accuracy<100?`命中 ${sk.accuracy}%`:'',sk.priority>0?'先制':''].filter(Boolean).join(' · ');
       const reason=[onCd?`冷卻 ${p.cds[idx]} 回合`:'',noEn?'能量不足':''].filter(Boolean).join(' / ')||(disabled?'等待':'可使用');
-      return `<button type="button" ${disabled?'disabled':`onclick="playerUseSkill(${idx})"`} class="a2-skill ${battle.busy?'skill-btn-locked':''}" style="--skill-color:${tm.hex}"><div class="a2-type">${tm.emoji} ${tm.label}</div><div class="a2-skill-name">${sk.name}</div><div>${detail}</div><div>能量 ${sk.energy>0?'+':''}${sk.energy} · CD ${sk.cd??sk.cooldown??0}</div><div class="battle-skill-reason">${reason}</div></button>`;
+      return `<button type="button" ${disabled?'disabled':`onclick="playerUseSkill(${idx})"`} class="a2-skill ${battle.busy?'skill-btn-locked':''}" style="--skill-color:${tm.hex}"><div class="a2-type">${tm.emoji} ${tm.label}</div><div class="a2-skill-name">${sk.name}</div>${b3Markup(p.id,idx)}<div>${detail}</div><div>能量 ${sk.energy>0?'+':''}${sk.energy} · CD ${sk.cd??sk.cooldown??0}</div>${d3Markup(p,getActiveEnemy(),idx)}<div class="battle-skill-reason">${reason}</div></button>`;
     }
     function updateBattleUI(logText = null) {
       if (!battle) return; const p = getActivePlayer(), e = getActiveEnemy(); const pStars = '★'.repeat(p.star || 1), eStars = '★'.repeat(e.star || 1);
@@ -3277,7 +4828,7 @@ function renderGachaResults(results,skip=false){document.getElementById('gacha-r
     function triggerAnim(elId, cls) { const el = document.getElementById(elId); el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
     let battleHidden=false, battleWait=null, lifecycleGeneration=0;
     function clearBattleEffects(){clearEffectTimers();for(const id of ['battle-fx-layer','player-dmg-anchor','enemy-dmg-anchor']){const el=document.getElementById(id);if(el)el.innerHTML='';}}
-    function invalidateBattle(){clearSwitch();resetTouch();stopActiveTones();lifecycleGeneration++;cancelAutoTurn();if(battle)battle.ended=true;if(battleWait){const w=battleWait;battleWait=null;clearTimeout(w.id);w.resolve();}clearBattleEffects();}
+    function invalidateBattle(){if(battle&&!battle.ended)d5Finish(battle,"exit");clearSwitch();resetTouch();stopActiveTones();lifecycleGeneration++;cancelAutoTurn();if(battle)battle.ended=true;if(battleWait){const w=battleWait;battleWait=null;clearTimeout(w.id);w.resolve();}clearBattleEffects();}
     function armBattleWait(w){clearTimeout(w.id);const token={};w.token=token;w.id=setTimeout(()=>{if(battleWait!==w||w.token!==token||battleHidden)return;battleWait=null;w.resolve();},w.delay);}
     function sleep(ms){return new Promise(resolve=>{const w={resolve,delay:ms/battleSpeed,id:null};battleWait=w;if(!battleHidden)armBattleWait(w);});}
     function battleVisibility(){if(document.hidden)a4Finish(true,true);resetTouch();battleHidden=!!document.hidden;if(battleHidden){clearBattleEffects();clearSwitch();stopActiveTones();cancelAutoTurn();if(battleWait){clearTimeout(battleWait.id);battleWait.token=null;}stopBGM();}else{if(battleWait)armBattleWait(battleWait);if(battle&&!battle.ended){startBGM('battle');if(isAuto)scheduleAutoTurn();}else startBGM('title');}}
@@ -3290,9 +4841,9 @@ function renderGachaResults(results,skip=false){document.getElementById('gacha-r
     function legalSkill(m,i) { return Number.isInteger(i) && i>=0 && i<m.skills.length && m.hp>0 && m.cds[i]===0 && m.energy+m.skills[i].energy>=0; }
     function liveRound(b) { return battle===b && !b.ended; }
     function startTurn(b) {
-      b.turnCount++;
+      b.turnCount++;if(isAuto)b.stats.modes[d2Mode]++;
       for(const m of [getActivePlayer(),getActiveEnemy()]) {
-        if(m.status==='poison'||m.status==='burn') m.hp=Math.max(0,m.hp-Math.max(1,Math.round(m.maxHp/(m.status==='poison'?8:16))));
+        if(m.status==='poison'||m.status==='burn'){const hp=m.hp;m.hp=Math.max(0,m.hp-Math.max(1,Math.round(m.maxHp/(m.status==='poison'?8:16))));d6Dot(b,m,hp-m.hp);}
       }
     }
     function settleRound(b) {
@@ -3304,18 +4855,53 @@ function renderGachaResults(results,skip=false){document.getElementById('gacha-r
     }
     async function sharedSkill(b,actor,target,i,side) {
       if(!liveRound(b)||!legalSkill(actor,i)||target.hp<=0) return;
-      const sk=actor.skills[i], other=side==='player'?'enemy':'player';
-      if((actor.status==='sleep' && (actor.statusTurns=Math.max(0,actor.statusTurns-1), actor.statusTurns===0&&(actor.status=null), true))||(actor.status==='paralysis'&&Math.random()<.25)) { updateBattleUI(actor.name+' 無法行動'); return; }
-      actor.energy=Math.min(5,actor.energy+sk.energy); actor.cds[i]=sk.cd;
-      if(!rollHit(sk)) { updateBattleUI(actor.name+' MISS'); spawnDamagePopup(other,'MISS'); await sleep(400); return i; }
-      let amount=0, mult=1, dest=other, label='';
+      const sk=actor.skills[i], other=side==='player'?'enemy':'player',stat=d5Row(b,actor);
+      if((actor.status==='sleep' && (actor.statusTurns=Math.max(0,actor.statusTurns-1), actor.statusTurns===0&&(actor.status=null), true))||(actor.status==='paralysis'&&Math.random()<.25)) { stat.blocked++;updateBattleUI(actor.name+' 無法行動'); return; }
+      stat.uses++;actor.energy=Math.min(5,actor.energy+sk.energy); actor.cds[i]=sk.cd;
+      if(!rollHit(sk)) { stat.miss++;updateBattleUI(actor.name+' MISS'); spawnDamagePopup(other,'MISS'); await sleep(400); return i; }
+      const priorEffect=[actor.hp,actor.atkMod,actor.spdMod,target.hp,target.atkMod,target.spdMod,target.status];let amount=0, mult=1, dest=other, label='';
       if(sk.type==='heal') { dest=side; amount=Math.min(actor.maxHp-actor.hp,Math.round(actor.maxHp*sk.power)); actor.hp+=amount; label='+'+amount; }
       if(sk.type==='buff') { dest=side; const k=sk.buff==='atk'?'atkMod':'spdMod'; actor[k]=Math.min(3,actor[k]+1); label='BUFF'; }
       if(sk.type==='debuff') { const k=sk.debuff==='atk'?'atkMod':'spdMod'; target[k]=Math.max(-3,target[k]-1); label='DEBUFF'; }
       if(sk.type==='dmg') { mult=typeMultiplier(sk.category,target.types); const player=side==='player'; const raw=getEffectiveAtk(actor)*sk.power*mult*(player?1+(actor.dmgBoost||0):1-(target.dmgReduce||0))*(player?.92+Math.random()*.16:.9+Math.random()*.2); amount=mult===0?0:Math.max(player?8:6,Math.round(raw)); target.hp=Math.max(0,target.hp-amount); label=mult===0?'IMMUNE':'-'+amount; }
-      if((sk.type==='dmg'||sk.type==='debuff')&&mult!==0&&sk.status&&!target.status&&target.hp>0&&Math.random()<(sk.chance??(sk.type==='debuff'?.5:.3))) applyStatus(target,sk.status);
-      playSkillFx(sk.fxKey,sk.fxEmoji,dest,{type:sk.type,isSuper:mult>1,status:sk.status}); playElementSfx(sk.fxKey,mult); spawnDamagePopup(dest,label); updateBattleUI(actor.name+' 使用 '+sk.name+' '+label); await sleep(850); return i;
+      if((sk.type==='dmg'||sk.type==='debuff')&&mult!==0&&sk.status&&!target.status&&target.hp>0&&Math.random()<(sk.chance??(sk.type==='debuff'?.5:.3))*(b.mode==="tower"&&b.enemyTeam.includes(target)?1-(b.ref.resist||0):1)) applyStatus(target,sk.status);
+      stat.hit++;stat.damage+=Math.max(0,priorEffect[3]-target.hp);stat.heal+=Math.max(0,actor.hp-priorEffect[0]);if(mult===0)stat.immune++;if(mult>1)stat.super++;if(!priorEffect[6]&&target.status){stat.status++;target.d6StatusSource={status:target.status,index:b.stats.rows.indexOf(stat)};}if(side==="player"&&mult!==0&&priorEffect.some((v,j)=>v!==[actor.hp,actor.atkMod,actor.spdMod,target.hp,target.atkMod,target.spdMod,target.status][j]))b3Record(b,actor,i);playSkillFx(sk.fxKey,sk.fxEmoji,dest,{type:sk.type,isSuper:mult>1,status:sk.status}); playElementSfx(sk.fxKey,mult); spawnDamagePopup(dest,label); updateBattleUI(actor.name+' 使用 '+sk.name+' '+label); await sleep(850); return i;
     }
+// D1: bounded, deterministic, read-only enemy skill selection.
+function d1Policy(b){if(b.mode==="tower"||b.mode==="trial")return b.ref.policy;const id=b.ref?.id||'';return /^w\d+$/.test(id)&&Number(id.slice(1))%5===0||/^ar[78]$/.test(id)||id==='ch4'?'boss':/^w\d+$/.test(id)&&Number(id.slice(1))%5===4||/^ar[3-6]$/.test(id)?'elite':'normal';}
+function d1Score(a,t,i,policy='normal'){
+ if(!legalSkill(a,i)||t.hp<=0)return -Infinity;
+ const s=a.skills[i],w=policy==='boss'?1.35:policy==='elite'?1.15:1,acc=(s.accuracy??100)/100,unit=Math.max(1,getEffectiveAtk(a)),missing=a.maxHp-a.hp;
+ let value=0;
+ if(s.type==='dmg'){const m=typeMultiplier(s.category,t.types);if(m===0)return -1000;const damage=Math.max(6,Math.round(unit*s.power*m*(1-(t.dmgReduce||0))));value=100*Math.min(t.hp,damage)/unit+(damage>=t.hp?80*w:0);}
+ else if(s.type==='heal'){if(missing<=0)return -900;value=100*Math.min(missing,Math.round(a.maxHp*s.power))/unit*(a.hp/a.maxHp<=.35?1.6*w:.45);}
+ else if(s.type==='buff'){const k=s.buff==='atk'?'atkMod':'spdMod';if(a[k]>=3)return -900;value=(k==='atkMod'?45:25)*w;}
+ else if(s.type==='debuff'){const k=s.debuff==='atk'?'atkMod':'spdMod';value=t[k]<=-3?0:(k==='atkMod'?45:25)*w;if(!value&&(!s.status||t.status))return -900;}
+ if((s.type==='dmg'||s.type==='debuff')&&s.status&&!t.status)value+=40*w*(s.chance??(s.type==='debuff'?.5:.3));
+ return value*acc+Math.min(5-a.energy,Math.max(0,s.energy))*8-Math.max(0,-s.energy)*5-s.cd*4;
+}
+function d1Choose(a,t,policy){let best=-Infinity,idx;for(let i=0;i<a.skills.length;i++){const score=d1Score(a,t,i,policy);if(score>best){best=score;idx=i;}}return idx;}
+
+const D2_MODES=Object.freeze(['均衡','強攻','防禦','控制','節能']);let d2Mode=0;
+function d2Cycle(){d2Mode=(d2Mode+1)%5;document.getElementById('d2-mode').textContent='戰術：'+D2_MODES[d2Mode];}
+function d2Score(a,t,i,mode=d2Mode,enemy=false,policy='normal'){
+ if(!legalSkill(a,i)||t.hp<=0)return -Infinity;
+ const s=a.skills[i],m=s.type==='dmg'?typeMultiplier(s.category,t.types):1;
+ if(m===0)return -1000;
+ const k=s.type==='buff'?(s.buff==='atk'?'atkMod':'spdMod'):(s.debuff==='atk'?'atkMod':'spdMod');
+ if(s.type==='heal'&&a.hp>=a.maxHp||s.type==='buff'&&a[k]>=3||s.type==='debuff'&&t[k]<=-3&&(!s.status||t.status))return -900;
+ const w=enemy?(policy==='boss'?1.35:policy==='elite'?1.15:1):1,atk=Math.max(1,getEffectiveAtk(a));
+ const weights=[[1,1,1,1],[1.8,.4,.6,.6],[.65,2.5,1.2,1],[.7,.8,2.8,1],[.8,.8,.8,3]][mode]||[1,1,1,1];
+ let damage=0,survival=0,control=0;
+ if(s.type==='dmg'){const d=Math.max(enemy?6:8,Math.round(atk*s.power*m*(enemy?1-(t.dmgReduce||0):1+(a.dmgBoost||0))));damage=100*Math.min(t.hp,d)/atk+(d>=t.hp?80:0);}
+ if(s.type==='heal')survival=100*Math.min(a.maxHp-a.hp,Math.round(a.maxHp*s.power))/atk*(a.hp/a.maxHp<=.35?1.6:.45);
+ if(s.type==='buff')survival=k==='atkMod'?45:25;
+ if(s.type==='debuff'&&t[k]>-3)control=k==='atkMod'?45:25;
+ if((s.type==='dmg'||s.type==='debuff')&&s.status&&!t.status)control+=40*(s.chance??(s.type==='debuff'?.5:.3));
+ return (damage*weights[0]+w*(survival*weights[1]+control*weights[2]))*(s.accuracy??100)/100+weights[3]*(Math.min(5-a.energy,Math.max(0,s.energy))*8-Math.max(0,-s.energy)*5-s.cd*4);
+}
+function d2Choose(a,t,mode=0,enemy=false,policy='normal'){let best=-Infinity,idx;for(let i=0;i<a.skills.length;i++){const v=d2Score(a,t,i,mode,enemy,policy);if(v>best){best=v;idx=i;}}return idx;}
+
     async function runRound(kind,i) {
       const b=battle; if(battleInputLocked()||switchPending()&&kind!=='switch'||!['skill','potion','switch'].includes(kind)) return false;
       const p=getActivePlayer(),e=getActiveEnemy();
@@ -3324,9 +4910,9 @@ function renderGachaResults(results,skip=false){document.getElementById('gacha-r
       try {
         startTurn(b); if(!settleRound(b)) return true;
         if(getActivePlayer()!==p||getActiveEnemy()!==e) { for(const m of [p,e]) m.cds=m.cds.map(c=>Math.max(0,c-1)); updateBattleUI(); return true; }
-        const choices=e.skills.map((_,j)=>j).filter(j=>legalSkill(e,j)); const ei=choices[Math.floor(Math.random()*choices.length)];
-        const enemy=async()=>{if(ei!==undefined&&liveRound(b)&&e.hp>0&&getActivePlayer().hp>0) used.set(e,await sharedSkill(b,e,getActivePlayer(),ei,'enemy'));};
-        const player=async()=>{if(!liveRound(b)||p.hp<=0||e.hp<=0)return; if(kind==='skill') used.set(p,await sharedSkill(b,p,e,i,'player')); else if(kind==='potion'){b.potions--; const n=Math.min(p.maxHp-p.hp,Math.round(p.maxHp*.45));p.hp+=n;updateBattleUI('HP +'+n);playSkillFx('grass','💊','player',{type:'heal'});await sleep(500);} else {b.pIdx=i;closeModal('switch-modal');updateBattleUI();}};
+        let ei=d2Choose(e,getActivePlayer(),0,true,d1Policy(b));
+        const enemy=async()=>{if(kind==='switch')ei=d2Choose(e,getActivePlayer(),0,true,d1Policy(b));if(ei!==undefined&&liveRound(b)&&e.hp>0&&getActivePlayer().hp>0) used.set(e,await sharedSkill(b,e,getActivePlayer(),ei,'enemy'));};
+        const player=async()=>{if(!liveRound(b)||p.hp<=0||e.hp<=0)return; if(kind==='skill') used.set(p,await sharedSkill(b,p,e,i,'player')); else if(kind==='potion'){b.potions--; const n=Math.min(p.maxHp-p.hp,Math.round(p.maxHp*.45));p.hp+=n;d5Row(b,p).heal+=n;updateBattleUI('HP +'+n);playSkillFx('grass','💊','player',{type:'heal'});await sleep(500);} else {b.pIdx=i;closeModal('switch-modal');updateBattleUI();}};
         const first=kind!=='skill'||ei===undefined||(p.skills[i].priority||0)>(e.skills[ei].priority||0)||((p.skills[i].priority||0)===(e.skills[ei].priority||0)&&getEffectiveSpd(p)>=getEffectiveSpd(e));
         if(first){await player();if(liveRound(b)&&e.hp>0&&getActivePlayer().hp>0)await enemy();}else{await enemy();if(liveRound(b)&&p.hp>0&&e.hp>0)await player();}
         if(liveRound(b)){for(const m of [p,e])m.cds=m.cds.map((c,j)=>j===used.get(m)?c:Math.max(0,c-1));settleRound(b);updateBattleUI();} return true;
@@ -3357,7 +4943,7 @@ function canSwitch(i){return Number.isInteger(i)&&i!==battle.pIdx&&!!battle.play
     function applyStatus(mon, status) { mon.status = status; if (status === 'sleep') mon.statusTurns = 2 + Math.floor(Math.random() * 2); }
     function statusLabel(s) { return ({poison:'中毒',burn:'燒傷',paralysis:'麻痺',sleep:'睡眠'})[s] || s; }
     function finishBattle(win){const target=battle;if(!target||target.ended||target.settling)return false;clearSwitch();cancelAutoTurn();target.settling=true;return Promise.resolve(lockedAction(()=>battle===target&&!target.ended?finishBattleInside(win):false)).finally(()=>{target.settling=false;if(battle===target&&!target.ended){target.ended=true;cancelAutoTurn();stopBGM();switchTab(target.mode==='arena'?'arena':'story');if(!battleHidden)startBGM('title');}});}
-    function finishBattleInside(win){if(!held)return false; if (!battle || battle.ended) return; battle.ended = true; battle.busy = true; stopBGM(); if (win) { const finished=battle;finished.exitGeneration=lifecycleGeneration; let expResults; if(!transact(()=>{state.diamonds += finished.reward;missionEvent("win"); expResults=grantBattleExp(finished.expReward || 50); if(finished.mode==='story'&&!state.cleared.includes(finished.ref.id))state.cleared.push(finished.ref.id);})){switchTab(finished.mode==='story'?'story':'arena');transactionFailed();return;} document.getElementById('ui-diamonds').textContent=state.diamonds; SFX.win(); startBGM('win'); VIB.win(); spawnConfetti(50); screenFlash('win'); const expLines = expResults.map(r => `${r.name} +${r.amount} EXP${r.levelUps>0?` → Lv.${r.toLv}！`:''}`).join('\n'); const doneCb = () => { if(battle!==finished||finished.exitGeneration!==lifecycleGeneration)return; switchTab(finished.mode === 'story' ? 'story' : 'arena'); showToast('🏆','戰鬥勝利！',`獲得 ${finished.reward} 鑽石！\n${expLines}`); startBGM('title'); }; if (battle.mode === 'story' && battle.ref.postStory) playStory(battle.ref.postStory, doneCb); else doneCb(); } else { SFX.lose(); startBGM('lose'); VIB.lose(); switchTab(battle.mode === 'story' ? 'story' : 'arena'); showToast('💔','挑戰失敗','試著透過抽卡強化精靈或調整屬性隊伍再戰吧！'); const lost=battle,gen=lifecycleGeneration;setTimeout(() => {if(battle===lost&&gen===lifecycleGeneration&&!battleHidden)startBGM('title');},2500); } }
+    function finishBattleInside(win){if(!held)return false; if (!battle || battle.ended) return; battle.ended = true; battle.busy = true; stopBGM(); if (win) { const finished=battle;finished.exitGeneration=lifecycleGeneration; let expResults; if(!transact(()=>{e1Commit(finished);e3Commit(finished);b3Commit(finished);b4Win(finished);state.diamonds += finished.reward;missionEvent("win"); expResults=grantBattleExp(finished.expReward || 50); if((finished.mode==='story'||finished.mode==='arena')&&!state.cleared.includes(finished.ref.id))state.cleared.push(finished.ref.id);})){d5Finish(finished,'uncommitted');switchTab(finished.mode!=='arena'?'story':'arena');transactionFailed();return;}d5Finish(finished,'win',finished.reward); document.getElementById('ui-diamonds').textContent=state.diamonds; SFX.win(); startBGM('win'); VIB.win(); spawnConfetti(50); screenFlash('win'); const expLines = expResults.map(r => `${r.name} +${r.amount} EXP${r.levelUps>0?` → Lv.${r.toLv}！`:''}`).join('\n'); const doneCb = () => { if(battle!==finished||finished.exitGeneration!==lifecycleGeneration)return; switchTab(finished.mode !== 'arena' ? 'story' : 'arena'); showToast('🏆','戰鬥勝利！',`獲得 ${finished.reward} 鑽石！\n${expLines}`); startBGM('title'); }; if (battle.mode === 'story' && battle.ref.postStory) playStory(battle.ref.postStory, doneCb); else doneCb(); } else { d5Finish(battle,'loss');SFX.lose(); startBGM('lose'); VIB.lose(); switchTab(battle.mode !== 'arena' ? 'story' : 'arena'); showToast('💔','挑戰失敗','試著透過抽卡強化精靈或調整屬性隊伍再戰吧！'); const lost=battle,gen=lifecycleGeneration;setTimeout(() => {if(battle===lost&&gen===lifecycleGeneration&&!battleHidden)startBGM('title');},2500); } }
     function openSwitchModal() { if (battleInputLocked()||switchPending()) return; switchOwner=battle;cancelAutoTurn(); document.getElementById('switch-list').innerHTML = battle.playerTeam.map((m, idx) => { const disabled = m.hp <= 0 || idx === battle.pIdx; return `<button ${disabled?'disabled':`onclick="doSwitch(${idx})"`} class="w-full p-2 rounded-lg flex items-center justify-between border ${disabled?'bg-slate-900/50 border-slate-800 text-slate-500':'bg-slate-800 hover:bg-slate-700 border-slate-600 text-white'}"><span class="font-bold text-xs">${TYPE_META[m.types[0]].emoji} ${m.name} Lv.${m.lv} ${'★'.repeat(m.star||1)}</span><span class="text-[10px]">${m.hp<=0?'已倒下':idx===battle.pIdx?'上場中':`HP ${m.hp}/${m.maxHp}`}</span></button>`; }).join(''); document.getElementById('switch-modal').classList.remove('hidden'); updateBattleUI(); }
     function toggleAutoBattle() { isAuto = !isAuto; document.getElementById('btn-auto').textContent = `自動：${isAuto?'開':'關'}`; document.getElementById('btn-auto').classList.toggle('text-amber-300', isAuto); if(isAuto)scheduleAutoTurn();else cancelAutoTurn(); syncBattleControls(); }
     function toggleSpeed() { battleSpeed = battleSpeed === 1 ? 2 : 1; document.getElementById('btn-speed').textContent = `速度：${battleSpeed}x`; document.getElementById('btn-speed').classList.toggle('text-amber-300', battleSpeed === 2); if(isAuto)scheduleAutoTurn(); syncBattleControls(); }
@@ -3371,13 +4957,13 @@ function canSwitch(i){return Number.isInteger(i)&&i!==battle.pIdx&&!!battle.play
         if(generation!==autoGeneration)return;
         autoTimer=null;
         if(battle!==b||!isAuto||battleInputLocked()||switchPending())return;
-        const p=getActivePlayer(),i=[1,2,0].find(j=>legalSkill(p,j));
+        const p=getActivePlayer(),i=d2Choose(p,getActiveEnemy(),d2Mode);
         if(i!==undefined)playerUseSkill(i);else {isAuto=false;document.getElementById("btn-auto").textContent="自動：關";document.getElementById("btn-auto").classList.toggle("text-amber-300",false);updateBattleUI("無可用技能，請手動使用道具或切換精靈。");}
       },450/battleSpeed);
     }
     function exitBattle() { invalidateBattle(); stopBGM(); switchTab('story'); startBGM('title'); }
 
-    function renderHome(){renderMissions();
+    function renderHome(){renderMissions();e4Render();e5Render();
       const collected=missionView().collectedIds.length;
       document.getElementById('home-progress').textContent=collected+' / '+MONSTERS.length;
       const meter=document.getElementById('home-collection-meter');meter.max=MONSTERS.length;meter.value=collected;
