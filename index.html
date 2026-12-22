@@ -4827,7 +4827,7 @@ const B3_ART={"world01": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 
 function b3Status(item,allowed){return state.cleared.includes(item.id)?'done':allowed?'ready':'locked';}
 function b3Label(s){return ({done:'✓ 已通關',ready:'◆ 可挑戰',locked:'🔒 未解鎖'})[s];}
 function b3ModeStatus(id){if(id==='story'||id==='world'||id==='arena'){const a=id==='story'?CHAPTERS:id==='world'?WORLD_C1.stages:ARENA_TIERS;const f=id==='story'?advChapterAllowed:id==='world'?c3Allowed:c4Allowed;return a.every(x=>state.cleared.includes(x.id))?'done':a.some(f)?'ready':'locked';}if(id==='trial')return Object.keys(TYPE_META).every(t=>state.trials?.[t]>=10)?'done':'ready';if(id==='tower')return e1Valid((state.towerBest||0)+1)?'ready':'done';return C5_EVENTS.some(c5Allowed)?'ready':'locked';}
-function b3Chapters(){return '<div class="b3-book">'+CHAPTERS.map((ch,i)=>{const allowed=advChapterAllowed(ch),status=b3Status(ch,allowed);return `<article class="b3-chapter" data-b71-id="${ch.id}" data-status="${status}"><div class="b3-cover">${B3_ART[ch.id]}<span class="b3-status">${b3Label(status)}</span></div><h3>${i+1} · ${ch.title}</h3><p>${ch.desc}</p><p>${ch.boss} · 💎 ${ch.reward} · EXP ${ch.exp}</p><button ${allowed?`onclick="startChapter('${ch.id}')"`:'disabled'}>${allowed?(status==='done'?'再次挑戰':'開始冒險'):'需先通關前一章'}</button></article>`}).join('')+'</div>';}
+function b3Chapters(){return '<div class="b3-book">'+CHAPTERS.map((ch,i)=>{const allowed=advChapterAllowed(ch),status=b3Status(ch,allowed);return `<article class="b3-chapter" data-b71-id="${ch.id}" data-status="${status}"><div class="b3-cover">${B3_ART[ch.id]}<span class="b3-status">${b3Label(status)}</span></div><h3>${i+1} · ${ch.title}</h3><p>${ch.desc}</p><p>${ch.boss} · 💎 ${ch.reward} · EXP ${ch.exp}</p><button ${allowed?`onclick="startChapter('${ch.id}')"`:'disabled'}>${allowed?(status==='done'?'再次挑戰':'開始冒險'):'需先通關前一章'}</button><button onclick="openStardustExplore('${ch.id}')">探索地圖</button></article>`}).join('')+'</div>';}
 function b3Map(r,s){const pts=[[10,75],[30,45],[50,68],[70,35],[90,20]];return `<div class="b3-map">${B3_ART[r.id]}<svg class="b3-route" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="#fff0b0" stroke-width="1" stroke-dasharray="2 2"/></svg>${r.stageIds.map((id,i)=>{const t=WORLD_C1.stages.find(x=>x.id===id),status=b3Status(t,c3Allowed(t));return `<button class="b3-node ${t.boss?'b3-boss':''}" data-status="${status}" data-stage="${id}" style="left:${pts[i][0]}%;top:${pts[i][1]}%" aria-label="${t.title} ${b3Label(status)}" aria-pressed="${id===s.id}" onclick="c2SelectStage('${id}')">${t.boss?'♛':i+1}<small>${status==='done'?'✓':status==='locked'?'🔒':'◆'}</small></button>`}).join('')}</div><p class="b3-legend">✓ 已通關　◆ 可挑戰　🔒 未解鎖　♛ 首領</p>`;}
 
 function renderChapters() {
@@ -6439,5 +6439,86 @@ body[data-a43-theme="starlight"] #save-safety-warning {color:#ffc09d;}
 
 body[data-a43-theme="starlight"] :is(#view-home,#view-story,#toast-actions) button.tower-next,body[data-a43-theme="starlight"] button.tower-next {min-height:56px;background:var(--a43-gold);color:var(--a43-bg);border-color:var(--a43-gold);}
 </style>
+<style id="c5-explore-style">#c5-explore{position:relative;padding:12px;margin:10px 0;border:1px solid #b99b68;border-radius:14px;background:#18243b;color:#fff}#c5-explore .c5-explore-map{position:relative;min-height:280px;border-radius:12px;background:linear-gradient(160deg,#213d4d,#18243b);margin:8px 0}#c5-explore .c5-explore-map button{position:absolute;transform:translate(-50%,-50%);min-width:44px;min-height:44px;border-radius:12px;background:#344d59;color:#fff;border:1px solid #e5c88b}#c5-explore button{min-height:44px;min-width:44px}</style><section id="c5-explore" hidden aria-live="polite"></section><script>(function(g){'use strict';
+const create=(spec)=>{const scenes=new Map(spec.scenes.map(s=>[s.chapter,JSON.parse(JSON.stringify(s))]));let gen=0,scene=null,pos=null,seen=new Set(),done=new Set(),revision=0;const progress=new Map();const fail=reason=>({ok:false,reason});
+function open(ch,cleared=[]){const s=scenes.get(ch);if(!s||!Array.isArray(cleared)||!s.requires.every(x=>cleared.includes(x)))return fail('locked');gen++;revision=0;scene=s;const old=progress.get(ch);pos=old?.pos||s.nodes.find(n=>n.kind==='entry').id;seen=new Set(old?.seen||[pos]);done=new Set(old?.done||[]);return snapshot();}
+function snapshot(){return {ok:!!scene,generation:gen,revision,chapter:scene?.chapter,pos,visited:[...seen],interacted:[...done],progress:seen.size,total:scene?.nodes.length||0};}
+function act(id,token,rev){if(!scene||token!==gen||rev!==revision)return fail('stale');const n=scene.nodes.find(x=>x.id===id);if(!n)return fail('invalid');if(id!==pos&&!scene.edges.some(([a,b])=>(a===pos&&b===id)||(b===pos&&a===id)))return fail('road');if(n.kind==='boss'&&!scene.nodes.filter(x=>['npc','chest','landmark'].includes(x.kind)).every(x=>done.has(x.id)))return fail('locked');pos=id;seen.add(id);const repeat=done.has(id);if(n.kind!=='entry')done.add(id);revision++;progress.set(scene.chapter,{pos,seen:[...seen],done:[...done]});const messages={npc:scene.npc+'：沿著道路探索，留意前方的地標。',chest:'寶箱圖鑑預覽：古老探索紀念物（不發放）',landmark:'地標調查完成：'+scene.title,boss:'首領入口預覽（尚未開戰）',entry:'探索入口'};return {...snapshot(),kind:n.kind,repeat,message:messages[n.kind],rewardGranted:false};}
+function close(){gen++;scene=null;pos=null;seen=new Set();done=new Set();revision=0;}
+function mount(root){if(!scene)throw Error('no scene');const s=scene,token=gen;function draw(message=''){if(token!==gen)return;root.replaceChildren();const doc=root.ownerDocument;const status=doc.createElement('p');status.textContent=`${s.title} ${seen.size}/${s.nodes.length} ${message}`;root.append(status);const map=doc.createElement('div');map.className='c3-map';root.append(map);for(const n of s.nodes){const b=doc.createElement('button');b.type='button';b.className='c3-node';b.style.left=n.x+'%';b.style.top=n.y+'%';b.textContent=({entry:'入口',npc:'對話',chest:'寶箱',landmark:'地標',boss:'首領'})[n.kind];b.setAttribute('aria-label',b.textContent);b.disabled=n.id!==pos&&!s.edges.some(e=>e.includes(pos)&&e.includes(n.id));const rev=revision;b.addEventListener('click',()=>{const r=act(n.id,token,rev);if(r.ok)draw(r.message);});map.append(b);}}draw();return ()=>{if(token===gen){close();root.replaceChildren();}};}
+return {open,act,close,snapshot,mount};};if(typeof module!=='undefined')module.exports=create;else g.StardustExploreC3=create;
+})(globalThis);
+
+'use strict';
+const clone=x=>JSON.parse(JSON.stringify(x));
+const valid=(state,spec)=>{if(!state||state.version!==1||!state.chapters||!state.claims||!Number.isSafeInteger(state.revision)||state.revision<0) return false;const chapters=new Map(spec.scenes.map(s=>[s.chapter,new Set(s.nodes.map(n=>n.id))]));for(const [ch,v] of Object.entries(state.chapters)){if(!chapters.has(ch)||!v||!Array.isArray(v.visited)||!Array.isArray(v.cleared))return false;if([...v.visited,...v.cleared].some(id=>!chapters.get(ch).has(id)))return false;}for(const [ch,ids] of Object.entries(state.claims)){if(!chapters.has(ch)||!Array.isArray(ids)||ids.some(id=>!chapters.get(ch).has(id)||!spec.scenes.find(s=>s.chapter===ch).nodes.some(n=>n.id===id&&n.kind==='chest')))return false;}return true;};
+const empty=()=>({version:1,revision:0,chapters:{},claims:{}});
+function migrate(old,spec){if(!old||old.storyExplore==null)return {ok:true,state:empty(),migrated:true};const x=old.storyExplore;if(x.version===1&&valid(x,spec))return {ok:true,state:clone(x),migrated:false};if(x.version!==1)return {ok:false,reason:'unsupported-version'};return {ok:false,reason:'invalid-schema'};}
+function makeCoordinator(storage,mutex,spec,opts={}){const main=opts.mainKey||'storyExplore:v1',journal=main+':journal';const read=()=>{const raw=storage.getItem(main);if(!raw)return empty();const v=JSON.parse(raw);if(!valid(v,spec))throw Error('corrupt-state');return v;};const write=(k,v)=>storage.setItem(k,JSON.stringify(v));
+async function recover(){const j=storage.getItem(journal);if(!j)return {ok:true,recovered:false};const x=JSON.parse(j);if(x.phase==='prepared'){if(x.before==null)storage.removeItem(main);else storage.setItem(main,x.before);}storage.removeItem(journal);return {ok:true,recovered:true};}
+async function lockedAction(snapshot,mutator){return mutex.run(async()=>{await recover();let current=read();if(snapshot&&snapshot.revision!==current.revision)return {ok:false,reason:'stale-snapshot'};const next=clone(current);const result=await mutator(next);if(result===false)return {ok:false,reason:'rejected'};next.revision=current.revision+1;if(!valid(next,spec))return {ok:false,reason:'invalid-state'};const before=storage.getItem(main);try{write(journal,{phase:'prepared',before});write(main,next);write(journal,{phase:'committed',before});storage.removeItem(journal);return {ok:true,state:next,result};}catch(e){try{if(before==null)storage.removeItem(main);else storage.setItem(main,before);storage.removeItem(journal);}catch(_){/* journal retained for recovery */}return {ok:false,reason:'storage-failure',detail:String(e.message||e)};}});}
+return {read, recover, snapshot:()=>clone(read()), lockedAction, transact:(snap,fn)=>lockedAction(snap,fn), migrate:old=>migrate(old,spec)};}
+function makeMutex(){let tail=Promise.resolve();return {run(fn){const p=tail.then(fn,fn);tail=p.then(()=>undefined,()=>undefined);return p;}};}
+const api={empty,valid,migrate,makeCoordinator,makeMutex};if(typeof module!=='undefined'&&module.exports)module.exports=api;else globalThis.StardustExploreStore=api;
+
+(function(g){'use strict';
+function create(spec,engineFactory,store,opts){opts=opts||{};const storage=opts.storage||g.localStorage;const startChapter=opts.startChapter||function(){return false;};const saveKey=opts.saveKey||'stardust_era_duel_save_pokemon_30_bg';const mutex=store.makeMutex();const coordinator=store.makeCoordinator(storage,mutex,spec,{mainKey:'storyExplore:v1'});const engine=engineFactory(spec);let current=null,root=null,token=0;
+function cleared(){try{const x=JSON.parse(storage.getItem(saveKey)||'{}');return Array.isArray(x.cleared)?x.cleared:[];}catch(_){return [];}}
+function unlocked(ch){const s=spec.scenes.find(x=>x.chapter===ch);return !!s&&s.requires.every(x=>cleared().includes(x));}
+function sync(){const snap=coordinator.snapshot();return coordinator.transact(snap,next=>{const p=engine.snapshot();if(!p.chapter)return false;const ch=p.chapter;const row=next.chapters[ch]||(next.chapters[ch]={visited:[],cleared:[]});for(const id of p.visited)if(!row.visited.includes(id))row.visited.push(id);return true;});}
+async function open(ch,el){if(!unlocked(ch))return {ok:false,reason:'chapter-locked'};const result=engine.open(ch,cleared());if(!result.ok)return result;current=ch;root=el||root;token=result.generation;render();return result;}
+function render(){if(!root||!current)return;const doc=root.ownerDocument;root.replaceChildren();const s=spec.scenes.find(x=>x.chapter===current),snap=engine.snapshot();const h=doc.createElement('h3');h.textContent=s.title+' 探索 '+snap.progress+'/'+snap.total;root.append(h);const map=doc.createElement('div');map.className='c5-explore-map';root.append(map);for(const n of s.nodes){const b=doc.createElement('button');b.type='button';b.textContent=({entry:'入口',npc:'NPC 對話',chest:'寶箱預覽',landmark:'地標事件',boss:'首領入口'})[n.kind];b.style.left=n.x+'%';b.style.top=n.y+'%';b.disabled=n.id!==snap.pos&&!s.edges.some(e=>e.includes(n.id)&&e.includes(snap.pos));b.addEventListener('click',async()=>{if(token!==engine.snapshot().generation)return;const r=engine.act(n.id,token,engine.snapshot().revision);if(!r.ok)return;await sync();render();if(r.kind==='boss'){const go=doc.createElement('button');go.textContent='進入既有章節戰鬥';go.addEventListener('click',()=>api.enterBattle());root.append(go);}});map.append(b);}const close=doc.createElement('button');close.textContent='返回章節';close.addEventListener('click',()=>{engine.close();current=null;root.replaceChildren();});root.append(close);}
+async function act(id){const p=engine.snapshot();const r=engine.act(id,p.generation,p.revision);if(r.ok)await sync();return r;}
+function enterBattle(){if(!current||!unlocked(current))return false;const p=engine.snapshot(),s=spec.scenes.find(x=>x.chapter===current);if(!s||!s.nodes.filter(n=>['npc','chest','landmark'].includes(n.kind)).every(n=>p.interacted.includes(n.id))||p.pos!==s.nodes.find(n=>n.kind==='boss').id)return false;return startChapter(current);}
+return {open,act,enterBattle,close(){engine.close();current=null;if(root)root.replaceChildren();},snapshot:()=>engine.snapshot(),store:coordinator,unlocked};}
+const api={create};if(typeof module!=='undefined'&&module.exports)module.exports=api;else g.StardustExploreC5=api;})(globalThis);
+(function(){const spec={"status":"candidate","scenes":[{"chapter":"ch1","title":"第一章：迷霧森林的試煉","npc":"森林守衛・艾莉","requires":[],"reuse_bg":"bg13.png","nodes":[{"id":"c1_ch1_entry","kind":"entry","x":12,"y":78},{"id":"c1_ch1_npc","kind":"npc","x":32,"y":55},{"id":"c1_ch1_chest","kind":"chest","x":53,"y":72},{"id":"c1_ch1_landmark","kind":"landmark","x":72,"y":43},{"id":"c1_ch1_boss","kind":"boss","x":88,"y":18}],"edges":[["c1_ch1_entry","c1_ch1_npc"],["c1_ch1_npc","c1_ch1_chest"],["c1_ch1_chest","c1_ch1_landmark"],["c1_ch1_landmark","c1_ch1_boss"]],"battle_entry":"startChapter","reward_policy":"existing chapter reward only; new chest preview non-monetary until C4 approval"},{"chapter":"ch2","title":"第二章：熔岩洞窟的怒火","npc":"鍛造大師・炎格","requires":["ch1"],"reuse_bg":"bg5.png","nodes":[{"id":"c1_ch2_entry","kind":"entry","x":12,"y":78},{"id":"c1_ch2_npc","kind":"npc","x":32,"y":55},{"id":"c1_ch2_chest","kind":"chest","x":53,"y":72},{"id":"c1_ch2_landmark","kind":"landmark","x":72,"y":43},{"id":"c1_ch2_boss","kind":"boss","x":88,"y":18}],"edges":[["c1_ch2_entry","c1_ch2_npc"],["c1_ch2_npc","c1_ch2_chest"],["c1_ch2_chest","c1_ch2_landmark"],["c1_ch2_landmark","c1_ch2_boss"]],"battle_entry":"startChapter","reward_policy":"existing chapter reward only; new chest preview non-monetary until C4 approval"},{"chapter":"ch3","title":"第三章：深海神殿的迴響","npc":"海潮巫女・澪","requires":["ch2"],"reuse_bg":"bg6.png","nodes":[{"id":"c1_ch3_entry","kind":"entry","x":12,"y":78},{"id":"c1_ch3_npc","kind":"npc","x":32,"y":55},{"id":"c1_ch3_chest","kind":"chest","x":53,"y":72},{"id":"c1_ch3_landmark","kind":"landmark","x":72,"y":43},{"id":"c1_ch3_boss","kind":"boss","x":88,"y":18}],"edges":[["c1_ch3_entry","c1_ch3_npc"],["c1_ch3_npc","c1_ch3_chest"],["c1_ch3_chest","c1_ch3_landmark"],["c1_ch3_landmark","c1_ch3_boss"]],"battle_entry":"startChapter","reward_policy":"existing chapter reward only; new chest preview non-monetary until C4 approval"},{"chapter":"ch4","title":"最終章：星穹塔的真相","npc":"星辰執政官・阿斯特拉","requires":["ch3"],"reuse_bg":"bg3.png","nodes":[{"id":"c1_ch4_entry","kind":"entry","x":12,"y":78},{"id":"c1_ch4_npc","kind":"npc","x":32,"y":55},{"id":"c1_ch4_chest","kind":"chest","x":53,"y":72},{"id":"c1_ch4_landmark","kind":"landmark","x":72,"y":43},{"id":"c1_ch4_boss","kind":"boss","x":88,"y":18}],"edges":[["c1_ch4_entry","c1_ch4_npc"],["c1_ch4_npc","c1_ch4_chest"],["c1_ch4_chest","c1_ch4_landmark"],["c1_ch4_landmark","c1_ch4_boss"]],"battle_entry":"startChapter","reward_policy":"existing chapter reward only; new chest preview non-monetary until C4 approval"}],"svg":{"viewBox":"0 0 960 540","layers":["sky","far","middle","near","road"],"max_total_bytes":48000,"external_dependencies":0,"animation":"none by default","touch_min_px":44},"save":{"field":"storyExplore","version":1,"default":{},"allowed":"known chapter/node IDs only","progress":"visited nodes; derive chapter clear from cleared","legacy":"missing field defaults empty; preserve exploration region dates","transaction":"lockedAction -> revalidate -> transact -> existing journal","reward":"unique permanent node claim; no reward enabled until C4; safe integer and stale view checks"},"stages":{"C2":"four SVG scenes and graph XML/ID/reachability checks","C3":"NPC/chest preview, navigation and lock checks","C4":"schema migration, atomic reward, quota/partial writes and duplicate claims","C5":"existing startChapter and B3 integration","C6":"six viewport native checks, resource lifecycle"},"hold":["native browser","historical holds","runtime transaction tests","new SVG visual quality"]};const root=document.getElementById('c5-explore');const api=StardustExploreC5.create(spec,StardustExploreC3,StardustExploreStore,{startChapter:function(ch){return startChapter(ch);}});window.openStardustExplore=function(ch){root.hidden=false;return api.open(ch,root);};window.closeStardustExplore=function(){api.close();root.hidden=true;};})();
+</script><script id="c5-explore-feedback-hotfix">
+(function(g){'use strict';
+  var previous=g.openStardustExplore;
+  g.openStardustExplore=function(ch){
+    var panel=document.getElementById('c5-explore');
+    if(!panel){
+      var missing=document.createElement('div');
+      missing.setAttribute('role','alert');
+      missing.textContent='探索介面初始化失敗：找不到探索面板。請重新載入遊戲。';
+      var host=document.querySelector('.b3-book')||document.body;
+      host.appendChild(missing);
+      return {ok:false,reason:'panel-missing'};
+    }
+    panel.hidden=false;
+    panel.setAttribute('aria-live','polite');
+    try{
+      if(typeof previous!=='function') throw new Error('探索引擎尚未初始化');
+      var result=previous(ch);
+      Promise.resolve(result).then(function(value){
+        if(value && value.ok===false){
+          panel.replaceChildren();
+          var msg=document.createElement('p');
+          msg.setAttribute('role','status');
+          msg.textContent=value.reason==='chapter-locked'?'本章尚未解鎖。請先完成前一章的主線戰鬥。':'探索無法開啟：'+String(value.reason||'未知原因');
+          panel.appendChild(msg);
+          var back=document.createElement('button');
+          back.type='button'; back.textContent='返回章節';
+          back.addEventListener('click',function(){panel.hidden=true;panel.replaceChildren();});
+          panel.appendChild(back);
+        }
+      }).catch(function(err){
+        panel.replaceChildren();
+        var msg=document.createElement('p'); msg.setAttribute('role','alert');
+        msg.textContent='探索啟動錯誤：'+String(err&&err.message||err);
+        panel.appendChild(msg);
+      });
+      return result;
+    }catch(err){
+      panel.replaceChildren();
+      var msg=document.createElement('p'); msg.setAttribute('role','alert');
+      msg.textContent='探索啟動錯誤：'+String(err&&err.message||err);
+      panel.appendChild(msg);
+      return {ok:false,reason:'exception',message:String(err&&err.message||err)};
+    }
+  };
+})(window);
+</script>
 </body>
 </html>
